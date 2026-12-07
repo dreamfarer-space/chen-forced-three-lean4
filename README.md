@@ -32,15 +32,24 @@
 
 Define the set $\mathcal{C}^*$ of **forced-three Chen primes** by
 
-$$\mathcal{C}^* \;=\; \left\{\, p \in \mathbb{N} \;:\; p > 3,\;\; p \text{ prime},\;\; 9 \nmid (p+2),\;\; \Omega\!\left(\frac{p+2}{\gcd(3,\, p+2)}\right) \le 2 \,\right\}.$$
+```math
+\mathcal{C}^* \;=\; \left\lbrace\, p \in \mathbb{N} \;:\; p > 3,\;\; p \text{ prime},\;\; 9 \nmid (p+2),\;\; \Omega\!\left(\frac{p+2}{\gcd(3,\, p+2)}\right) \le 2 \,\right\rbrace.
+```
 
-Classical Chen primes ($p > 3$, $\Omega(p+2) \le 2$) are confined modulo $6$ to $p \equiv 5 \pmod{6}$ and thus cover only $n \equiv 4 \pmod{6}$ as pairwise sums. Allowing the single forced factor of $3$ in $p+2$ while excluding $9 \mid (p+2)$ expands the admissible residue set to $R_{18} = \{1, 5, 11, 13, 17\}$, whose sumset $R_{18} + R_{18}$ covers **all nine even residue classes modulo $18$**:
+Classical Chen primes ($p > 3$, $\Omega(p+2) \le 2$) are confined modulo $6$ to $p \equiv 5 \pmod{6}$ and thus cover only $n \equiv 4 \pmod{6}$ as pairwise sums. Allowing the single forced factor of $3$ in $p+2$ while excluding $9 \mid (p+2)$ expands the admissible residue set to $R_{18} = \lbrace 1, 5, 11, 13, 17 \rbrace$, whose sumset $R_{18} + R_{18}$ covers **all nine even residue classes modulo $18$**:
 
-$$0 \equiv 1{+}17,\quad 2 \equiv 1{+}1,\quad 4 \equiv 11{+}11,\quad 6 \equiv 1{+}5,\quad 8 \equiv 13{+}13,\quad 10 \equiv 5{+}5,\quad 12 \equiv 1{+}11,\quad 14 \equiv 1{+}13,\quad 16 \equiv 5{+}11 \pmod{18}.$$
+```math
+\begin{aligned}
+0 &\equiv 1 + 17, & 2 &\equiv 1 + 1, & 4 &\equiv 11 + 11, & 6 &\equiv 1 + 5, & 8 &\equiv 13 + 13, \\
+10 &\equiv 5 + 5, & 12 &\equiv 1 + 11, & 14 &\equiv 1 + 13, & 16 &\equiv 5 + 11 && \pmod{18}.
+\end{aligned}
+```
 
-> **Theorem 1.2 (Main Theorem).** *Assume the Generalized Riemann Hypothesis (GRH) for all Dirichlet $L$-functions. Then there exists an absolute constant $C > 0$ such that for every integer $X \ge 2$,*
+> **Theorem 1.2 (Main Theorem).** Assume the Generalized Riemann Hypothesis (GRH) for all Dirichlet $L$-functions. Then there exists an absolute constant $C > 0$ such that for every integer $X \ge 2$,
 >
-> $$\#\bigl\{\, n \in [4, X] \cap 2\mathbb{Z} \;:\; n \notin \mathcal{C}^* + \mathcal{C}^* \,\bigr\} \;\le\; C\, X^{\,1 - 10^{-4}}.$$
+> ```math
+> \#\bigl\lbrace\, n \in [4, X] \cap 2\mathbb{Z} \;:\; n \notin \mathcal{C}^* + \mathcal{C}^* \,\bigr\rbrace \;\le\; C\, X^{1 - 10^{-4}}.
+> ```
 
 Equivalently, on the left-half interval $[4, \lfloor X/2 \rfloor]$ formalized directly in Lean 4 as `Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf`, the exceptional count is at most $C' X^{1 - 10^{-4}}$.
 
@@ -53,7 +62,7 @@ The proof isolates its single GRH dependency in `ChenGrhInputs` and decomposes n
 | Block | Mathematical Role | Key Quantitative Output | Lean 4 Footprint |
 | :--- | :--- | :--- | :--- |
 | **A1** | Unconditional minor-arc Rosser Type-I/II & mod-$18$ dispersion | $O(X^{1 - 52\cdot 10^{-6}})$ sieved primes; $O(X^{1 - 56\cdot 10^{-6}})$ switched $S_2, S_3$ | `1` module · `0.963 MiB` pruned · `222` decls |
-| **A2** | Two-scale compact Cramér model & Stage 1–2 ($G_2$) transfer | Frozen-test transfer $\|E\| \le N^{1 - 10^{-4}}$; Fourier $(2N)^{1 - 515\cdot 10^{-7}}$ | `7` modules · `1.483 MiB` pruned · `429` decls |
+| **A2** | Two-scale compact Cramér model & Stage 1–2 ($G_2$) transfer | Frozen-test transfer $\lvert E \rvert \le N^{1 - 10^{-4}}$; Fourier $(2N)^{1 - 515\cdot 10^{-7}}$ | `7` modules · `1.483 MiB` pruned · `429` decls |
 | **A3** | GRH phase-frozen major arcs & Stage-2 ($M_3$, tail, Cramér) | Uniform $L^\infty(\mathbb{T})$ approximation $(2N)^{1 - 514\cdot 10^{-7}}$ | `4` modules · `1.134 MiB` pruned · `193` decls |
 | **A4** | Interface instantiation, sharp Brun margin & dyadic chaining | Certified net margin $+0.00125 > \frac{11}{10000}$ at $s_0 = \frac{496}{125}$ | `6` modules · `0.935 MiB` pruned · `168` decls |
 
@@ -153,7 +162,7 @@ See [`lean/README.md`](lean/README.md) and [`lean/metadata/ARCHIVE_MANIFEST.md`]
 
 本仓库完整收录了**在广义黎曼猜想（GRH）下全偶数类强迫三因子陈素数对（forced-three Chen prime pairs）哥德巴赫例外集幂节省上界**的中英双语期刊级学术论文——**中文版** [`paper/main_zh.pdf`](paper/main_zh.pdf)（作者：**择梦舟**）与**英文版** [`paper/main.pdf`](paper/main.pdf)（Author: **dreamfarer**）——以及从零独立完成的 **Lean 4.36** 形式化证明代码库（[`lean/Conjectures/Cuts/`](lean/Conjectures/Cuts/)）。
 
-- **数学动机与主结果**：经典陈素数对（$p+2 \in P_2$）受模 $6$ 算术限制只能覆盖 $n \equiv 4 \pmod 6$；通过定义强迫三因子陈素数 $\mathcal{C}^*$（当 $3 \mid p+2$ 时剥去恰好一个因子 $3$ 且禁止 $9 \mid p+2$），容许剩余类扩充至 $R_{18} = \{1, 5, 11, 13, 17\}$，其和集 $R_{18} + R_{18}$ 完整覆盖模 $18$ 全部 9 个偶数剩余类。在 Dirichlet $L$-函数 GRH 下，我们严格证明全偶数区间 $[4, X]$ 内不能表为两强迫三因子陈素数之和的例外数满足 $O(X^{1 - 10^{-4}})$。
+- **数学动机与主结果**：经典陈素数对（$p+2 \in P_2$）受模 $6$ 算术限制只能覆盖 $n \equiv 4 \pmod 6$；通过定义强迫三因子陈素数 $\mathcal{C}^*$（当 $3 \mid p+2$ 时剥去恰好一个因子 $3$ 且禁止 $9 \mid p+2$），容许剩余类扩充至 $R_{18} = \lbrace 1, 5, 11, 13, 17 \rbrace$，其和集 $R_{18} + R_{18}$ 完整覆盖模 $18$ 全部 9 个偶数剩余类。在 Dirichlet $L$-函数 GRH 下，我们严格证明全偶数区间 $[4, X]$ 内不能表为两强迫三因子陈素数之和的例外数满足 $O(X^{1 - 10^{-4}})$。
 - **核心证明结构（四大解耦模块）**：
   1. **Block A1（无条件次弧色散）**：模 18 Rosser Type-I/II 双线性条带与切换三素数权重 $S_2, S_3$ 一致幂节省界（$X^{1 - 52\times 10^{-6}}$ 与 $X^{1 - 56\times 10^{-6}}$）；
   2. **Block A2（紧致 Cramér 转移）**：两尺度紧致模型（$Y_{\mathrm{cram}} = (2N)^{8\times 10^{-5}}$, $Z_{\mathrm{cram}} = (2N)^{2\times 10^{-3}}$）及冰冻测试 $L^2$ 转移定理；
