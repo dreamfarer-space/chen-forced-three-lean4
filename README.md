@@ -1,86 +1,104 @@
-# Power-Saving Exceptional Sets for Forced-Three Chen Prime Pairs under GRH
+<p align="center">
+  <img src="assets/hero_banner.png" alt="Power-Saving Exceptional Sets for Forced-Three Chen Prime Pairs under GRH" width="100%"/>
+</p>
 
-**Author / 作者：** 择梦舟 (`dreamfarer-space`)  
-**Paper / 论文 PDF：** [`paper/main.pdf`](paper/main.pdf) (AMS `amsart`, 17 pages, 4 vector figures, BibTeX references)  
-**Formal Verification / 机器形式化：** Lean `4.36.0` · `18` readable modules · `0 sorry` · `0` guard issues · Axioms: `[propext, Classical.choice, Quot.sound]`
+<p align="center">
+  <a href="paper/main.pdf"><img src="https://img.shields.io/badge/Paper-PDF%20(Libertinus%20AMS)-1B3A5C?style=flat-square" alt="Paper PDF"/></a>
+  <img src="https://img.shields.io/badge/Lean-4.36.0-1B6B63?style=flat-square" alt="Lean 4.36.0"/>
+  <img src="https://img.shields.io/badge/sorry-0-1B6B63?style=flat-square" alt="0 sorry"/>
+  <img src="https://img.shields.io/badge/Axioms-propext%20%C2%B7%20choice%20%C2%B7%20quot-0F172A?style=flat-square" alt="Standard Axioms"/>
+  <img src="https://img.shields.io/badge/Modules-18%20(4.515%20MiB%20closure)-4A6FA5?style=flat-square" alt="18 Modules"/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-64748B?style=flat-square" alt="Apache-2.0"/></a>
+</p>
+
+<p align="center">
+  <strong>Author / 作者：择梦舟</strong> (<a href="https://github.com/dreamfarer-space"><code>dreamfarer-space</code></a>)
+</p>
+
+<p align="center">
+  <a href="paper/main.pdf"><strong>Read Paper (PDF)</strong></a> &nbsp;·&nbsp;
+  <a href="#main-theorem">Main Theorem</a> &nbsp;·&nbsp;
+  <a href="#visual-blueprint">Visual Blueprint</a> &nbsp;·&nbsp;
+  <a href="#modular-architecture">Modular Architecture</a> &nbsp;·&nbsp;
+  <a href="#lean-4-verification">Lean 4 Audit</a> &nbsp;·&nbsp;
+  <a href="#中文学术导读">中文导读</a>
+</p>
 
 ---
 
-## English Overview
-
-### Main Theorem
+## Main Theorem
 
 Define the set $\mathcal{C}^*$ of **forced-three Chen primes** by
-$$\mathcal{C}^* = \left\{ p \in \mathbb{N} : p > 3,\ p \text{ prime},\ 9 \nmid (p+2),\ \Omega\!\left(\frac{p+2}{\gcd(3,\, p+2)}\right) \le 2 \right\}.$$
-Whereas classical Chen primes ($p > 3$, $\Omega(p+2) \le 2$) are forced modulo $6$ into $p \equiv 5 \pmod 6$—covering only $n \equiv 4 \pmod 6$ as pairwise sums—the admissible residue class set $R_{18} = \{1, 5, 11, 13, 17\}$ for $\mathcal{C}^*$ satisfies $R_{18} + R_{18} \equiv 2\mathbb{Z}/18\mathbb{Z}$, covering **all nine even residue classes modulo 18**.
 
-> **Theorem 1.1 (Main Theorem).** *Assuming the Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions, there exists a constant $C > 0$ such that for every integer $X \ge 2$,*
-> $$\#\bigl\{ n \in [4, X] \cap 2\mathbb{Z} : n \notin \mathcal{C}^* + \mathcal{C}^* \bigr\} \;\le\; C\, X^{1 - 10^{-4}}.$$
+$$\mathcal{C}^* \;=\; \left\{\, p \in \mathbb{N} \;:\; p > 3,\;\; p \text{ prime},\;\; 9 \nmid (p+2),\;\; \Omega\!\left(\frac{p+2}{\gcd(3,\, p+2)}\right) \le 2 \,\right\}.$$
 
-Equivalently, on the left-half interval $[4, \lfloor X/2 \rfloor]$ directly formalized in Lean 4 as `Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf`, the exceptional count is bounded by $C' X^{1 - 10^{-4}}$.
+Classical Chen primes ($p > 3$, $\Omega(p+2) \le 2$) are confined modulo $6$ to $p \equiv 5 \pmod{6}$ and thus cover only $n \equiv 4 \pmod{6}$ as pairwise sums. Allowing the single forced factor of $3$ in $p+2$ while excluding $9 \mid (p+2)$ expands the admissible residue set to $R_{18} = \{1, 5, 11, 13, 17\}$, whose sumset $R_{18} + R_{18}$ covers **all nine even residue classes modulo $18$**:
 
-### Key Mathematical & Architectural Highlights
+$$0 \equiv 1{+}17,\quad 2 \equiv 1{+}1,\quad 4 \equiv 11{+}11,\quad 6 \equiv 1{+}5,\quad 8 \equiv 13{+}13,\quad 10 \equiv 5{+}5,\quad 12 \equiv 1{+}11,\quad 14 \equiv 1{+}13,\quad 16 \equiv 5{+}11 \pmod{18}.$$
 
-1. **Unconditional Minor-Arc Dispersion (Block A1, `0.963 MiB` pruned):** Rosser Type-I/II bilinear strips and mod-$18$ dispersion (Case A, Case A$(-2)$, Case B2) achieving uniform minor-arc bounds $O(X^{1 - 52\cdot 10^{-6}})$ for sieved prime sums and $O(X^{1 - 56\cdot 10^{-6}})$ for switched triple-factor weights $S_2, S_3$ up to $D_{\mathrm{ros}} = \lfloor (2X)^{0.496} \rfloor$.
-2. **Compact Cramér Pair Model & Frozen-Test Transference (Block A2, `1.483 MiB` pruned):** Two-scale compact Cramér models $\mu_{N,c}$ ($Z_{\mathrm{cram}} = (2N)^{0.002}$) and $\tilde{\mu}_{N,c}$ ($Y_{\mathrm{cram}} = (2N)^{8\cdot 10^{-5}}$), proving convolution transference within $10^{-10}(K+1) N \mathfrak{S}_5(m)$ outside at most $N^{1 - 10^{-4}}$ exceptions.
-3. **GRH Major-Arc Phase Freezing & Stage-2 Fourier Closure (Block A3, `1.134 MiB` pruned):** Explicit phase-frozen block reduction and non-coprime divisor fiber bounds on $\mathfrak{M}(Q_{\mathrm{arc}}, Q_{\mathrm{width}})$ ($Q_{\mathrm{arc}} = X^{17/10000}$), delivering uniform $L^\infty(\mathbb{T})$ Fourier approximation $(2N)^{1 - 514\cdot 10^{-7}}$ across $A_1, G_2, M_3$, and tail-split terms.
-4. **Razor-Sharp Linear-Sieve Margin & Dyadic Chaining (Block A4, `0.935 MiB` pruned):** At sifting ratio $s_0 = \frac{496}{125} = 3.968$, the explicit margin balance $+0.97631 - 0.80793 - 0.16713 = +0.00125 > \frac{11}{10000}$ closes all nine even residue classes mod $18$ via dyadic chaining.
+> **Theorem 1.2 (Main Theorem).** *Assume the Generalized Riemann Hypothesis (GRH) for all Dirichlet $L$-functions. Then there exists an absolute constant $C > 0$ such that for every integer $X \ge 2$,*
+>
+> $$\#\bigl\{\, n \in [4, X] \cap 2\mathbb{Z} \;:\; n \notin \mathcal{C}^* + \mathcal{C}^* \,\bigr\} \;\le\; C\, X^{\,1 - 10^{-4}}.$$
 
-### Publication Figures
-
-| Proof Architecture & 4-Block DAG | Multiscale Parameter Hierarchy |
-| :---: | :---: |
-| ![Proof Architecture](paper/figures/fig1_proof_architecture.png) | ![Parameter Scales](paper/figures/fig2_parameter_scales.png) |
-
-| Circle-Method Arcs & Bilinear Support Plane | Sharp Sieve Margin & Lean 4 Footprint |
-| :---: | :---: |
-| ![Circle & Bilinear](paper/figures/fig3_circle_bilinear.png) | ![Margin & Footprint](paper/figures/fig4_sieve_margin_footprint.png) |
+Equivalently, on the left-half interval $[4, \lfloor X/2 \rfloor]$ formalized directly in Lean 4 as `Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf`, the exceptional count is at most $C' X^{1 - 10^{-4}}$.
 
 ---
 
-## 中文简介
+## Modular Architecture
 
-本项目给出在广义黎曼猜想（GRH）下**全偶数类强迫三因子陈素数对（forced-three Chen prime pairs）哥德巴赫例外集幂节省上界**的完整解析数论论文与独立 **Lean 4.36** 机器形式化证明：
+The proof isolates its single GRH dependency in `ChenGrhInputs` and decomposes naturally into **four self-contained mathematical blocks**, each comfortably below $1.50\,\text{MiB}$ after kernel pruning:
 
-- **主定理**：定义强迫三因子陈素数集合 $\mathcal{C}^* = \{ p > 3 \text{ 素数} : 9 \nmid (p+2),\ \Omega((p+2)/\gcd(3,p+2)) \le 2 \}$。在 Dirichlet $L$-函数 GRH 下，存在常数 $C > 0$ 使对任意 $X \ge 2$，
-  $$\#\bigl\{ n \in [4, X] \cap 2\mathbb{Z} : n \notin \mathcal{C}^* + \mathcal{C}^* \bigr\} \le C\, X^{1 - 10^{-4}}.$$
-- **完整学术论文**：[`paper/main.pdf`](paper/main.pdf)（AMS `amsart` 国际期刊标准排版，含 4 幅矢量配图、完整参数字典、精确筛法余量推导与 BibTeX 文献表）。
-- **独立 Lean 4 形式化**：[`lean/Conjectures/Cuts/`](lean/Conjectures/Cuts/) 收录全部 **18 个可读模块**（原始体积 `6.465 MiB`，内核可达闭包 `4.515 MiB` / `4,928` 条常量 / `1,012` 条顶层声明），**0 `sorry`、0 守卫告警**，经 `lake build`（19,907 jobs）验证通过，且 `#print axioms` 严格仅依赖 `[propext, Classical.choice, Quot.sound]`。
+| Block | Mathematical Role | Key Quantitative Output | Lean 4 Footprint |
+| :--- | :--- | :--- | :--- |
+| **A1** | Unconditional minor-arc Rosser Type-I/II & mod-$18$ dispersion | $O(X^{1 - 52\cdot 10^{-6}})$ sieved primes; $O(X^{1 - 56\cdot 10^{-6}})$ switched $S_2, S_3$ | `1` module · `0.963 MiB` pruned · `222` decls |
+| **A2** | Two-scale compact Cramér model & Stage 1–2 ($G_2$) transfer | Frozen-test transfer $\|E\| \le N^{1 - 10^{-4}}$; Fourier $(2N)^{1 - 515\cdot 10^{-7}}$ | `7` modules · `1.483 MiB` pruned · `429` decls |
+| **A3** | GRH phase-frozen major arcs & Stage-2 ($M_3$, tail, Cramér) | Uniform $L^\infty(\mathbb{T})$ approximation $(2N)^{1 - 514\cdot 10^{-7}}$ | `4` modules · `1.134 MiB` pruned · `193` decls |
+| **A4** | Interface instantiation, sharp Brun margin & dyadic chaining | Certified net margin $+0.00125 > \frac{11}{10000}$ at $s_0 = \frac{496}{125}$ | `6` modules · `0.935 MiB` pruned · `168` decls |
 
 ---
 
-## Repository Structure
+## Visual Blueprint
 
-```text
-.
-├── paper/
-│   ├── main.tex                       # Full AMS journal LaTeX manuscript (XeLaTeX + BibTeX)
-│   ├── main.pdf                       # Compiled 17-page publication-ready PDF
-│   ├── references.bib                 # Analytic number theory & formalization bibliography
-│   └── figures/
-│       ├── generate_figures.py        # Reproducible matplotlib vector figure generator
-│       ├── fig1_proof_architecture.{pdf,png}
-│       ├── fig2_parameter_scales.{pdf,png}
-│       ├── fig3_circle_bilinear.{pdf,png}
-│       └── fig4_sieve_margin_footprint.{pdf,png}
-├── lean/
-│   ├── README.md                      # Lean 4.36 reproduction, module DAG, and axiom audit
-│   ├── Conjectures/Cuts/              # All 18 clean 0-sorry formalization modules
-│   └── metadata/
-│       ├── ARCHIVE_MANIFEST.md        # SHA256 & byte-size inventory of all 18 modules
-│       ├── SchemeA_Prerequisite_Statements.md  # 4-block natural interface declarations
-│       └── ScratchKernelClosure.tsv   # Exact 4,928-constant kernel closure dump
-├── LICENSE                            # Apache-2.0
-└── README.md
-```
+### 1. Proof Architecture & Four-Block Dependency DAG
+<p align="center">
+  <img src="paper/figures/fig1_proof_architecture.png" alt="Global proof architecture and four-block dependency DAG" width="96%"/>
+</p>
 
-## Reproducing the Paper & Figures
+### 2. Multiscale Parameter & Power-Saving Spectrum
+<p align="center">
+  <img src="paper/figures/fig2_parameter_scales.png" alt="Multiscale exponent spectrum across macroscopic and microscopic scales" width="96%"/>
+</p>
+
+### 3. Circle-Method Arcs & Rosser Type-I/II Bilinear Geometry
+<p align="center">
+  <img src="paper/figures/fig3_circle_bilinear.png" alt="Circle-method decomposition and bilinear support plane" width="96%"/>
+</p>
+
+### 4. Linear-Sieve Margin Waterfall ($s_0 = 3.968$) & Verification Footprint
+<p align="center">
+  <img src="paper/figures/fig4_sieve_margin_footprint.png" alt="Cumulative linear-sieve margin waterfall with inset zoom and Lean 4 footprint" width="96%"/>
+</p>
+
+---
+
+## Lean 4 Verification
+
+| Metric | Verified Result |
+| :--- | :--- |
+| **Lean / Mathlib** | Lean `4.36.0` · Mathlib `fc4f59e577feb1a495` (`goldbach-proofs` baseline `23bf681c`) |
+| **Target Theorem** | `Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf` (`CompactCramer.chen_goldbach_final`) |
+| **Build Status** | `lake build Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf` → `EXIT=0` (`19,907` jobs) |
+| **Kernel Axioms** | `[propext, Classical.choice, Quot.sound]` (`0 sorry`, `0 admit`, `0` custom `axiom`) |
+| **Static Guard Audit** | `0` guard issues across all `18` modules (`6.465 MiB` raw / `4.515 MiB` pruned / `4,928` constants) |
+
+<details>
+<summary><strong>Reproduce Figures & Paper PDF (XeLaTeX + BibTeX)</strong></summary>
 
 ```bash
-# 1. Regenerate all 4 vector figures (PDF + 300-DPI PNG)
+# 1. Regenerate hero banner + all 4 editorial figures (PDF + 300-DPI PNG)
 python paper/figures/generate_figures.py
 
-# 2. Compile the AMS journal paper (requires XeLaTeX + BibTeX)
+# 2. Compile the Libertinus AMS-style paper (requires XeLaTeX + BibTeX)
 cd paper
 xelatex main.tex
 bibtex main
@@ -88,8 +106,61 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-For reproducing the Lean 4.36 verification on top of the pinned `goldbach-proofs` toolchain, see [`lean/README.md`](lean/README.md).
+</details>
+
+<details>
+<summary><strong>Reproduce Lean 4.36 Verification & Axiom Audit</strong></summary>
+
+```bash
+git clone https://github.com/CGandGameEngineLearner/goldbach-proofs.git
+cd goldbach-proofs
+git checkout 23bf681cc35a73951b23e4b2a6fa753f536b5881
+
+# Copy the 18 clean proof modules
+cp /path/to/chen-forced-three-lean4/lean/Conjectures/Cuts/*.lean lean/Conjectures/Cuts/
+
+cd lean
+LEAN_NUM_THREADS=2 lake build Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf
+lake env lean --stdin <<'EOF'
+import Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf
+#print axioms Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf
+EOF
+```
+
+See [`lean/README.md`](lean/README.md) and [`lean/metadata/ARCHIVE_MANIFEST.md`](lean/metadata/ARCHIVE_MANIFEST.md) for SHA256 checksums and reusable Block A1–A4 interface declarations.
+
+</details>
+
+<details>
+<summary><strong>Citation (BibTeX)</strong></summary>
+
+```bibtex
+@misc{ZemengZhou2026ChenForcedThree,
+  author       = {Zemeng Zhou},
+  title        = {Power-Saving Exceptional Sets for Forced-Three Chen Prime Pairs under GRH: Compact Cram{\'e}r Transference, Modular Rosser Dispersion, and a Complete Lean 4 Formalization},
+  year         = {2026},
+  howpublished = {\url{https://github.com/dreamfarer-space/chen-forced-three-lean4}}
+}
+```
+
+</details>
+
+---
+
+## 中文学术导读
+
+本仓库完整收录了**在广义黎曼猜想（GRH）下全偶数类强迫三因子陈素数对（forced-three Chen prime pairs）哥德巴赫例外集幂节省上界**的英文学术论文（[`paper/main.pdf`](paper/main.pdf)）以及从零独立完成的 **Lean 4.36** 形式化证明代码库（[`lean/Conjectures/Cuts/`](lean/Conjectures/Cuts/)）。
+
+- **数学动机与主结果**：经典陈素数对（$p+2 \in P_2$）受模 $6$ 算术限制只能覆盖 $n \equiv 4 \pmod 6$；通过定义强迫三因子陈素数 $\mathcal{C}^*$（当 $3 \mid p+2$ 时剥去恰好一个因子 $3$ 且禁止 $9 \mid p+2$），容许剩余类扩充至 $R_{18} = \{1, 5, 11, 13, 17\}$，其和集 $R_{18} + R_{18}$ 完整覆盖模 $18$ 全部 9 个偶数剩余类。在 Dirichlet $L$-函数 GRH 下，我们严格证明全偶数区间 $[4, X]$ 内不能表为两强迫三因子陈素数之和的例外数满足 $O(X^{1 - 10^{-4}})$。
+- **核心证明结构（四大解耦模块）**：
+  1. **Block A1（无条件次弧色散）**：模 18 Rosser Type-I/II 双线性条带与切换三素数权重 $S_2, S_3$ 一致幂节省界（$X^{1 - 52\times 10^{-6}}$ 与 $X^{1 - 56\times 10^{-6}}$）；
+  2. **Block A2（紧致 Cramér 转移）**：两尺度紧致模型（$Y_{\mathrm{cram}} = (2N)^{8\times 10^{-5}}$, $Z_{\mathrm{cram}} = (2N)^{2\times 10^{-3}}$）及冰冻测试 $L^2$ 转移定理；
+  3. **Block A3（GRH 主弧分块与 Stage-2 闭环）**：相位冻结主弧分块、非互素除数纤维控制与 $(2N)^{1 - 514\times 10^{-7}}$ 一致 $L^\infty$ Fourier 逼近；
+  4. **Block A4（精确线性筛余量与二进拼接）**：在 $s_0 = 496/125 = 3.968$ 处严格认证净余量 $+0.97631 - 0.80793 - 0.16713 = +0.00125 > \frac{11}{10000}$，并通过 9 个模 18 配对与二进拼接完成主定理闭环。
+- **机器核验**：18 个可读 Lean 4.36 模块全部 `0 sorry`、`0` 守卫告警，内核最小可达闭包 `4.515 MiB`（`4,928` 条常量），`#print axioms` 严格仅依赖 `[propext, Classical.choice, Quot.sound]`。
+
+---
 
 ## License & Attribution
 
-Licensed under the [Apache License 2.0](LICENSE). The Lean 4 formalization builds on `Mathlib` (`v4.36.0`) and seven foundational modules from `CGandGameEngineLearner/goldbach-proofs` (see Section 9 of [`paper/main.pdf`](paper/main.pdf) and [`lean/README.md`](lean/README.md) for full credits).
+Licensed under the [Apache License 2.0](LICENSE). The Lean 4 formalization builds upon `Mathlib` (`v4.36.0`) and seven foundational modules from `CGandGameEngineLearner/goldbach-proofs` (see Section 9 of [`paper/main.pdf`](paper/main.pdf) and [`lean/README.md`](lean/README.md)).
