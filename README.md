@@ -57,11 +57,11 @@ Equivalently, on the left-half interval $[4, \lfloor X/2 \rfloor]$ formalized di
 
 ## Modular Architecture
 
-The proof isolates its single GRH dependency in `ChenGrhInputs` and decomposes naturally into **four self-contained mathematical blocks**, each comfortably below $1.50\,\text{MiB}$ after kernel pruning:
+The proof isolates its single GRH dependency in `ChenGrhInputs` and decomposes naturally into **four self-contained mathematical blocks**, each comfortably below $1.50\ \text{MiB}$ after kernel pruning:
 
 | Block | Mathematical Role | Key Quantitative Output | Lean 4 Footprint |
 | :--- | :--- | :--- | :--- |
-| **A1** | Unconditional minor-arc Rosser Type-I/II & mod-$18$ dispersion | $O(X^{1 - 52\cdot 10^{-6}})$ sieved primes; $O(X^{1 - 56\cdot 10^{-6}})$ switched $S_2, S_3$ | `1` module · `0.963 MiB` pruned · `222` decls |
+| **A1** | Unconditional minor-arc Rosser Type-I/II & mod $18$ dispersion | $O(X^{1 - 52\cdot 10^{-6}})$ sieved primes; $O(X^{1 - 56\cdot 10^{-6}})$ switched $S_2, S_3$ | `1` module · `0.963 MiB` pruned · `222` decls |
 | **A2** | Two-scale compact Cramér model & Stage 1–2 ($G_2$) transfer | Frozen-test transfer $\lvert E \rvert \le N^{1 - 10^{-4}}$; Fourier $(2N)^{1 - 515\cdot 10^{-7}}$ | `7` modules · `1.483 MiB` pruned · `429` decls |
 | **A3** | GRH phase-frozen major arcs & Stage-2 ($M_3$, tail, Cramér) | Uniform $L^\infty(\mathbb{T})$ approximation $(2N)^{1 - 514\cdot 10^{-7}}$ | `4` modules · `1.134 MiB` pruned · `193` decls |
 | **A4** | Interface instantiation, sharp Brun margin & dyadic chaining | Certified net margin $+0.00125 > \frac{11}{10000}$ at $s_0 = \frac{496}{125}$ | `6` modules · `0.935 MiB` pruned · `168` decls |
@@ -162,10 +162,10 @@ See [`lean/README.md`](lean/README.md) and [`lean/metadata/ARCHIVE_MANIFEST.md`]
 
 本仓库完整收录了**在广义黎曼猜想（GRH）下全偶数类强迫三因子陈素数对（forced-three Chen prime pairs）哥德巴赫例外集幂节省上界**的中英双语期刊级学术论文——**中文版** [`paper/main_zh.pdf`](paper/main_zh.pdf)（作者：**择梦舟**）与**英文版** [`paper/main.pdf`](paper/main.pdf)（Author: **dreamfarer**）——以及从零独立完成的 **Lean 4.36** 形式化证明代码库（[`lean/Conjectures/Cuts/`](lean/Conjectures/Cuts/)）。
 
-- **数学动机与主结果**：经典陈素数对（$p+2 \in P_2$）受模 $6$ 算术限制只能覆盖 $n \equiv 4 \pmod 6$；通过定义强迫三因子陈素数 $\mathcal{C}^*$（当 $3 \mid p+2$ 时剥去恰好一个因子 $3$ 且禁止 $9 \mid p+2$），容许剩余类扩充至 $R_{18} = \lbrace 1, 5, 11, 13, 17 \rbrace$，其和集 $R_{18} + R_{18}$ 完整覆盖模 $18$ 全部 9 个偶数剩余类。在 Dirichlet $L$-函数 GRH 下，我们严格证明全偶数区间 $[4, X]$ 内不能表为两强迫三因子陈素数之和的例外数满足 $O(X^{1 - 10^{-4}})$。
+- **数学动机与主结果**：经典陈素数对（ $p+2 \in P_2$ ）受模 $6$ 算术限制只能覆盖 $n \equiv 4 \pmod 6$；通过定义强迫三因子陈素数 $\mathcal{C}^*$（当 $3 \mid p+2$ 时剥去恰好一个因子 $3$ 且禁止 $9 \mid p+2$），容许剩余类扩充至 $R_{18} = \lbrace 1, 5, 11, 13, 17 \rbrace$，其和集 $R_{18} + R_{18}$ 完整覆盖模 $18$ 全部 9 个偶数剩余类。在 Dirichlet $L$-函数 GRH 下，我们严格证明全偶数区间 $[4, X]$ 内不能表为两强迫三因子陈素数之和的例外数满足 $O(X^{1 - 10^{-4}})$。
 - **核心证明结构（四大解耦模块）**：
-  1. **Block A1（无条件次弧色散）**：模 18 Rosser Type-I/II 双线性条带与切换三素数权重 $S_2, S_3$ 一致幂节省界（$X^{1 - 52\times 10^{-6}}$ 与 $X^{1 - 56\times 10^{-6}}$）；
-  2. **Block A2（紧致 Cramér 转移）**：两尺度紧致模型（$Y_{\mathrm{cram}} = (2N)^{8\times 10^{-5}}$, $Z_{\mathrm{cram}} = (2N)^{2\times 10^{-3}}$）及冰冻测试 $L^2$ 转移定理；
+  1. **Block A1（无条件次弧色散）**：模 18 Rosser Type-I/II 双线性条带与切换三素数权重 $S_2, S_3$ 一致幂节省界（ $X^{1 - 52\times 10^{-6}}$ 与 $X^{1 - 56\times 10^{-6}}$ ）；
+  2. **Block A2（紧致 Cramér 转移）**：两尺度紧致模型（ $Y_{\mathrm{cram}} = (2N)^{8\times 10^{-5}}$ 与 $Z_{\mathrm{cram}} = (2N)^{2\times 10^{-3}}$ ）及冰冻测试 $L^2$ 转移定理；
   3. **Block A3（GRH 主弧分块与 Stage-2 闭环）**：相位冻结主弧分块、非互素除数纤维控制与 $(2N)^{1 - 514\times 10^{-7}}$ 一致 $L^\infty$ Fourier 逼近；
   4. **Block A4（精确线性筛余量与二进拼接）**：在 $s_0 = 496/125 = 3.968$ 处严格认证净余量 $+0.97631 - 0.80793 - 0.16713 = +0.00125 > \frac{11}{10000}$，并通过 9 个模 18 配对与二进拼接完成主定理闭环。
 - **机器核验**：18 个可读 Lean 4.36 模块全部 `0 sorry`、`0` 守卫告警，内核最小可达闭包 `4.515 MiB`（`4,928` 条常量），`#print axioms` 严格仅依赖 `[propext, Classical.choice, Quot.sound]`。
