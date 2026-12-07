@@ -1,0 +1,18 @@
+﻿Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf : ∃ x1,
+  0 < x1 ∧
+    ∀ (x2 : ℕ),
+      2 ≤ x2 →
+        ↑{x4 ∈ Finset.Icc 4 (x2 / 2) |
+                Even x4 ∧
+                  ¬∃ x5 ∈ Finset.range (x4 + 1),
+                      (3 < x5 ∧
+                          Nat.Prime x5 ∧
+                            ¬9 ∣ x5 + 2 ∧ ((x5 + 2) / if 3 ∣ x5 + 2 then 3 else 1).primeFactorsList.length ≤ 2) ∧
+                        3 < x4 - x5 ∧
+                          Nat.Prime (x4 - x5) ∧
+                            ¬9 ∣ x4 - x5 + 2 ∧
+                              ((x4 - x5 + 2) / if 3 ∣ x4 - x5 + 2 then 3 else 1).primeFactorsList.length ≤ 2}.card ≤
+          x1 * ↑x2 ^ (1 - 1 / 10000)
+'Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.Goldbach.GrhProgressionError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]

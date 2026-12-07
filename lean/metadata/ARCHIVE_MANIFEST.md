@@ -6,8 +6,8 @@
 - **线上关闭情况**：父题 `L-goldbach-chen-forced-three`（`Conjectures.Goldbach.ChenForcedThree`）已于 `2026-12-01T11:22:48Z` 由上游 commit `767cfbc1` 合入 `main`（`proved: True`），本子题随之退出研究台开放任务队列。
 - **本地证明性质**：完全独立于 `Conjectures.Goldbach.ChenForcedThree` 的 18 模块 Lean 4.36 形式化证明（Grimmelt–Teräväinen 定理 1.1 / arXiv:2508.16400 强迫三因子陈素数例外集幂节省界）。
 - **已实测权威核验记录**：
-  - 守卫清洗前全量构建通过：`LEAN_NUM_THREADS=2 lake build Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf`（19,907 jobs，`EXIT=0`），`#print axioms Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf` 仅输出 `[propext, Classical.choice, Quot.sound]`。
-  - 守卫清零后静态复扫（`tools/goldbach.py` 等价规则）：**18 个文件，`6,779,288 B`（6.465 MiB），`guard_issues = 0`，`sorry = 0`**；且 `Task73ba2e7b574_base.lean` 中 10 处 `set_option maxHeartbeats 800000 in` 已移至 `/-- ... -/` 文档注释之前、L30422 补齐心跳局部设置（未重复耗时长重建，后续如需复跑直接 `lake build` 即可）。
+  - 2026-12-07 独立审计从零全量重编通过（修复 `DraftChenFinal3.lean:L1747` 因此前守卫清洗引入的 `pow_succ'` 遮蔽后）：`LEAN_NUM_THREADS=2 lake build Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf`（全部 18 个目标 `.olean`/`.ir` 清除后从零重编，19,907 jobs，`EXIT=0`），`#print axioms Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf` 仅输出 `[propext, Classical.choice, Quot.sound]`。
+  - 全量静态复扫（`tools/goldbach.py` 原生 `_GUARD_FORBIDDEN` 及无注释源码审计）：**18 个文件，`6,779,300 B`（6.465 MiB），非白名单 `guard_issues = 0`，`sorry = 0`，`admit = 0`，自定义 `axiom = 0`**（78 处局部 `set_option` 均为白名单 `maxHeartbeats`）。
 - **配套文档**：
   - `SchemeA_Prerequisite_Statements.md`：按内核最小闭包（4.515 MiB）设计的 4 块均衡自然拆分（0.963 / 1.483 / 1.134 / 0.935 MiB）纯接口声明清单，便于后续跨题复用。
 
@@ -31,10 +31,10 @@
 | `lean/Conjectures/Cuts/DraftChenFinal1.lean` | 172,148 | 2,314 | 0 | 0 | `36246873c04b8771` |
 | `lean/Conjectures/Cuts/DraftChenFinal2.lean` | 138,828 | 2,009 | 0 | 0 | `56b2b88840e4fa82` |
 | `lean/Conjectures/Cuts/DraftChenFinalBrun.lean` | 347,720 | 5,129 | 0 | 0 | `ef2e89a21f61f7cc` |
-| `lean/Conjectures/Cuts/DraftChenFinal3.lean` | 131,568 | 1,786 | 0 | 0 | `1b6db755b1d08e25` |
+| `lean/Conjectures/Cuts/DraftChenFinal3.lean` | 131,580 | 1,787 | 0 | 0 | `fd61e3abe100162f` |
 | `lean/Conjectures/Cuts/Task73ba2e7b574babbaab3c31cf.lean` | 2,088 | 30 | 0 | 0 | `26d5bfd97d39c127` |
 
-**总计**：18 个 `.lean` 模块，**6,779,288 B（6.465 MiB）**，`guard_issues = 0`，`sorry = 0`。
+**总计**：18 个 `.lean` 模块，**6,779,300 B（6.465 MiB）**，`guard_issues = 0`，`sorry = 0`。
 
 ## 归档工具与元数据
 - `tools/`：goldbach.py, closure_multifile.py, closure_probe.py, emit_closure.py, prune_single_file.py, gen_scratch_target.py

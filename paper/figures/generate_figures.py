@@ -142,10 +142,10 @@ def make_hero_banner():
         fontsize=8.6, color="#94A3B8", va="center", ha="right", style="italic", zorder=4
     )
 
-    # Bottom metadata strip (using STSong / SimSun fallback for CJK name)
+    # Bottom metadata strip
     ax.text(
         0.85, 0.52,
-        "Author: dreamfarer   |   18 Lean Modules   |   0 sorry   |   4,928 Kernel Constants   |   Standard 3 Axioms",
+        "Author: dreamfarer   |   18 Lean Modules   |   0 sorry   |   4,928 Kernel Constants   |   Conditional on GRH",
         fontsize=8.3, color="#CBD5E1", va="center", ha="left", zorder=3
     )
 
@@ -239,12 +239,12 @@ def make_fig1():
         boxstyle="round,pad=0.0,rounding_size=0.03",
         facecolor=INK, edgecolor="none", zorder=3
     ))
-    ax.text(0.42, 5.79, "ANALYTIC & FORMAL FOUNDATIONS   (GRH + Mathlib v4.36 + 7 Verified Community Modules)",
+    ax.text(0.42, 5.79, "ANALYTIC & FORMAL FOUNDATIONS   (GRH + Mathlib v4.36 + 7 Direct / 1 Transitive Community Modules)",
             fontsize=8.4, fontweight="bold", color=INK, va="center", ha="left", zorder=4)
     ax.text(0.42, 5.44,
             r"Dirichlet GRH $\Rightarrow$ $|\psi(X;q,a) - X/\varphi(q)| \leq C\sqrt{X}\log^2(2qX)$    $\cdot$    "
-            r"Analytic Large Sieve    $\cdot$    Rosser & Brun Sieves    $\cdot$    Mod-$18$ Arithmetic",
-            fontsize=8.2, color="#334155", va="center", ha="left", zorder=4)
+            r"Weyl / Fejér Dispersion & Parseval    $\cdot$    Rosser & Brun Sieves    $\cdot$    Mod-$18$ Arithmetic",
+            fontsize=8.0, color="#334155", va="center", ha="left", zorder=4)
 
     # Three mid-tier modular cards
     w_c = 3.44
@@ -255,10 +255,10 @@ def make_fig1():
         "BLOCK A1  ·  UNCONDITIONAL",
         "Minor-Arc Rosser Dispersion",
         [
-            r"Rosser Type-I/II bilinear strips ($D_{\mathrm{ros}} = x^{0.496}$)",
-            r"Mod-$18$ Case A, Case A$(-2)$, and Case B2",
+            r"2-stage Vaughan + Rosser Type-I/II ($D_{\mathrm{ros}} \approx x^{0.496}$)",
+            r"Case A, Case B2 (strip), & switched Case A$(-2)$",
             r"Sieved primes:  $O(X^{1 - 52\times 10^{-6}})$ on $\mathfrak{m}$",
-            r"Switched $S_2, S_3$:  $O(X^{1 - 56\times 10^{-6}})$ on $\mathfrak{m}$",
+            r"Switched $S_2$ ($A_2$ tail), $S_3$:  $O(X^{1 - 56\times 10^{-6}})$",
         ],
         accent=NAVY,
         footer="Lean: 1 module  ·  0.963 MiB pruned  ·  222 decls"
@@ -271,7 +271,7 @@ def make_fig1():
         [
             r"Forced-three weight $F_{\mathrm{chen}}$ on $I_N = (x^{0.99}, x]$",
             r"Two-scale model $\mu_{N,c}, \tilde{\mu}_{N,c}$ ($Z = x^{0.002}$)",
-            r"Frozen-test $L^2$ transfer:  $|E| \leq N^{1 - 10^{-4}}$",
+            r"Frozen-test Bessel/Markov:  $|E| \leq N^{1 - 10^{-4}}$",
             r"Stage 1 ($A_1$) & $G_2$ Fourier:  $(2N)^{1 - 515\times 10^{-7}}$",
         ],
         accent=TEAL,
@@ -283,10 +283,10 @@ def make_fig1():
         "BLOCK A3  ·  GRH MAJOR ARCS",
         "Stage-2 GRH & Tail/M3 Closure",
         [
-            r"Phase-frozen major-arc blocks ($q_0 \leq X^{0.0017}$)",
-            r"Non-coprime divisor fiber bounds $(d, q_0) > 1$",
-            r"$M_3$ & tail Fourier:  $(2N)^{1 - 514\times 10^{-7}}$",
-            r"Main-term ratio $R_{\mathrm{main}} \geq \frac{9}{20} W_5(Y_{\mathrm{mid}})/W_5(z)$",
+            r"Right-frozen major arcs ($q_0 \leq X^{0.0017}$)",
+            r"Non-coprime fiber bounds $(d, q_0) > 1$ ($Y_{\mathrm{mid}}^{-1}$)",
+            r"$A_2, M_3$, tail & $S_{\mathrm{cram}}$:  $(2N)^{1 - 514\times 10^{-7}}$",
+            r"Total $W_{\mathrm{sieved}} - \mathrm{Surr}_{\mathrm{total}}$:  $(2N)^{1 - 513\times 10^{-7}}$",
         ],
         accent=SLATE,
         footer="Lean: 4 modules  ·  1.134 MiB pruned  ·  193 decls"
@@ -298,13 +298,13 @@ def make_fig1():
         "BLOCK A4  ·  SYNTHESIS & MAIN THEOREM",
         "Interface Instantiation, Sharp Sieve Margin, and Dyadic Chaining",
         [
-            r"Instantiate $\mathtt{ChenGrhInputs}$ & $\mathtt{Step4ExtraInputs}$ from GRH + Block A1;  middle-prime Bessel/Markov Fourier error",
-            r"Certified linear-sieve margin at $s_0 = 496/125$:   $+0.97631 - 0.80793 - 0.16713 = +0.00125 > \frac{11}{10000}$",
-            r"Cover all $9$ even residue classes mod $18$ via $R_{18} + R_{18}$  $\Longrightarrow$  $\#\{n \in [4, X] \cap 2\mathbb{Z} : n \notin \mathcal{C}^* + \mathcal{C}^*\} \leq C\, X^{1 - 10^{-4}}$",
+            r"Instantiate $\mathtt{ChenGrhInputs}$ & $\mathtt{Step4ExtraInputs}$; middle-prime $L^\infty$ Fourier ($[Y_{\mathrm{mid}}, P_{\mathrm{two}})$) + $F_{\mathrm{chen}} \leq 32000\mu_{N,c}$",
+            r"Certified sieve margin ($s_0 = 496/125$):  exact $+0.00125$, Lean rational $+0.001108 > \frac{11}{10000}$; transfer $\kappa = \frac{109}{100000}$",
+            r"Conv. margin $+1.23\times 10^{-8} N\mathfrak{S}_5(m) > 0$, $|E| \leq 6 N^{1-10^{-4}}$ $\Longrightarrow$ all $9$ even classes mod $18$: $\#\mathrm{Exc} \leq C X^{1 - 10^{-4}}$",
         ],
         accent=CRIMSON,
         bg="#FFFDFD",
-        footer="Lean: 6 modules  ·  0.935 MiB pruned  ·  168 decls   |   Total kernel closure: 4.515 MiB  ·  4,928 constants  ·  Axioms: [propext, Classical.choice, Quot.sound]"
+        footer="Lean: 6 modules · 0.935 MiB pruned · 168 decls  |  Closure: 4.515 MiB · 4,928 constants  |  Conditional on GRH (discharged via pinned Main)"
     )
 
     # Arrows from Foundations
@@ -350,12 +350,13 @@ def make_fig2():
              bbox=dict(boxstyle="round,pad=0.28", fc="#EFF6FF", ec="#BFDBFE", lw=0.8))
 
     macro = [
-        (0.0020, r"$Z_{\mathrm{cram}}$", "0.0020", +0.58, TEAL, 0.006),
+        (0.0020, r"$Z_{\mathrm{cram}}$", "0.0020", +0.58, TEAL, 0.004),
+        (0.0160, r"$P_{\mathrm{two}}$", "0.0160", -0.58, TEAL, 0.055),
         (0.1250, r"$z_{\mathrm{chen}}=(2N)^{1/8}$", "0.1250", +0.58, NAVY, 0.125),
-        (0.1800, r"$V_{\mathrm{v2}}$", "0.1800", -0.58, SLATE, 0.180),
+        (0.1800, r"$V_{\mathrm{v2}}$", "0.1800", -0.58, SLATE, 0.185),
         (0.2400, r"$U_{\mathrm{v}}$", "0.2400", +0.58, SLATE, 0.255),
-        (0.3307, r"$w_{M_3} \approx D_{\mathrm{ros}}^{2/3}$", "0.3307", -0.58, AMBER, 0.335),
-        (0.4900, r"$D'_{M_3}$", "0.4900", +0.58, CRIMSON, 0.450),
+        (0.3327, r"$P_{\mathrm{cut}}, w_{M_3}$", "0.3307–0.3327", -0.58, AMBER, 0.340),
+        (0.4650, r"$D_{\mathrm{mid}}, D'_{M_3}$", "0.465–0.490", +0.58, CRIMSON, 0.455),
         (0.4960, r"$D_{\mathrm{ros}}$", "0.4960", -0.58, NAVY, 0.545),
         (0.9900, r"$L_{\mathrm{cut}}$", "0.9900", +0.58, TEAL, 0.920),
         (1.0000, r"$2N$", "1.0000", -0.58, INK, 1.005),
@@ -385,13 +386,13 @@ def make_fig2():
     ax2.plot([8e-6, 3.2e-3], [0, 0], color=INK, lw=2.0, solid_capstyle="round", zorder=2)
 
     micro = [
-        (1.0e-5,  r"$P_1$",            r"$10^{-5}$",           +0.55, NAVY,    1.0e-5,  "o"),
-        (5.14e-5, r"$\delta_{\mathrm{St2}}$", r"$5.14\times 10^{-5}$", -0.55, CRIMSON, 2.8e-5,  "D"),
+        (1.0e-5,  r"$P_1^{\mathrm{A1}}$",  r"$10^{-5}$",           +0.55, NAVY,    1.0e-5,  "o"),
+        (5.14e-5, r"$\delta_{\mathrm{St2}}$", r"$5.14\times 10^{-5}$", -0.55, CRIMSON, 2.7e-5,  "D"),
         (5.5e-5,  r"$Y_{\mathrm{mid}}$", r"$5.5\times 10^{-5}$",  +0.55, TEAL,    5.5e-5,  "o"),
         (8.0e-5,  r"$Y_{\mathrm{cram}}$", r"$8.0\times 10^{-5}$",  -0.55, SLATE,   1.05e-4, "o"),
         (1.0e-4,  r"$\delta_{\mathrm{exc}}$", r"$10^{-4}$",           +0.55, CRIMSON, 1.65e-4, "D"),
-        (5.0e-4,  r"$D_b$",            r"$5.0\times 10^{-4}$",  -0.55, AMBER,   5.0e-4,  "o"),
-        (1.6e-3,  r"$D_b^{\max}$",     r"$1.6\times 10^{-3}$",  +0.55, AMBER,   1.12e-3, "o"),
+        (5.0e-4,  r"$D_b^{\mathrm{A1}}$",  r"$5.0\times 10^{-4}$",  -0.55, AMBER,   5.0e-4,  "o"),
+        (1.6e-3,  r"$D_b^{\mathrm{A2}}$",  r"$1.6\times 10^{-3}$",  +0.55, AMBER,   1.12e-3, "o"),
         (1.7e-3,  r"$Q_{\mathrm{arc}}, Q_w$", r"$1.7\times 10^{-3}$", -0.55, NAVY, 1.75e-3, "o"),
         (2.0e-3,  r"$Z_{\mathrm{cram}}$", r"$2.0\times 10^{-3}$", +0.55, TEAL,    2.90e-3, "o"),
     ]
@@ -447,9 +448,9 @@ def make_fig3():
     ax1.axhline(0.52, color=CRIMSON, ls="-.", lw=1.15, zorder=3)
     ax1.axhline(0.514, color=AMBER, ls=":", lw=1.25, zorder=3)
 
-    # Direct clean labels (no giant legend!)
-    ax1.text(0.50, 2.50, "Type-I/II & Vaughan\ndispersion envelope",
-             fontsize=8.2, fontweight="bold", color=NAVY, ha="center", va="center")
+    # Direct clean labels (explicitly marked schematic!)
+    ax1.text(0.50, 2.50, "Schematic dispersion envelope\n(proved uniform floors below)",
+             fontsize=8.0, fontweight="bold", color=NAVY, ha="center", va="center")
     ax1.text(0.50, 3.45, r"Minor arcs $\mathfrak{m}$  ($X^{17/10^4} < q_0 \leq X/Q_w$)",
              fontsize=8.0, color="#475569", ha="center", va="center",
              bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#CBD5E1", lw=0.65))
@@ -479,11 +480,11 @@ def make_fig3():
     ax1.set_ylim(0.0, 4.25)
     ax1.set_xticks([0.0, 0.11, 0.50, 0.89, 1.0])
     ax1.set_xticklabels([r"$0$", r"$0.0017$", r"$0.50$", r"$0.9983$", r"$1$"])
-    ax1.set_xlabel(r"Dirichlet denominator scale $\log_X q_0$ (expanded at endpoints)", labelpad=5)
+    ax1.set_xlabel(r"Dirichlet denominator scale $\log_X q_0$ (schematic, expanded at ends)", labelpad=5)
     ax1.set_ylabel(r"Power-saving exponent $\delta$ (units of $10^{-4}$)", labelpad=5)
-    ax1.set_title("(a) Circle-Method Decomposition & Saving Floor", loc="left", color=INK, pad=10)
+    ax1.set_title("(a) Circle-Method Saving Floors (Schematic)", loc="left", color=INK, pad=10)
 
-    # --- Panel (b): Clean Bilinear Support Plane with Top Horizontal Legend ---
+    # --- Panel (b): Clean Schematic Bilinear & E_3 Switching Geometry ---
     ax2.set_xlim(0.0, 0.55)
     ax2.set_ylim(0.0, 0.55)
 
@@ -491,8 +492,9 @@ def make_fig3():
                       facecolor="#DBEAFE", edgecolor=NAVY, lw=1.0, alpha=0.82, zorder=2)
     poly_t2 = Polygon([(0.12, 0.12), (0.376, 0.12), (0.12, 0.376)], closed=True,
                       facecolor="#CCFBF1", edgecolor=TEAL, lw=1.1, alpha=0.85, zorder=3)
-    poly_m3 = Polygon([(0.125, 0.125), (0.3307, 0.125), (0.3307, 0.3307)], closed=True,
-                      facecolor="#FEF3C7", edgecolor=AMBER, lw=1.1, alpha=0.80, hatch="///", zorder=4)
+    # Actual E_3 / M_3 prime-factor region: 1/8 <= log(p_1) <= 1/3 < log(p_2) <= (1 - log(p_1))/2
+    poly_m3 = Polygon([(0.125, 1.0/3.0), (1.0/3.0, 1.0/3.0), (0.125, 0.4375)], closed=True,
+                      facecolor="#FEF3C7", edgecolor=AMBER, lw=1.1, alpha=0.85, hatch="///", zorder=4)
     ax2.add_patch(poly_t1)
     ax2.add_patch(poly_t2)
     ax2.add_patch(poly_m3)
@@ -500,35 +502,38 @@ def make_fig3():
     xs = np.linspace(0.0, 0.496, 120)
     ax2.plot(xs, 0.496 - xs, color=CRIMSON, ls="--", lw=1.6, zorder=5)
     ax2.axvline(0.125, color=NAVY, ls=":", lw=0.9, alpha=0.75, zorder=2)
-    ax2.axhline(0.125, color=NAVY, ls=":", lw=0.9, alpha=0.75, zorder=2)
+    ax2.axhline(1.0/3.0, color=AMBER, ls=":", lw=0.9, alpha=0.75, zorder=2)
 
     # Crisp direct region labels
     ax2.text(0.36, 0.055, "Type-I  (linear)", fontsize=8.0, fontweight="bold", color=NAVY, ha="center", va="center", zorder=6)
-    ax2.text(0.175, 0.250, "Type-II\n(Case A/B2)", fontsize=7.6, fontweight="bold", color=TEAL, ha="center", va="center", zorder=6)
-    ax2.text(0.268, 0.185, r"$M_3$", fontsize=9.0, fontweight="bold", color="#92400E", ha="center", va="center", zorder=6,
-             bbox=dict(boxstyle="round,pad=0.14", fc="#FFFBEB", ec="none", alpha=0.85))
+    ax2.text(0.215, 0.210, "Type-II\n(Case A / B2)", fontsize=7.6, fontweight="bold", color=TEAL, ha="center", va="center", zorder=6)
+    ax2.text(0.195, 0.365, r"$E_3$ / $M_3$", fontsize=8.3, fontweight="bold", color="#92400E", ha="center", va="center", zorder=6,
+             bbox=dict(boxstyle="round,pad=0.14", fc="#FFFBEB", ec="none", alpha=0.88))
 
-    ax2.annotate(r"$z = (2X)^{1/8}$", xy=(0.125, 0.445), xytext=(0.015, 0.490),
-                 fontsize=7.9, color=NAVY, fontweight="bold",
+    ax2.annotate(r"$z = (2X)^{1/8}$", xy=(0.125, 0.465), xytext=(0.012, 0.505),
+                 fontsize=7.8, color=NAVY, fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.75))
-    ax2.annotate(r"Rosser level $d\cdot p_1 = (2X)^{0.496}$", xy=(0.355, 0.141), xytext=(0.30, 0.42),
-                 fontsize=7.6, color=CRIMSON, fontweight="bold", ha="center",
+    ax2.annotate(r"Rosser level $d\cdot p_1 = (2X)^{0.496}$", xy=(0.355, 0.141), xytext=(0.35, 0.445),
+                 fontsize=7.5, color=CRIMSON, fontweight="bold", ha="center",
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.8, connectionstyle="arc3,rad=-0.12"))
+    ax2.annotate(r"$y = (2X)^{1/3}$", xy=(0.38, 1.0/3.0), xytext=(0.45, 0.30),
+                 fontsize=7.4, color="#92400E", fontweight="bold", ha="center",
+                 arrowprops=dict(arrowstyle="->", color=AMBER, lw=0.75))
 
     # Top clean legend strip (never inside data!)
     leg_handles = [
         Rectangle((0, 0), 1, 1, fc="#DBEAFE", ec=NAVY, lw=0.8, label=r"Type-I ($d \leq x^{0.494}$)"),
         Rectangle((0, 0), 1, 1, fc="#CCFBF1", ec=TEAL, lw=0.8, label="Rosser Type-II"),
-        Rectangle((0, 0), 1, 1, fc="#FEF3C7", ec=AMBER, lw=0.8, hatch="///", label=r"$M_3$ switch"),
+        Rectangle((0, 0), 1, 1, fc="#FEF3C7", ec=AMBER, lw=0.8, hatch="///", label=r"$E_3$ ($p_1 \leq y < p_2$)"),
     ]
     ax2.legend(handles=leg_handles, loc="upper center", bbox_to_anchor=(0.50, 1.03),
-               ncol=3, frameon=False, fontsize=7.3, handlelength=1.2, columnspacing=0.9)
+               ncol=3, frameon=False, fontsize=7.2, handlelength=1.2, columnspacing=0.85)
 
     despine(ax2)
     ax2.grid(color=GRID_COL, lw=0.65, zorder=0)
-    ax2.set_xlabel(r"Divisor / first-factor scale $\alpha = \log_{2X}(d)$", labelpad=5)
-    ax2.set_ylabel(r"Complementary scale $\beta = \log_{2X}(p_1)$", labelpad=5)
-    ax2.set_title("(b) Rosser Type-I/II & $M_3$ Support Plane", loc="left", color=INK, pad=18)
+    ax2.set_xlabel(r"Divisor / first-factor scale $\alpha = \log_{2X}(\cdot)$", labelpad=5)
+    ax2.set_ylabel(r"Complementary / second-factor scale $\beta = \log_{2X}(\cdot)$", labelpad=5)
+    ax2.set_title("(b) Bilinear & $E_3$ Support Regions (Schematic)", loc="left", color=INK, pad=18)
 
     save_both(fig, "fig3_circle_bilinear")
 
@@ -578,10 +583,10 @@ def make_fig4():
     ax1.set_xticks(xs)
     ax1.set_xticklabels([
         r"$A_1$" + "\n(main)",
-        r"$-\frac{1}{2}A_2$" + "\n(semiprime)",
-        r"$-\frac{1}{2}M_3$" + "\n(triple)",
+        r"$-\frac{1}{2}A_{2,\mathrm{cut}}$" + "\n(semiprime)",
+        r"$-\frac{1}{2}(M_3\!+\!\mathrm{tail})$" + "\n(triple+tail)",
         "Net\nmargin",
-    ], fontsize=8.1)
+    ], fontsize=8.0)
     ax1.set_xlim(-0.55, 3.68)
     ax1.set_ylim(0, 1.12)
     despine(ax1)
@@ -589,20 +594,23 @@ def make_fig4():
     ax1.set_ylabel(r"Cumulative coefficient / $W_5(Y_{\mathrm{mid}}-1)$", labelpad=5)
     ax1.set_title(r"(a) Linear-Sieve Margin Waterfall  ($s_0 = 3.968$)", loc="left", color=INK, pad=10)
 
-    # Magnified Inset Loupe cleanly positioned to the right of bar 1 (zero overlap!)
-    axins = ax1.inset_axes([0.55, 0.46, 0.42, 0.44])
+    # Magnified Inset Loupe showing BOTH exact real margin (+12.48) and Lean rational cert (+11.08) vs floor 11
+    lean_rat = 11.0785
+    axins = ax1.inset_axes([0.54, 0.45, 0.43, 0.45])
     axins.set_facecolor("#F8FAFC")
-    axins.bar([0], [net * 1e4], width=0.40, color=TEAL, edgecolor="none", alpha=0.92, zorder=3)
+    axins.bar([0, 1], [net * 1e4, lean_rat], width=0.52, color=[TEAL, SLATE], edgecolor="none", alpha=0.92, zorder=3)
     axins.axhline(floor_val * 1e4, color=CRIMSON, ls="--", lw=1.25, zorder=4)
-    axins.text(0, net * 1e4 + 0.7, f"+{net*1e4:.2f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=TEAL)
-    axins.text(0.42, floor_val * 1e4 - 0.5, r"floor $11$", ha="right", va="top", fontsize=7.1, fontweight="bold", color=CRIMSON)
-    axins.set_xlim(-0.48, 0.48)
-    axins.set_ylim(0, 16.5)
-    axins.set_xticks([0])
-    axins.set_xticklabels(["Net margin"], fontsize=7.2)
-    axins.set_ylabel(r"$\times 10^{-4}$", fontsize=7.1, labelpad=1)
-    axins.tick_params(axis="y", labelsize=6.9)
-    axins.set_title("Zoom: surviving margin", fontsize=7.5, fontweight="bold", color=INK, pad=3)
+    axins.text(0, net * 1e4 + 0.6, f"+{net*1e4:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=TEAL)
+    axins.text(1, lean_rat + 0.6, f"+{lean_rat:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=SLATE)
+    axins.text(0.50, 9.2, r"floor $11$", ha="center", va="top", fontsize=6.8, fontweight="bold", color=CRIMSON,
+               bbox=dict(boxstyle="round,pad=0.14", fc="#F8FAFC", ec="none", alpha=0.92), zorder=5)
+    axins.set_xlim(-0.56, 1.54)
+    axins.set_ylim(0, 16.8)
+    axins.set_xticks([0, 1])
+    axins.set_xticklabels(["Exact", "Lean cert."], fontsize=6.9)
+    axins.set_ylabel(r"$\times 10^{-4}$", fontsize=7.0, labelpad=1)
+    axins.tick_params(axis="y", labelsize=6.8)
+    axins.set_title("Zoom: surviving margin", fontsize=7.4, fontweight="bold", color=INK, pad=3)
     for sp in ["top", "right"]:
         axins.spines[sp].set_visible(False)
     for sp in ["left", "bottom"]:

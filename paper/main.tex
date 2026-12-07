@@ -1,14 +1,14 @@
 \documentclass[11pt,a4paper]{article}
 
 % =============================================================================
-% Premium Journal Typography (XeLaTeX + Libertinus Serif/Math + STSong CJK)
+% Premium Journal Typography (XeLaTeX + Libertinus Serif/Math)
 % =============================================================================
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{libertinus}
 
 \usepackage{geometry}
-\geometry{top=25mm, bottom=25mm, left=24mm, right=24mm, headheight=22pt, headsep=9mm}
-\linespread{1.12}
+\geometry{top=24mm, bottom=24mm, left=23mm, right=23mm, headheight=22pt, headsep=9mm}
+\linespread{1.11}
 
 \usepackage{xcolor}
 \definecolor{Ink}{HTML}{0F172A}
@@ -26,6 +26,7 @@
 \usepackage{booktabs}
 \usepackage{colortbl}
 \usepackage{array}
+\usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{enumitem}
 \usepackage{placeins}
@@ -35,7 +36,10 @@
 \usepackage{fancyhdr}
 \usepackage[font=small,labelfont={bf,color=OxfordNavy},labelsep=period,margin=6pt]{caption}
 \usepackage{tocloft}
+\usepackage{xurl}
+\emergencystretch=1.8em
 \usepackage[colorlinks=true,linkcolor=OxfordNavy,citecolor=EditorialTeal,urlcolor=OxfordNavy]{hyperref}
+\urlstyle{tt}
 
 % =============================================================================
 % Running Headers & Footers (Forum of Mathematics / Cambridge Style)
@@ -61,19 +65,19 @@
   {\large\bfseries\color{OxfordNavy}}
   {\thesection.}{0.55em}{}
   [\vspace{-0.45em}{\color{RuleGray}\rule{\textwidth}{0.4pt}}]
-\titlespacing*{\section}{0pt}{1.5em}{0.75em}
+\titlespacing*{\section}{0pt}{1.45em}{0.7em}
 
 \titleformat{\subsection}
   {\normalsize\bfseries\color{Ink}}
   {\thesubsection.}{0.5em}{}
-\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
+\titlespacing*{\subsection}{0pt}{1.05em}{0.38em}
 
-% Compact 1-level Table of Contents (fits 100% on Page 1 with zero spillover)
+% Compact 1-level Table of Contents (fits cleanly on Page 1)
 \setcounter{tocdepth}{1}
 \renewcommand{\contentsname}{\normalsize\bfseries\color{OxfordNavy} Contents}
-\setlength{\cftbeforesecskip}{0.8pt}
-\setlength{\cftbeforetoctitleskip}{4pt}
-\setlength{\cftaftertoctitleskip}{4pt}
+\setlength{\cftbeforesecskip}{0.5pt}
+\setlength{\cftbeforetoctitleskip}{3pt}
+\setlength{\cftaftertoctitleskip}{3pt}
 \renewcommand{\cftsecfont}{\small\color{Ink}}
 \renewcommand{\cftsecpagefont}{\small\color{MutedGray}}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
@@ -102,7 +106,6 @@
 \theoremstyle{oxfordrem}
 \newtheorem{remark}[theorem]{Remark}
 
-% Subtle left-accented callout boxes for key theorems (kept intact, never orphan-split!)
 \newtcolorbox{keyresult}[1][OxfordNavy]{
   enhanced,
   colback=BoxTint,
@@ -132,8 +135,8 @@
   boxrule=0pt,
   leftrule=2.6pt,
   arc=2pt,
-  left=11pt, right=11pt, top=7pt, bottom=7pt,
-  before skip=6pt, after skip=6pt
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  before skip=5pt, after skip=5pt
 }
 
 % =============================================================================
@@ -169,21 +172,21 @@
 \vspace{3pt}
 \noindent{\color{OxfordNavy}\rule{\textwidth}{1.1pt}}
 
-\vspace{10pt}
+\vspace{9pt}
 \noindent
 {\fontsize{18.5}{22.5}\selectfont\bfseries\color{Ink}
 Power-Saving Exceptional Sets for Forced-Three\\[2pt]
 Chen Prime Pairs under GRH}
 
-\vspace{5pt}
+\vspace{4pt}
 \noindent
 {\large\itshape\color{SlateText}
 Compact Cram\'er Transference, Modular Rosser Dispersion, and a Complete Lean~4 Formalization}
 
-\vspace{9pt}
+\vspace{8pt}
 \noindent
 {\normalsize\bfseries\color{Ink} dreamfarer} \quad
-{\small\color{MutedGray} Independent Researcher \;\;$\cdot$\;\; \texttt{github.com/dreamfarer-space/chen-forced-three-lean4}}
+{\footnotesize\color{MutedGray} Independent Researcher \;\;$\cdot$\;\; \nolinkurl{github.com/dreamfarer-space/chen-forced-three-lean4}}
 
 \vspace{3pt}
 \noindent
@@ -191,17 +194,21 @@ Compact Cram\'er Transference, Modular Rosser Dispersion, and a Complete Lean~4 
 \textbf{MSC 2020:} Primary 11P32, 11N36; Secondary 11L07, 11N35, 68V20.\quad
 \textbf{Keywords:} Goldbach problem, Chen primes, exceptional set, linear sieve, compact Cram\'er model, GRH, Lean~4.}
 
-\vspace{5pt}
+\vspace{4pt}
 \begin{abstractbox}
 \noindent{\small\bfseries\color{OxfordNavy} Abstract.}\enspace
 {\small
-Let $\cC^*$ denote the set of \emph{forced-three Chen primes}, namely primes $p>3$ such
+Let $\cC^*$ denote the set of \emph{forced-three Chen primes}, namely primes $p > 3$ such
 that $9 \nmid (p+2)$ and the reduced shift $(p+2)/\gcd(3,p+2)$ has at most two prime
-factors counted with multiplicity. Unlike classical Chen primes, which are confined modulo~$6$
-to $p \equiv 5 \pmod{6}$ and thus only cover even integers $n \equiv 4 \pmod{6}$ as
-pairwise sums, the residue set $R_{18} = \{1,5,11,13,17\}$ admissible for $\cC^*$
-satisfies $R_{18} + R_{18} \equiv 2\Z/18\Z$, covering all nine even residue classes
-modulo~$18$.
+factors counted with multiplicity. For classical Chen primes ($\Omega(p+2) \le 2$),
+Grimmelt and Ter\"av\"ainen established a power-saving exceptional-set bound for even
+integers $n \equiv 4 \pmod{6}$ using the residue class $p \equiv 5 \pmod{6}$; although
+classical Chen primes also occur in $p \equiv 1 \pmod{6}$ (e.g.\ $p = 13$, where
+$15 = 3\cdot 5$), producing a positive-density lower bound in $p \equiv 1 \pmod{6}$
+requires $p$ and $(p+2)/3$ to be simultaneously prime, an open twin-prime-type problem.
+Stripping the single forced factor of $3$ while forbidding $9 \mid (p+2)$ makes all five
+classes $R_{18} = \{1,5,11,13,17\}$ accessible to linear-sieve switching, and
+$R_{18} + R_{18} \equiv 2\Z/18\Z$ covers all nine even residue classes modulo~$18$.
 
 Assuming the Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions, we prove a
 power-saving upper bound for the binary Goldbach exceptional set in $\cC^*$: there exists
@@ -211,26 +218,32 @@ an absolute constant $C > 0$ such that for every integer $X \ge 2$,
   \;\le\; C\, X^{1 - 10^{-4}}.
 \]
 Our proof develops a fully explicit, modular synthesis of four components:
-(i)~unconditional minor-arc dispersion estimates for Rosser Type-I/II bilinear strips
-and switched triple-prime weights modulo~$18$, saving $X^{-52\cdot 10^{-6}}$ and
-$X^{-56\cdot 10^{-6}}$ uniformly on $\fm$;
+(i)~unconditional minor-arc Weyl/Fej\'er dispersion estimates for two-stage Vaughan and
+Rosser Type-I/II bilinear strips and switched weights $S_2$ ($A_2$-tail) and $S_3$
+(triple-prime) modulo~$18$, saving $X^{-52\cdot 10^{-6}}$ and $X^{-56\cdot 10^{-6}}$
+uniformly on $\fm$;
 (ii)~a two-scale compact Cram\'er pair model $\mu_{N,c}$ truncated at
-$Z_{\mathrm{cram}} = (2N)^{2\cdot 10^{-3}}$ with an $L^2$ frozen-test transference
-theorem outside at most $N^{1-10^{-4}}$ exceptions;
-(iii)~major-arc GRH phase-frozen block reductions yielding uniform $L^\infty$ Fourier
-approximations of order $(2N)^{1 - 514\cdot 10^{-7}}$ across all Chen switching terms; and
-(iv)~an explicit linear-sieve margin calculation at sifting ratio $s_0 = 496/125 = 3.968$,
-certifying a strictly positive net main-term margin of at least
-$\frac{11}{10000} W_5(Y_{\mathrm{mid}}-1)$.
+$Z_{\mathrm{cram}} = (2N)^{2\cdot 10^{-3}}$ with a Bessel--Markov frozen-test
+transference theorem outside at most $N^{1-10^{-4}}$ exceptions;
+(iii)~major-arc GRH right-endpoint phase-frozen block reductions yielding uniform
+$L^\infty$ Fourier approximations of order $(2N)^{1 - 513\cdot 10^{-7}}$ for the full
+four-layer switching weight; and
+(iv)~an explicit linear-sieve margin calculation at $s_0 = 496/125 = 3.968$, certifying a
+strictly positive net margin $\ge \frac{11}{10000} W_5(Y_{\mathrm{mid}}-1)$ and a final
+convolution positivity surplus $+1.23\times 10^{-8} N \fS_5(m)$ outside at most
+$6 N^{1-10^{-4}}$ dyadic exceptions.
 
-Every step of the argument has been formalized and machine-checked in Lean~4.36 across
-$18$ self-contained readable modules ($6.465\,\mathrm{MiB}$ raw source; $4.515\,\mathrm{MiB}$
-and $4{,}928$ constants in the minimal kernel closure) with zero \texttt{sorry}s and
-relying solely on the standard Lean axioms
-\texttt{[propext, Classical.choice, Quot.sound]} relative to the pinned GRH interface.}
+Every analytic step has been formalized in Lean~4.36 across $18$ self-contained readable
+modules ($6.465\,\mathrm{MiB}$ raw source; $4.515\,\mathrm{MiB}$ and $4{,}928$ constants
+in the minimal kernel closure) with zero \texttt{sorry}s. In the accompanying Lean
+package, the explicit GRH hypothesis of \nolinkurl{GrhProgressionError} is discharged by
+importing the pinned upstream \nolinkurl{lsernau/grh-lean} (\nolinkurl{grh_show_term})
+library; mathematically, because that external artifact has not yet undergone independent
+community peer audit, this paper treats the main theorem strictly as a conditional result
+under GRH.}
 \end{abstractbox}
 
-\vspace{2pt}
+\vspace{1pt}
 \tableofcontents
 
 \clearpage
@@ -252,19 +265,30 @@ $E(X) = \#\{n \le X : 2 \mid n,\ n \notin \mathbb{P} + \mathbb{P}\}$, subsequent
 through explicit zero-density and zero-repulsion methods (see e.g.~\cite{Pintz2018}).
 
 More recently, Grimmelt and Ter\"av\"ainen~\cite{GrimmeltTeravainen2025} studied the
-dramatically sparser binary problem of representing even integers as sums of \emph{two
-Chen primes}, where a classical Chen prime is a prime $p$ satisfying $\Omega(p+2) \le 2$.
-They proved that all even integers $n \equiv 4 \pmod{6}$ up to $X$, with at most
-$O(X^{1-\delta})$ exceptions, are sums of two Chen primes. The congruence restriction
-$n \equiv 4 \pmod{6}$ is arithmetically forced for classical Chen primes: for any prime
-$p > 3$ with $p \equiv 1 \pmod{6}$, one has $3 \mid (p+2)$, which forces $(p+2)/3$ to be
-prime in order to satisfy $\Omega(p+2) \le 2$—a twin-prime-type obstruction of
-comparable difficulty to the binary Goldbach problem itself.
+much sparser binary problem of representing even integers as sums of \emph{two classical
+Chen primes}, where a \emph{classical Chen prime} is a prime $p$ satisfying
+$\Omega(p+2) \le 2$ (here $\Omega(m)$ counts the prime factors of $m$ with multiplicity).
+They proved unconditionally that all even integers $n \equiv 4 \pmod{6}$ up to $X$, with
+at most $O(X^{1-\delta})$ exceptions, are sums of two classical Chen primes, by working
+with Chen primes in the residue class $p \equiv 5 \pmod{6}$ (for which $\gcd(p+2, 6) = 1$).
 
-To remove this congruence barrier and cover \emph{every} even residue class simultaneously,
-it is natural to allow the single forced factor of $3$ in $p+2$ whenever $3 \mid (p+2)$,
-while forbidding divisibility by $9$ so that the local density at the prime $3$ remains
-uniform and non-degenerate.
+It is important to distinguish between the arithmetic existence of classical Chen primes
+and the analytic difficulty of detecting them across residue classes modulo~$6$. Classical
+Chen primes are \emph{not} arithmetically restricted to $p \equiv 5 \pmod{6}$: for
+example, $p = 13 \equiv 1 \pmod{6}$ has $p + 2 = 15 = 3 \cdot 5$, so $\Omega(p+2) = 2$
+and $13$ is indeed a classical Chen prime (similarly $p = 19, 31, 43, \dots$). Rather, the
+obstruction to extending Grimmelt--Ter\"av\"ainen's result to $n \equiv 0, 2 \pmod{6}$
+using classical Chen primes is an \emph{open analytic barrier}: whenever $p > 3$ satisfies
+$p \equiv 1 \pmod{6}$, one automatically has $3 \mid (p+2)$, so $\Omega(p+2) \le 2$ forces
+the reduced linear form $(p+2)/3$ to be prime. Producing a positive lower bound for primes
+$p$ with $(p+2)/3$ simultaneously prime is a binary prime-tuple problem of the same
+twin-prime difficulty as the Hardy--Littlewood prime-tuple conjecture (currently open).
+
+To bypass this twin-prime obstruction while keeping the sieve problem genuinely
+Chen-type across \emph{every} even residue class simultaneously, it is natural to strip
+the single forced factor of $3$ from $p+2$ whenever $3 \mid (p+2)$, while forbidding
+divisibility by $9$ so that the local arithmetic density at the prime $3$ remains
+non-degenerate and uniform across all admissible classes.
 
 \begin{definition}[Forced-three Chen primes]
 \label{def:chenstar}
@@ -272,10 +296,8 @@ A natural number $p \in \N$ is a \emph{forced-three Chen prime}, written $p \in 
 \begin{equation}
 \label{eq:chenstar}
   p > 3, \qquad p \text{ is prime}, \qquad 9 \nmid (p+2), \qquad
-  \Omega\!\left(\frac{p+2}{\gcd(3,\,p+2)}\right) \le 2,
+  \Omega\!\left(\frac{p+2}{\gcd(3,\,p+2)}\right) \le 2.
 \end{equation}
-where $\Omega(m)$ denotes the total number of prime factors of $m$ counted with
-multiplicity.
 \end{definition}
 
 Observe that for a prime $p > 3$, the condition $9 \nmid (p+2)$ holds if and only if
@@ -288,28 +310,29 @@ Indeed, $(\Z/18\Z)^\times = \{1, 5, 7, 11, 13, 17\}$, and the unique excluded cl
 $p \equiv 7 \pmod{18}$, for which $p + 2 \equiv 9 \equiv 0 \pmod{9}$. For every
 $c \in R_{18}$, the stripped cofactor $(p+2)/s(c)$—where $s(c) = 3$ for $c \in \{1,13\}$
 and $s(c) = 1$ for $c \in \{5,11,17\}$—is automatically coprime to $6$ whenever
-$p \equiv c \pmod{18}$. Moreover, $R_{18} + R_{18} \pmod{18}$ covers all nine even
-residue classes modulo~$18$ via the explicit pairings recorded in Section~\ref{sec:mod18}.
+$p \equiv c \pmod{18}$. Hence requiring $(p+2)/s(c) \in P_2$ is uniformly accessible to
+linear-sieve switching for all five classes $c \in R_{18}$, and the sumset
+$R_{18} + R_{18} \pmod{18}$ covers all nine even residue classes modulo~$18$ via the
+explicit pairings in Lemma~\ref{lem:mod18}(ii).
 
 \subsection{Statement of the Main Theorem}
 Throughout this paper, let $\mathrm{GRH}$ denote the Generalized Riemann Hypothesis for
 Dirichlet $L$-functions: for every modulus $q \ge 1$, every Dirichlet character
-$\chi \pmod{q}$, and every zero $\rho \in \C$ of $L(s,\chi)$ with $0 < \operatorname{Re}(\rho) < 1$,
-one has $\operatorname{Re}(\rho) = \frac{1}{2}$. Our principal result is the following
-quantitative exceptional-set bound across all even integers.
+$\chi \pmod{q}$, and every zero $\rho \in \C$ of $L(s,\chi)$ with
+$0 < \operatorname{Re}(\rho) < 1$, one has $\operatorname{Re}(\rho) = \frac{1}{2}$.
 
 \begin{keyresult}
 \begin{theorem}[Main Theorem]
 \label{thm:main}
-Assume $\mathrm{GRH}$ for all Dirichlet $L$-functions. Then there exists a constant
-$C > 0$ such that for all integers $X \ge 2$,
+Assume $\mathrm{GRH}$ for all Dirichlet $L$-functions. Then there exists an absolute
+constant $C > 0$ such that for all integers $X \ge 2$,
 \begin{equation}
 \label{eq:main_full}
   \#\bigl\{ n \in [4, X] \cap 2\Z :
     \neg\,\exists\, p,q \in \cC^* \text{ with } p + q = n \bigr\}
   \;\le\; C\, X^{1 - 10^{-4}}.
 \end{equation}
-Equivalently, on the left-half interval $[4, \lfloor X/2 \rfloor]$ (the exact statement
+Equivalently, on the left-half interval $[4, \lfloor X/2 \rfloor]$ (the exact predicate
 formalized in Lean~4 as \nolinkurl{Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf}),
 \begin{equation}
 \label{eq:main_half}
@@ -317,75 +340,119 @@ formalized in Lean~4 as \nolinkurl{Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf
     \neg\,\exists\, p \in \{0,\dots,n\} \text{ with } p \in \cC^* \text{ and } n - p \in \cC^* \right\}
   \;\le\; C'\, X^{1 - 10^{-4}}
 \end{equation}
-for a constant $C' > 0$ and all $X \ge 2$.
+for an absolute constant $C' > 0$ and all $X \ge 2$.
 \end{theorem}
 \end{keyresult}
 
-\begin{remark}[Equivalence of \eqref{eq:main_full} and \eqref{eq:main_half}]
+\begin{remark}[Equivalence of \eqref{eq:main_full}, \eqref{eq:main_half}, and the Lean target]
 Clearly \eqref{eq:main_full} implies \eqref{eq:main_half} with $C' = C$, while
 \eqref{eq:main_half} implies \eqref{eq:main_full} with $C = 2^{1 - 10^{-4}} C'$ by
-replacing $X$ with $2X$ in \eqref{eq:main_half}. Thus the left-half formulation has
-precisely the same analytic strength as the full interval bound \eqref{eq:main_full}.
+replacing $X$ with $2X$ in \eqref{eq:main_half}. In the Lean~4 statement
+\nolinkurl{Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf}
+(\nolinkurl{Task73ba2e7b574babbaab3c31cf.lean:L28}), the existential quantifier ranges over
+$x_5 \in \text{\texttt{Finset.range}}\,(x_4 + 1)$ (i.e.\ $0 \le x_5 \le x_4$), so natural-number
+subtraction $x_4 - x_5$ never underflows; for prime $p > 3$ with $9 \nmid (p+2)$ we have
+$(p+2)/\gcd(3,p+2) \ge 5$, so \nolinkurl{Nat.primeFactorsList.length} coincides identically
+with $\Omega((p+2)/\gcd(3,p+2))$, and \nolinkurl{if 3 ∣ (p+2) then 3 else 1} equals
+$\gcd(3,p+2)$ for every $p \in \N$.
 \end{remark}
 
-\begin{remark}[Exact scope of GRH and machine verification]
-In our proof, $\mathrm{GRH}$ enters in exactly one place: to supply the classical
-square-root progression discrepancy bound
+\begin{remark}[Exact scope of GRH, upstream Lean discharge, and conditional status]
+\label{rem:grh_scope}
+In our analytic proof, $\mathrm{GRH}$ enters in \emph{exactly one place}: via the
+classical square-root discrepancy bound for primes in arithmetic progressions,
 \begin{equation}
 \label{eq:grh_prog}
   \left|\sum_{\substack{k \le X \\ k \equiv a \pmod{q}}} \Lambda(k) - \frac{X}{\varphi(q)}\right|
   \;\le\; C_{\mathrm{GRH}} \sqrt{X}\, \log^2(2qX)
-  \qquad (q \ge 1,\ \gcd(a,q) = 1,\ X \ge 2)
+  \qquad (q \ge 1,\ \gcd(a,q) = 1,\ X \ge 2),
 \end{equation}
-on the major arcs $\fM(X)$ of modulus $q_0 \le \lceil X^{17/10000} \rceil$. All minor-arc
-bilinear estimates (Section~\ref{sec:minor}), compact Cram\'er transference bounds
-(Section~\ref{sec:cramer}), linear-sieve margin inequalities (Section~\ref{sec:margin}),
-and dyadic chaining steps (Section~\ref{sec:chaining}) are completely unconditional.
-In the accompanying Lean~4 formalization (Section~\ref{sec:lean}), this single analytic
-dependency is isolated in the interface structure \texttt{ChenGrhInputs} and instantiated
-against the pinned \texttt{GrhProgressionError} module of the \texttt{goldbach-proofs}
-ecosystem.
+applied on the major arcs $\fM(X)$ of modulus $q_0 \le \lceil X^{17/10000} \rceil$.
+All minor-arc bilinear estimates (Section~\ref{sec:minor}), compact Cram\'er transference
+bounds (Section~\ref{sec:cramer}), linear-sieve margin inequalities
+(Section~\ref{sec:margin}), and dyadic chaining steps (Section~\ref{sec:chaining}) are
+completely unconditional.
+
+In the Lean~4 formalization, the exact GRH dependency chain is:
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+\item \nolinkurl{Statements.lean} (importing only \texttt{Mathlib}) defines
+  \nolinkurl{DirichletLZerosOnLine} using Mathlib's standard \nolinkurl{DirichletCharacter.LFunction},
+  matching the mathematical statement of GRH verbatim for all moduli $N \ge 1$ and all
+  characters $\chi \pmod{N}$ on $0 < \operatorname{Re}(s) < 1$.
+\item \nolinkurl{Conjectures.Goldbach.GrhProgressionError}
+  (\nolinkurl{GrhProgressionError.lean:L3897--3906}, importing only \texttt{Mathlib}) proves
+  \eqref{eq:grh_prog} \emph{explicitly conditional} on \nolinkurl{DirichletLZerosOnLine}.
+\item In \nolinkurl{Task73ba2e7b574_base.lean:L24933--24938},
+  \nolinkurl{grh_progression_bound} discharges that GRH hypothesis by applying
+  \nolinkurl{GrhProgressionError} to \nolinkurl{Main.LFunction_eq_zero_re}, which comes from
+  the pinned upstream library \texttt{GRH}
+  (\nolinkurl{Migrated/lsernau/grh-lean/grh_show_term/src/Main.lean}, an AI-assisted
+  rewriting of Levent Alp\"oge's claimed Lean~4 proof of GRH, bundled in
+  \nolinkurl{goldbach-proofs} at commit \nolinkurl{23bf681cc35a73951b23e4b2a6fa753f536b5881}).
+\item \nolinkurl{ChenBridgeImpl.lean:L3192--3405} populates the 5 GRH-dependent fields
+  (\nolinkurl{grh_C}, \nolinkurl{grh_C_pos}, \nolinkurl{grh_prog}, \nolinkurl{grh_prime_twisted},
+  \nolinkurl{grh_triple_twisted}) of the 15-field structure \texttt{ChenGrhInputs}
+  (\nolinkurl{DraftChenMain.lean:L5395--5557}) from \nolinkurl{grh_progression_bound}, while
+  the remaining 10 fields of \texttt{ChenGrhInputs} and all 8 fields of
+  \nolinkurl{Step4ExtraInputs} (\nolinkurl{DraftChenStep4.lean:L14--223}) are proved
+  unconditionally.
+\end{enumerate}
+Consequently, the Lean target \nolinkurl{Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf}
+carries no explicit GRH hypothesis in its type signature, even though it depends
+transitively on \nolinkurl{Main.LFunction_eq_zero_re}. Because \nolinkurl{grh_show_term}
+is an external upstream artifact whose mathematical validity has not been independently
+audited in this work or peer-reviewed by the mathematical community, we state and treat
+Theorem~\ref{thm:main} strictly as a \emph{conditional theorem under GRH}. Replacing the
+single application of \nolinkurl{LFunction_eq_zero_re} at
+\nolinkurl{Task73ba2e7b574_base.lean:L24938} by an explicit parameter of type
+\nolinkurl{DirichletLZerosOnLine} yields the purely conditional Lean theorem without altering
+any proof step in our 18 modules.
 \end{remark}
 
 \subsection{Overview of Methods and Contributions}
-Extending the compact-model transference philosophy of Green~\cite{Green2005} and
-Grimmelt--Ter\"av\"ainen~\cite{GrimmeltTeravainen2025} to a completely explicit,
-machine-verified proof over all residue classes modulo~$18$ introduces four tightly
-coupled analytic challenges, each resolved in a dedicated module cluster of our proof:
-
-\begin{enumerate}[leftmargin=2em,itemsep=0.35em]
+Adapting the compact-model transference philosophy of Green~\cite{Green2005} and
+Grimmelt--Ter\"av\"ainen~\cite{GrimmeltTeravainen2025} to a fully explicit,
+machine-verified conditional proof over all residue classes modulo~$18$ requires four
+tightly coupled analytic components:
+\begin{enumerate}[leftmargin=2em,itemsep=0.3em]
 \item \emph{Mod-$18$ bilinear dispersion on minor arcs (Block~A1).}
-  To beat the trivial bound uniformly on $\fm(X)$ for Rosser-weighted and Brun-weighted
-  sieved primes $p \equiv c \pmod{18}$ with $c \in R_{18}$, we execute Vaughan's
-  identity~\cite{Vaughan1977} combined with Cauchy--Schwarz dispersion and the analytic
-  large sieve~\cite{IwaniecKowalski2004} across three congruence regimes (\emph{Case~A},
-  \emph{Case~A$(-2)$}, and \emph{Case~B2}), reaching level
-  $D_{\mathrm{ros}} = \lfloor (2X)^{0.496} \rfloor$ while simultaneously handling switched
-  triple-factor weights $S_2$ and $S_3$.
+  To beat the trivial bound uniformly on $\fm(X)$ for Rosser--Brun weighted primes
+  $p \equiv c \pmod{18}$ ($c \in R_{18}$), we execute a two-stage Vaughan
+  decomposition~\cite{Vaughan1977} combined with Rosser well-factorability,
+  Cauchy--Schwarz dispersion, Weyl differencing on quadratic phases, and Fej\'er/dyadic
+  cosine envelopes across bilinear regimes \emph{Case~A} and \emph{Case~B2} (for the $+2$
+  shift) and \emph{Case~A$(-2)$} (for the switched $-2$ shift), reaching level
+  $D_{\mathrm{ros}} \approx (2X)^{0.496}$ and saving $X^{-52\cdot 10^{-6}}$ for sieved
+  primes and $X^{-56\cdot 10^{-6}}$ for the switched $A_2$-tail sum $S_2$ and triple-prime
+  sum $S_3$.
 \item \emph{Compact Cram\'er model and frozen-test transference (Block~A2).}
-  Rather than working directly with rough weights up to $z_{\mathrm{chen}} = (2N)^{1/8}$
-  inside the convolution, we construct a two-scale compact Cram\'er pair model $\mu_{N,c}$
-  at $Z_{\mathrm{cram}} = (2N)^{2\cdot 10^{-3}}$ and $\tilde{\mu}_{N,c}$ at
-  $Y_{\mathrm{cram}} = (2N)^{8\cdot 10^{-5}}$, proving via a presieved middle-prime
-  Fourier bound and a block Brun upper sieve that their box convolutions against any
-  majorized non-negative test function $0 \le h \le K \mu_{N,c_2}$ agree to within
-  $10^{-10}(K+1) N \fS_5(m)$ outside an exceptional set of size at most $N^{1-10^{-4}}$.
-\item \emph{Major-arc GRH phase freezing and Stage-2 Fourier closure (Block~A3).}
-  On major arcs $\alpha = a/q_0 + \beta$ with $q_0 \le Q_{\mathrm{arc}}$, we partition
-  the dyadic window $I_N = (L_{\mathrm{cut}}(N), 2N]$ into phase-frozen subblocks, control
-  non-coprime divisor fibers $(d, q_0) > 1$ explicitly via totient reciprocal sums, and
-  glue major- and minor-arc bounds to achieve uniform $L^\infty$ Fourier approximation
-  $(2N)^{1 - 514\cdot 10^{-7}}$ for the main Rosser weight $A_1$, the bilinear $A_2$/$G_2$
-  terms, the triple-switching weight $M_3$, and the Brun tail split.
-\item \emph{Razor-sharp linear-sieve margin certification (Block~A4).}
-  At sifting level $z_{\mathrm{chen}} = (2N)^{1/8}$ and Rosser distribution level
-  $D_{\mathrm{ros}} = (2N)^{0.496}$ (sifting ratio $s_0 = 496/125 = 3.968$), Chen's
-  switching lower bound $A_1 - \frac{1}{2}A_2 - \frac{1}{2}M_3$ leaves a remarkably tight
-  net positive margin of approximately $+0.00125\,W_5(Y_{\mathrm{mid}}-1)$. Every Euler
-  product correction, Mertens ratio, and numerical upper bound on the $M_3$ triple
-  integral ($0.3632 + 0.0045 = 0.3677$) is certified explicitly, yielding the proved
-  lower bound $\frac{11}{10000} W_5(Y_{\mathrm{mid}} - 1) > 0$ needed to dominate all
-  convolution and squarefree error terms.
+  Rather than convolving $z_{\mathrm{chen}}$-rough weights directly, we construct a
+  two-scale compact Cram\'er pair model $\mu_{N,c}$ at
+  $Z_{\mathrm{cram}} = (2N)^{2\cdot 10^{-3}}$ and $\tilde{\mu}_{N,c}$ at
+  $Y_{\mathrm{cram}} = (2N)^{8\cdot 10^{-5}}$, using a geometric-block Brun pre-sieve on
+  $[5, Y_{\mathrm{cram}}(N)]$, Bonferroni truncation on
+  $(Y_{\mathrm{cram}}(N), Z_{\mathrm{cram}}(N)]$, and Bessel--Markov $L^2$ control to
+  transfer box convolutions against any test function $0 \le h \le K \mu_{N,c_2}$ within
+  $10^{-10}(K+1)N\fS_5(m)$ outside at most $N^{1-10^{-4}}$ exceptions.
+\item \emph{GRH right-frozen major arcs and Stage-2 Fourier closure (Block~A3).}
+  On major arcs $\alpha = a/q_0 + \beta$ ($q_0 \le Q_{\mathrm{arc}}$), we partition
+  the active sub-window $(N_{\mathrm{cut}}(N), 2N]$ into phase-frozen subblocks (frozen
+  at right endpoints $U_t$), control non-coprime divisor fibers $(d,q_0) > 1$ via
+  $O(Y_{\mathrm{mid}}^{-1}\log^{O(1)} N)$ totient sums, and assemble uniform $L^\infty(\T)$
+  Fourier approximations of order $(2N)^{1 - 513\cdot 10^{-7}}$ for the full four-layer
+  switching weight $W_{\mathrm{sieved}}$ (including $A_1$, $A_2$, $G_2$, $M_3$, the
+  $P_{\mathrm{cut,chen}}$-tail, and the normalized non-squarefree correction
+  $\mathrm{SqErr}$).
+\item \emph{Sharp linear-sieve margin and explicit convolution positivity (Block~A4).}
+  At $s_0 = 496/125 = 3.968$, splitting $A_2$ at
+  $P_{\mathrm{cut,chen}}(N) = \lfloor (2N)^{33268/100000} \rfloor$ saves
+  $2e^\gamma \cdot \frac{135}{100000}$ from $R_{A_2,\mathrm{cut}}$ at a tail cost of
+  $\frac{45}{10000}$, leaving an exact net margin $+0.0012476\,W_5(Y_{\mathrm{mid}}-1)$
+  certified rationally in Lean as $+0.0011079 > \frac{11}{10000}$. Bridging
+  $[Y_{\mathrm{mid}}, P_{\mathrm{two}})$ via a middle-prime Brun sieve and bounding
+  $F_{\mathrm{chen}} \le 32000\,\mu_{N,c}$ via Mertens ratios yields a strictly positive
+  final convolution surplus $+1.232\times 10^{-8} N \fS_5(m)$ outside at most
+  $6 N^{1-10^{-4}}$ exceptions per dyadic residue block.
 \end{enumerate}
 
 % =============================================================================
@@ -426,7 +493,8 @@ dividing $m(m+2)(m+4)$, and define the five-rough singular series weight
   \end{cases}
 \end{equation}
 Since every factor in \eqref{eq:singSeries5} exceeds $1$ for $p \ge 5$, we have the
-unconditional pointwise lower bound $\fS_5(m) \ge 1$ for all $m \in \N$.
+unconditional pointwise lower bound $\fS_5(m) \ge 1$ for all $m \in \N$
+(\nolinkurl{singSeries5_ge_one}, \nolinkurl{DraftChenCramer.lean:L3716}).
 
 \subsection{Residue Classes Modulo $18$ and Even Coverage}
 \label{sec:mod18}
@@ -449,7 +517,7 @@ stripping factor
 \item Every even residue class $2r \pmod{18}$ ($0 \le r \le 8$) admits an explicit
   representation $2r \equiv c_1 + c_2 \pmod{18}$ with $c_1, c_2 \in R_{18}$:
   \begin{center}
-  \renewcommand{\arraystretch}{1.22}
+  \renewcommand{\arraystretch}{1.2}
   \small
   \begin{tabular}{@{}c|ccccccccc@{}}
     \toprule
@@ -464,31 +532,34 @@ stripping factor
 \end{lemma}
 
 \begin{proof}
-Part~(i) is immediate by case inspection on the five elements $c \in R_{18}$: since
-$c$ is odd, $p + 2$ is odd; for $c \in \{1, 13\}$ we have $c + 2 \in \{3, 15\}$, both
-divisible by $3$ but not by $9$, so $(p+2)/3$ is coprime to $6$; for $c \in \{5,11,17\}$
-we have $3 \nmid (c+2)$, hence $\gcd(p+2, 6) = 1$. Part~(ii) is verified directly by
-addition modulo~$18$ for each of the nine pairs listed.
+Part~(i) is verified by direct inspection on the five odd residues $c \in R_{18}$: for
+$c \in \{1, 13\}$ we have $c + 2 \in \{3, 15\}$, divisible by $3$ but not $9$, so
+$(p+2)/3$ is coprime to $6$; for $c \in \{5, 11, 17\}$ we have $3 \nmid (c+2)$, hence
+$\gcd(p+2, 6) = 1$. Part~(ii) follows by direct addition modulo~$18$.
 \end{proof}
 
 \subsection{Multiscale Parameter Hierarchy and Major/Minor Arcs}
-For a dyadic scale $N \in \N$ (with upper endpoint $x \coloneqq 2N$), we fix the active
-summation window
+For a dyadic scale $N \in \N$ (with upper endpoint $x \coloneqq 2N$), we define the
+active summation window $I_N$ and its upper sub-window $I_N^{\mathrm{hi}}$
+(\nolinkurl{DraftChenCramer.lean:L28--30}, \nolinkurl{DraftChenStep4.lean:L406--410}):
 \begin{equation}
 \label{eq:winI}
-  L_{\mathrm{cut}}(N) \coloneqq \lfloor (2N)^{99/100} \rfloor,
-  \qquad
-  I_N \coloneqq (L_{\mathrm{cut}}(N),\, 2N] \cap \N.
+  L_{\mathrm{cut}}(N) \coloneqq \lfloor x^{99/100} \rfloor,\quad
+  I_N \coloneqq (L_{\mathrm{cut}}(N),\, x] \cap \N,\quad
+  N_{\mathrm{cut}}(N) \coloneqq \left\lfloor \frac{x}{(\log x)^{10}} \right\rfloor,\quad
+  I_N^{\mathrm{hi}} \coloneqq (N_{\mathrm{cut}}(N),\, x] \cap \N.
 \end{equation}
-The circle $\T = \R/\Z$ is decomposed into major and minor arcs at scale $X$ via the
-threshold
+For large $N$, $I_N^{\mathrm{hi}} \subseteq I_N$; all Stage 1--2 switching weights are
+supported on $I_N^{\mathrm{hi}}$ and zero-extended to $I_N$.
+
+The circle $\T = \R/\Z$ is decomposed into major and minor arcs at scale $X$ via
 \begin{equation}
 \label{eq:major_arcs}
   Q_{\mathrm{arc}}(X) \coloneqq \lceil X^{17/10000} \rceil,
   \qquad
   Q_{\mathrm{width}}(X) \coloneqq \lceil X^{17/10000} \rceil,
 \end{equation}
-defining
+defining (\texttt{IsMajorArc}, \nolinkurl{Task73ba2e7b574_base.lean:L4852}):
 \begin{equation}
 \label{eq:IsMajorArc}
   \fM(X) \coloneqq
@@ -500,41 +571,49 @@ defining
   \qquad
   \fm(X) \coloneqq \R \setminus \fM(X).
 \end{equation}
-All sieve cutoffs, bilinear ranges, and saving exponents are anchored rigidly to powers
-of $x = 2N$ (see Figure~\ref{fig:scales} and Table~\ref{tab:params} in Appendix~\ref{app:params}).
-The principal parameter scales are:
+All sieve cutoffs, bilinear ranges, and saving exponents are anchored explicitly to powers
+of $x = 2N$ (Figure~\ref{fig:scales} and Table~\ref{tab:params} in Appendix~\ref{app:params}).
+The principal scales are:
 \begin{align*}
-  P_1(x) &= \lceil x^{1/10^5} \rceil, &
+  P_1^{\mathrm{A1}}(x) &= \lceil x^{1/10^5} \rceil, &
   Y_{\mathrm{mid}}(N) &= \lceil x^{55/10^6} \rceil, &
   Y_{\mathrm{cram}}(N) &= \lceil x^{8/10^5} \rceil, \\
-  D_b(x) &= \lfloor x^{1/2000} \rfloor, &
-  Z_{\mathrm{cram}}(N) &= \lceil x^{20/10^4} \rceil, &
-  z_{\mathrm{chen}}(N) &= \lceil x^{1/8} \rceil, \\
-  w_{M_3}(x) &= \lceil D_{\mathrm{ros}}(x)^{2/3} \rceil, &
-  D'_{M_3}(N) &= \lfloor x^{490/1000} \rfloor, &
-  D_{\mathrm{ros}}(x) &= \lfloor x^{496/1000} \rfloor.
+  D_b^{\mathrm{A1}}(x) &= \lfloor x^{1/2000} \rfloor, &
+  D_b^{\mathrm{A2}}(N) &= \lfloor x^{16/10^4} \rfloor, &
+  Z_{\mathrm{cram}}(N) &= \lceil x^{20/10^4} \rceil, \\
+  P_{\mathrm{two}}(N) &= \max\!\bigl(5,\, \lceil x^{16/10^3} \rceil + 1\bigr), &
+  z_{\mathrm{chen}}(N) &= \lceil x^{1/8} \rceil, &
+  P_{\mathrm{cut,chen}}(N) &= \lfloor x^{33268/10^5} \rfloor, \\
+  D_{\mathrm{mid}}(N) &= \lfloor x^{465/10^3} \rfloor, &
+  D'_{M_3}(N) &= \lfloor x^{490/10^3} \rfloor, &
+  D_{\mathrm{ros}}(N) &= \lceil z_{\mathrm{chen}}(N)^{s_0} \rceil \approx x^{0.496},
 \end{align*}
-In particular, the linear-sieve sifting ratio is fixed at
+together with the Block~A1 legacy Rosser level $D_{\mathrm{ros}}^{\mathrm{A1}}(x) = \lfloor x^{496/1000} \rfloor$,
+$w_{M_3}(x) = \lceil (D_{\mathrm{ros}}^{\mathrm{A1}}(x))^{2/3} \rceil$,
+$w'_{M_3}(N) = \lceil (D'_{M_3}(N))^{2/3} \rceil$, and the linear-sieve sifting ratio
 \begin{equation}
 \label{eq:s0}
   s_0 \coloneqq \frac{496}{125} = 3.968,
 \end{equation}
-just below the classical $s = 4$ threshold so that the Rosser distribution level
-$D_{\mathrm{ros}} = x^{0.496}$ remains strictly below $x^{1/2}$ with an explicit
-$x^{-0.004}$ safety buffer for minor-arc dispersion and non-coprime divisor fibers.
+placed just below $s = 4$ so that $D_{\mathrm{ros}}(N) \le 2 x^{0.496}$ retains a
+$x^{-0.004}$ safety buffer below $x^{1/2}$ for minor-arc dispersion and major-arc GRH
+divisor sums. Note that Blocks~\textbf{A2}--\textbf{A4} set the small-prime Brun cutoff
+to $P_1^{\mathrm{A2}} = Y_{\mathrm{mid}}(N)$ and Brun divisor cap to
+$D_b^{\mathrm{A2}}(N) = \lfloor x^{16/10000} \rfloor$, both lying comfortably inside the
+admissibility regime of Theorem~\ref{thm:minor_sieved}.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_parameter_scales.pdf}
   \caption{Multiscale exponent spectrum across the proof.
     \emph{Top:} Macroscopic exponents $\theta = \log_{2N}(\cdot)$ spanning the compact
-    Cram\'er cutoff $Z_{\mathrm{cram}}$, the linear-sieve and Vaughan bilinear band
-    $[z_{\mathrm{chen}}, D_{\mathrm{ros}}]$ ($s_0 = 3.968$), and the dyadic active window
-    $[L_{\mathrm{cut}}, 2N]$.
-    \emph{Bottom:} Logarithmic zoom on $[10^{-5}, 3\times 10^{-3}]$ illustrating the strict
-    separation among the small-prime cutoffs $P_1 < Y_{\mathrm{mid}} < Y_{\mathrm{cram}} < D_b < Q_{\mathrm{arc}} < Z_{\mathrm{cram}}$
-    and the power-saving exponents $\delta_{\mathrm{St2}} = 5.14\times 10^{-5}$ and
-    $\delta_{\mathrm{exc}} = 10^{-4}$.}
+    Cram\'er cutoff $Z_{\mathrm{cram}}$, middle-prime cutoff $P_{\mathrm{two}}$, the
+    linear-sieve and Vaughan bilinear band $[z_{\mathrm{chen}}, D_{\mathrm{ros}}]$
+    ($s_0 = 3.968$, with $A_2$-split $P_{\mathrm{cut,chen}}$ and middle Brun level
+    $D_{\mathrm{mid}}$), and the dyadic window $[L_{\mathrm{cut}}, 2N]$.
+    \emph{Bottom:} Logarithmic zoom on $[10^{-5}, 3\times 10^{-3}]$ separating
+    $P_1^{\mathrm{A1}} < \delta_{\mathrm{St2}} < Y_{\mathrm{mid}} < Y_{\mathrm{cram}} <
+    \delta_{\mathrm{exc}} < D_b^{\mathrm{A1}} < D_b^{\mathrm{A2}} < Q_{\mathrm{arc}} < Z_{\mathrm{cram}}$.}
   \label{fig:scales}
 \end{figure}
 
@@ -543,21 +622,24 @@ $x^{-0.004}$ safety buffer for minor-arc dispersion and non-coprime divisor fibe
 \label{sec:blueprint}
 % =============================================================================
 
-To maintain strict conceptual separation between analytic inputs (GRH progression bounds
-and unconditional minor-arc dispersion) and the combinatorial-Fourier transference engine,
-our proof is organized into four modular blocks (\textbf{A1}--\textbf{A4}) communicating
-through two explicit parameter interfaces:
+To maintain strict modular separation between analytic inputs (GRH progression bounds,
+linear-sieve density inequalities, and unconditional minor-arc dispersion) and the
+combinatorial--Fourier transference engine, the proof is organized into four blocks
+(\textbf{A1}--\textbf{A4}) communicating through two explicit Lean interfaces:
 \begin{itemize}[leftmargin=2em,itemsep=0.25em]
-\item \texttt{ChenGrhInputs}: packages the GRH von~Mangoldt progression bound
-  \eqref{eq:grh_prog}, the linear-sieve lower-bound density inequality at $s_0 = 3.968$,
-  and the unconditional minor-arc bounds for the switched weights $S_2, S_3$
-  (Theorem~\ref{thm:minor_switched}).
-\item \texttt{Step4ExtraInputs}: packages the parameterized Rosser/Brun sieved minor-arc
-  bound (Theorem~\ref{thm:minor_sieved}), the Case~A$(-2)$ bilinear minor-arc bound, and
-  the geometric-block Brun upper-sieve admissibility bounds on $B$-sets of level $D_b$.
+\item \texttt{ChenGrhInputs} (\nolinkurl{DraftChenMain.lean:L5395--5557}, 15 fields):
+  packages the 5 GRH-dependent fields (\nolinkurl{grh_C}, \nolinkurl{grh_C_pos},
+  \eqref{eq:grh_prog}, and twisted prime/triple progression bounds) together with 10
+  unconditional analytic/sieve fields (the linear-sieve bounds for $A_1, A_2, M_3$ and
+  margin at $s_0 = 3.968$, the minor-arc bounds of Theorems~\ref{thm:minor_sieved}
+  and~\ref{thm:minor_switched}, and the Brun/Rosser combinatorial bridges).
+\item \nolinkurl{Step4ExtraInputs} (\nolinkurl{DraftChenStep4.lean:L14--223}, 8 unconditional
+  fields): packages the parameterized Rosser/Brun minor-arc bounds (both $+2$ and $-2$
+  shifts), the switched tail-split and $S_3$ minor-arc bounds, the general Brun
+  upper/lower $B$-set admissibility bounds, and the bilinear Case~A and Case~A$(-2)$
+  bounds modulo~$18$.
 \end{itemize}
-Figure~\ref{fig:arch} displays the resulting directed acyclic dependency graph, together
-with the exact Lean~4 formalization footprint of each block.
+Figure~\ref{fig:arch} displays the four-block DAG and exact Lean~4 formalization footprint.
 
 \begin{figure}[t]
   \centering
@@ -565,39 +647,42 @@ with the exact Lean~4 formalization footprint of each block.
   \caption{Global proof architecture and four-block modular dependency DAG.
     Blocks~\textbf{A1}--\textbf{A3} isolate unconditional minor-arc dispersion, compact
     Cram\'er transference, and Stage-2 GRH Fourier approximation; Block~\textbf{A4}
-    instantiates the analytic interfaces, certifies the positive net linear-sieve margin,
-    and executes dyadic chaining over all nine even residue classes modulo~$18$.}
+    instantiates the analytic interfaces, certifies the positive net linear-sieve margin
+    and final convolution surplus, and executes ascending dyadic chaining over all nine
+    even residue classes modulo~$18$.}
   \label{fig:arch}
 \end{figure}
 
-At the heart of Block~\textbf{A4} lies the fixed-residue dyadic exceptional-set theorem:
+At the heart of Block~\textbf{A4} lies the fixed-residue dyadic exceptional-set theorem
+(\nolinkurl{chen_chaining_final}, \nolinkurl{DraftChenFinal3.lean:L1467--1543}):
 
 \begin{keyresult}
 \begin{theorem}[Fixed-residue dyadic exceptional set]
 \label{thm:dyadic_fixed}
-Assume $\mathrm{GRH}$. For every pair $(c_1, c_2) \in R_{18} \times R_{18}$, there exist
-constants $C(c_1, c_2) > 0$ and $N_0(c_1, c_2) \in \N$ such that for all $N \ge N_0(c_1, c_2)$,
+Assume $\mathrm{GRH}$. For every pair $(c_1, c_2) \in R_{18} \times R_{18}$, there exists
+$N_0(c_1, c_2) \in \N$ such that for all $N \ge N_0(c_1, c_2)$,
 \begin{equation}
 \label{eq:dyadic_fixed}
   \#\left\{ m \in (N, 2N] :
   \begin{aligned}
     &m \equiv c_1 + c_2 \pmod{18},\\
-    &\neg\,\exists\, p \in I_N \text{ with } p \in \cC^* \text{ and } m - p \in \cC^*
+    &\neg\,\exists\, p \in \{0,\dots,m\} \text{ with } p \in \cC^* \text{ and } m - p \in \cC^*
   \end{aligned}
   \right\}
-  \;\le\; C(c_1, c_2)\, N^{1 - 10^{-4}}.
+  \;\le\; 6\, N^{1 - 10^{-4}}.
 \end{equation}
+Moreover, every non-exceptional $m$ admits a representation with $p, m - p \in I_N$.
 \end{theorem}
 \end{keyresult}
 
-The remainder of the paper establishes the four blocks in logical order:
-Section~\ref{sec:minor} proves the unconditional minor-arc bounds of Block~\textbf{A1};
-Section~\ref{sec:cramer} constructs the compact Cram\'er model and proves frozen-test
-transference (Block~\textbf{A2});
-Section~\ref{sec:fourier} establishes the GRH major-arc reductions and Stage~1--2
-$L^\infty$ Fourier approximations (Blocks~\textbf{A2}--\textbf{A3});
-Section~\ref{sec:margin} proves the sharp linear-sieve margin and middle-prime Brun
-bounds; and Section~\ref{sec:chaining} completes the proofs of
+The rest of the paper proves the four blocks in logical order: Section~\ref{sec:minor}
+establishes Block~\textbf{A1} (unconditional minor-arc bounds); Section~\ref{sec:cramer}
+constructs the compact Cram\'er model and proves Theorem~\ref{thm:cramer_frozen}
+(Block~\textbf{A2}); Section~\ref{sec:fourier} establishes the GRH major-arc reductions,
+Stage~1--2 Fourier approximations, and the $514\times 10^{-7} \to 10^{-4}$ exponent
+budget (Blocks~\textbf{A2}--\textbf{A3}); Section~\ref{sec:margin} proves the sharp
+linear-sieve margin, $K = 32000$ control, and complete quantitative convolution positivity
+budget (Block~\textbf{A4}); and Section~\ref{sec:chaining} completes
 Theorem~\ref{thm:dyadic_fixed} and Theorem~\ref{thm:main}.
 
 % =============================================================================
@@ -605,13 +690,14 @@ Theorem~\ref{thm:dyadic_fixed} and Theorem~\ref{thm:main}.
 \label{sec:minor}
 % =============================================================================
 
-All estimates in this section are completely unconditional (independent of $\mathrm{GRH}$).
-Their role is to supply uniform power-saving bounds on $\fm(X)$ for every exponential sum
-arising from the Chen switching expansion over primes $p \equiv c \pmod{18}$.
+All estimates in this section are completely unconditional (independent of $\mathrm{GRH}$)
+and formalized in \nolinkurl{Task73ba2e7b574_base.lean}.
 
-\subsection{Dirichlet Approximation and Vaughan Parameters}
-By Dirichlet's approximation theorem, for every $\alpha \in \fm(X)$ (assuming $1 \le Q_{\mathrm{width}}(X) \le X$),
-there exist $q_0 \in \N$ and $a \in \Z$ with $\gcd(a, q_0) = 1$ such that
+\subsection{Dirichlet Approximation and Two-Stage Vaughan Parameters}
+By Dirichlet's approximation theorem (\nolinkurl{minor_arc_dirichlet},
+\nolinkurl{Task73ba2e7b574_base.lean:L4856--4893}), for every $\alpha \in \fm(X)$ (with
+$1 \le Q_{\mathrm{width}}(X) \le X$), there exist $q_0 \in \N$ and $a \in \Z$ with
+$\gcd(a, q_0) = 1$ such that
 \begin{equation}
 \label{eq:dirichlet_minor}
   Q_{\mathrm{arc}}(X) < q_0 \le \frac{X}{Q_{\mathrm{width}}(X)},
@@ -619,31 +705,53 @@ there exist $q_0 \in \N$ and $a \in \Z$ with $\gcd(a, q_0) = 1$ such that
   \left|\alpha - \frac{a}{q_0}\right| \le \min\!\left(\frac{1}{q_0^2},\; \frac{Q_{\mathrm{width}}(X)}{q_0 X}\right).
 \end{equation}
 To decompose prime and sieved-prime exponential sums into Type-I and Type-II bilinear
-forms, we use two pairs of Vaughan cutoffs~\cite{Vaughan1977} at scale $x = 2X$:
-\[
-  U_{\mathrm{v}}(X) = \lceil x^{24/100} \rceil, \quad
-  A_I(X) = \lfloor x^{494/1000} \rfloor, \quad
-  U_{\mathrm{v2}}(X) = \lceil x^{12/100} \rceil, \quad
-  V_{\mathrm{v2}}(X) = \lceil x^{18/100} \rceil.
-\]
+forms at scale $x = 2X$, we fix the core minor-arc dispersion parameter
+$P_{\mathrm{minor}}(X) \coloneqq (4X)^{14/10^5}$ (\texttt{L4846}) and two-stage Vaughan
+cutoffs~\cite{Vaughan1977} (\nolinkurl{L11806--11809, L12879--12882}):
+\begin{align*}
+  U_{\mathrm{v}}(X) &= \lceil x^{24/100} \rceil, &
+  N_{\mathrm{thr}}(X) &= \lfloor x^{33325/10^5} \rfloor, &
+  A_I(X) &= \lfloor x^{494/1000} \rfloor, \\
+  U_{\mathrm{v2}}(X) &= \lceil x^{12/100} \rceil, &
+  V_{\mathrm{v2}}(X) &= \lceil x^{18/100} \rceil, &
+  P_{\mathrm{cut,chen}}(X) &= \lfloor x^{33268/10^5} \rfloor.
+\end{align*}
+Here $(U_{\mathrm{v}}, N_{\mathrm{thr}})$ drives Stage~1 of Vaughan's identity, while
+$(U_{\mathrm{v2}}, V_{\mathrm{v2}})$ performs a second Vaughan decomposition on the
+intermediate Type-II strip $U_{\mathrm{v}} < m \le N_{\mathrm{thr}} < n$.
 
-\subsection{Rosser-and-Brun Weighted Prime Minor-Arc Bounds}
+\subsection{Rosser--Brun Weighted Prime Minor-Arc Bounds}
 Let $P_1 \ge 5$, $D_{\mathrm{ros}} > 0$, $D_b > 0$, and let $B_{\mathrm{set}}$ be a set of
-Brun divisors $1 \le d_b \le D_b$ supported on primes in $[5, P_1)$ with bounded weights
-$|w_b(d_b)| \le 1$. Let $\mathcal{P}'$ be a finite set of primes $p \ge P_1$ equipped with
-Rosser stopping capacities $\operatorname{cap}(p_1)$ satisfying
-$\operatorname{cap}(p_1)\cdot p_1 \le D_{\mathrm{ros}}$ (or $\operatorname{cap}(1) \le D_{\mathrm{ros}}$
-when no leading prime $p_1$ is separated) and cardinality bound $|s| \le K_{\max}$ on
-admissible Rosser subsets $s \subseteq \mathcal{P}'$. Denote by
-$\lambda_{\mathrm{ros}}(m)$ the resulting combined Rosser--Brun sieve weight applied to
-$m = q + 2$.
+Brun divisors $1 \le d_b \le D_b$ supported on primes in $[5, P_1)$ with $|w_b(d_b)| \le 1$.
+Let $\mathcal{P}'$ be a finite set of primes $p \ge P_1$, let $P_{1,\mathrm{set}}$ be
+either $\{1\}$ (when $\mathrm{use\_p1} = \mathrm{false}$) or a set of primes
+$p_1 \in [P_1, \min(D_{\mathrm{ros}}, P_{\mathrm{cut,chen}}(X))]$ strictly exceeding
+$\mathcal{P}'$ (when $\mathrm{use\_p1} = \mathrm{true}$), with stopping capacities
+$\operatorname{cap}(p_1)\cdot p_1 \le D_{\mathrm{ros}}$ (or
+$\operatorname{cap}(1) \le D_{\mathrm{ros}}$). Given a Boolean active-step mask
+$\mathrm{activeStep}$ and sign weights $|\mathrm{sign}_{\mathrm{ros}}(k)| \le 1$, define
+(\nolinkurl{rosserSieveVal}, \nolinkurl{Task73ba2e7b574_base.lean:L13730--13740})
+\[
+  \lambda_{\mathrm{ros}}(m) \coloneqq
+  \sum_{p_1 \in P_{1,\mathrm{set}}} \sum_{d_b \in B_{\mathrm{set}}} w_b(d_b)
+  \sum_{\substack{s \subseteq \mathcal{P}',\; \prod s < \operatorname{cap}(p_1) \\
+        \forall i,\; \mathrm{activeStep}(i) \Rightarrow (\prod_{j \le i} ps_j) ps_i^2 < \operatorname{cap}(p_1)}}
+  \mathrm{sign}_{\mathrm{ros}}(|s|)\, \1_{(d_b \cdot p_1 \cdot \prod s) \mid m},
+\]
+where $ps = (ps_0 > ps_1 > \cdots)$ is $s$ sorted in descending order. We assume every
+admissible subset $s$ satisfies $|s| \le K_{\max}$ and the full Rosser capacity condition
+$\bigl(\prod_{j < i} ps_j\bigr) ps_i^2 \le \operatorname{cap}(p_1)$ for all $i < |ps|$
+(\texttt{capacity}, \texttt{L6831}; for standard alternating Rosser lower/upper sieves,
+this is proved from the active-step condition by \nolinkurl{capacity_of_alternating}
+\texttt{L6862}, \nolinkurl{lowerRosser_capacity_of_admissible} \texttt{L11882}, and
+\nolinkurl{upperRosser_capacity_of_admissible} \texttt{L11926}).
 
-\begin{theorem}[Sieved prime minor-arc bound; Block~A1]
+\begin{theorem}[Sieved prime minor-arc bound; \nolinkurl{minor_arc_sieved_prime_sum}, Block~A1]
 \label{thm:minor_sieved}
 For every fixed $K_{\max} \in \N$, there exists $X_0(K_{\max})$ such that for all
 $X \ge X_0(K_{\max})$, every $\alpha \in \fm(X)$, every $c \in R_{18}$, every subinterval
 $L_{\mathrm{cut}}(X) \le L \le U \le 2X$, and every admissible Rosser--Brun weight
-$\lambda_{\mathrm{ros}}$ with
+$\lambda_{\mathrm{ros}}$ as above with
 \[
   D_{\mathrm{ros}} \le 2(2X)^{496/1000}, \qquad D_b \le (2X)^{16/10000},
 \]
@@ -656,48 +764,121 @@ one has the uniform minor-arc bound
 \end{equation}
 \end{theorem}
 
-\begin{proof}[Proof structure]
-Expanding $\lambda_{\mathrm{ros}}(q+2)$ into its divisor sum over $d = d_b \cdot p_1 \cdot \prod_{p \in s} p$
-with $d \le D_b D_{\mathrm{ros}} \le 2(2X)^{0.4976}$, we decouple the congruence conditions
-$q \equiv c \pmod{18}$ and $d \mid (q+2)$ by orthogonality and Vaughan's identity.
+\begin{proof}[Derivation and exact exponent budget]
+We summarize the complete proof verified in \nolinkurl{Task73ba2e7b574_base.lean:L6831--17712}.
+First pass from primes $q$ to $\Lambda(q)$ via Abel summation (paying $1/\log L \le 1$ and
+prime-power error $\le X^{0.8}$, \texttt{L17502--17712}), reducing \eqref{eq:minor_sieved}
+to bounding the $\Lambda$-weighted sum by $X^{1 - 53/10^6}$
+(\nolinkurl{minor_arc_rosser_vonMangoldt_Ioc}, \texttt{L16803}).
+
 \begin{enumerate}[leftmargin=2em,itemsep=0.25em]
-\item \emph{Well-factorable Type-I/II split.} For each Rosser divisor $d$, the Rosser
-  capacity condition $\bigl(\prod_{j \le i} p_j\bigr) p_i^2 < \operatorname{cap}(p_1)$
-  ensures Iwaniec's well-factorability~\cite{Iwaniec1980,FriedlanderIwaniec2010}:
-  whenever $d$ is large, $d$ admits a factorization $d = d_1 d_2$ placing $(d_1, d_2)$
-  inside a bilinear Type-II strip avoiding the endpoints of \eqref{eq:dirichlet_minor}
-  (Figure~\ref{fig:circle}(b)).
-\item \emph{Type-I linear sums.} When the complementary variable runs freely over an
-  arithmetic progression modulo $\operatorname{lcm}(18, d)$, summing the geometric series
-  directly and invoking \eqref{eq:dirichlet_minor} together with standard divisor-sum
-  bounds yields a saving of at least $Q_{\mathrm{arc}}^{-1/2} X^{\eps} \ll X^{-8\cdot 10^{-4}}$.
-\item \emph{Type-II bilinear dispersion modulo $18$.} Applying Cauchy--Schwarz in the
-  outer variable and bounding the resulting exponential sum over differences via
-  \eqref{eq:dirichlet_minor} and the analytic large sieve~\cite{IwaniecKowalski2004}
-  controls each dyadic $(M, N')$-box uniformly. Because the additive shift $q+2$ couples
-  $d \mid (q+2)$ with the phase $\e{\alpha q} = \e{-2\alpha}\e{\alpha(q+2)}$, the three
-  residue cases \emph{Case~A}, \emph{Case~A$(-2)$}, and \emph{Case~B2} are treated
-  separately without losing orthogonality modulo~$18$. Summing over the
-  $O(\log^{O(1)} X)$ dyadic boxes yields \eqref{eq:minor_sieved} with exponent
-  $1 - 52 \times 10^{-6}$. \qedhere
+\item \emph{Two-stage Vaughan decomposition.}
+  Applying Vaughan's identity at $(U_{\mathrm{v}}, N_{\mathrm{thr}})$ splits $\Lambda(q)$
+  into: (a)~Type-I sums with $a \le A_I(X) = \lfloor x^{0.494} \rfloor$; (b)~a large
+  Type-II sum where both variables exceed $N_{\mathrm{thr}} = \lfloor x^{0.33325} \rfloor$
+  (for $A_I < a \le U_{\mathrm{v}} N_{\mathrm{thr}}$, $a b > L_{\mathrm{cut}} \approx x^{0.99}$
+  forces $b > x^{0.99 - 0.57325} > N_{\mathrm{thr}}$); and (c)~the intermediate strip
+  $U_{\mathrm{v}} < m \le N_{\mathrm{thr}} < n$ (\nolinkurl{minor_arc_rosser_typeII_strip},
+  \texttt{L15329}). Applying Vaughan's identity a second time to $\Lambda(n)$ at
+  $(U_{\mathrm{v2}}, V_{\mathrm{v2}}) = (\lceil x^{0.12}\rceil, \lceil x^{0.18}\rceil)$
+  routes all sub-pieces with $A \le A_I$ to Type~I, all sub-pieces with both factors above
+  $N_{\mathrm{thr}}$ to \emph{Case~A}, and the residual box
+  $U_{\mathrm{v2}} < n_1 \le N_{\mathrm{thr}}$, $V_{\mathrm{v2}} < n_2 \le N_{\mathrm{thr}}$
+  (where $A = m n_1 \in (N_{\mathrm{thr}}, N_{\mathrm{thr}}^2]$ and
+  $n_2 \in (V_{\mathrm{v2}}, N_{\mathrm{thr}}]$) to \emph{Case~B2}
+  (\nolinkurl{minor_arc_rosser_typeII_strip_B2}, \nolinkurl{L15060, L16729}).
+
+\item \emph{Rosser well-factorability (\nolinkurl{partition_factors} \texttt{L6835},
+  \texttt{greedySplit} \texttt{L9549}).}
+  Whenever $D_{\mathrm{ros}} \le R S$, the \texttt{capacity} condition guarantees that
+  every admissible divisor product factors as $r \cdot s$ with $r \le R$ and $s \le S$.
+  Additive/multiplicative decoupling via Fourier integrals
+  (\nolinkurl{nat_add_lt_fourier_decouple} \texttt{L8654},
+  \nolinkurl{nat_mul_le_fourier_decouple} \texttt{L8887}) separates $r$ and $s$ at a
+  polylogarithmic cost $\le X^{1/10^6}$.
+
+\item \emph{Type-I linear sums (\nolinkurl{minor_arc_factored_typeI} \texttt{L9076},
+  \nolinkurl{minor_arc_rosser_typeI} \texttt{L13995}).}
+  Applying Dirichlet approximation to $18\alpha$ (\nolinkurl{minor_arc_18_dirichlet}
+  \texttt{L8533}) and summing the geometric series over progressions modulo
+  $\operatorname{lcm}(18, d)$ gives the divisor-weighted bound
+  $O\bigl((A D)^{1/50000} (U/q' + A D + q') \log(2U)\bigr)$
+  (\nolinkurl{sieved_typeI_progression_bound} \texttt{L9245}). Since
+  $q' \in (Q_{\mathrm{arc}}/18,\, 2X/Q_{\mathrm{width}}]$ and
+  $A D \le (2X)^{0.494 + 0.4976} = (2X)^{0.9916} \ll X^{1 - 17/10000}$, the true
+  underlying saving is $Q_{\mathrm{arc}}^{-1} X^{\eps} = X^{-1700/10^6 + \eps}$; absorbing
+  logarithmic and divisor factors into $X^{1020/10^6}$ (\texttt{L9129}) yields
+  $X^{1 - 680/10^6} \le X^{1 - 62/10^6}$.
+
+\item \emph{Type-II bilinear dispersion modulo~$18$ (Weyl/Fej\'er method;
+  \nolinkurl{L5017--8531, L12319--13727}).}
+  In each bilinear box, mod-$18$ congruence $m n \equiv c \pmod{18}$ is split directly
+  over the $\le 324$ residue pairs $(r_1, r_2) \in (\Z/18\Z)^2$ with
+  $r_1 r_2 \equiv c \pmod{18}$. After Cauchy--Schwarz in the outer variable
+  (\nolinkurl{factored_typeII_single_r_expand} \texttt{L7126}), the off-diagonal
+  dispersion sum (\nolinkurl{off_diagonal_row} \texttt{L5469}) is bounded—\emph{without}
+  invoking the analytic large sieve—by Fej\'er/dyadic cosine envelopes
+  (\nolinkurl{truncatedInv_le_dyadic_cos} \texttt{L5591}), Weyl differencing on quadratic
+  phases (\nolinkurl{quadratic_square_le} \texttt{L5017},
+  \nolinkurl{quadratic_family_spacing} \texttt{L5080}), and linear rational phase spacing
+  (\nolinkurl{square_envelope_small} \texttt{L6662} for $R < P_{\mathrm{minor}}^4$ and
+  \nolinkurl{square_envelope_minor} \texttt{L6404} for $R \ge P_{\mathrm{minor}}^4$).
+  Here \emph{Case~A} (\nolinkurl{minor_arc_bilinear_mod18_caseA} \texttt{L13481}) sets
+  $R = \min(D_{\mathrm{ros}}, \lfloor \min(M,N)/(8 P_{\mathrm{minor}}^4)\rfloor)$,
+  whereas \emph{Case~B2} (\nolinkurl{minor_arc_bilinear_mod18_caseB2} \texttt{L13608})
+  handles the \emph{same} $+2$ shift in the Stage-2 strip by fixing
+  $R_{\mathrm{lvl}} = \min(D_{\mathrm{ros}}, P_{\mathrm{cut,chen}}(X)) \approx (2X)^{0.33268}$,
+  which satisfies the dispersion dimension bound
+  $0.33268 + 0.66650 + 0.00056 = 0.99974 < 1$ (\nolinkurl{caseB2_dim_ev1/2},
+  \texttt{L12446--12572}). (Note: \nolinkurl{AnalyticLargeSieve} is imported solely for
+  \texttt{parseval}.)
+
+\item \emph{Exact exponent ledger.}
+  With $P_{\mathrm{minor}}(X) = (4X)^{14/10^5}$ (so $P_{\mathrm{minor}}^4 = (4X)^{56/10^5}
+  \le Q_{\mathrm{arc}}$ and $(X/Q_{\mathrm{width}}) P_{\mathrm{minor}}^8 \le 4X$ since
+  $1 - 170/10^5 + 112/10^5 < 1$), the squared core shell saves $138/10^6$
+  (\nolinkurl{factored_typeII_minor_shell_one} \texttt{L7955}); summing dyadic $r$-shells
+  pays $14/10^6$ (\texttt{L8313}), leaving $124/10^6$ squared and hence
+  $X^{1 - 62/10^6}$ after taking square roots (\nolinkurl{factored_typeII_minor_core}
+  \texttt{L8222}). Subsequent losses are:
+  $1/10^6$ for Rosser greedy-split/Fourier decoupling ($\to 61/10^6$, \texttt{L10808});
+  $1/10^6$ for dyadic $(2^j, 2^k)$ box summation ($\to 60/10^6$, \texttt{L12148--13727});
+  $7/10^6$ for Vaughan divisor factors $(4X)^{6/10^6}$ and polylogs ($\to 53/10^6$,
+  \texttt{L16845}); and $1/10^6$ for Abel summation and prime powers ($\to 52/10^6$,
+  \texttt{L17502}). \qedhere
 \end{enumerate}
 \end{proof}
 
-\subsection{Switched Triple-Factor Weights $S_2$ and $S_3$}
-In Chen's switching step, the upper-bound sieve on products of three primes
-$p_1 p_2 p_3 = (q+2)/s(c)$ (with $z_{\mathrm{chen}} \le p_1 \le p_2 \le w_{M_3}$) reverses
-the roles of the prime variable $q$ and the switched product $q + 2 = s(c) p_1 p_2 p_3$.
-This generates two bilinear/trilinear exponential sums over $p \in (L, U]$, denoted $S_2$
-and $S_3$, weighted by products of Rosser and Brun--Hooley upper-sieve weights whose
-selected Brun divisors satisfy $d_b \le C_{\mathrm{fin}} P_1^{34}$.
+\subsection{Switched Weights $S_2$ ($A_2$-Tail) and $S_3$ (Triple-Prime $E_3$)}
+In Chen's switching step, reversing the roles of the prime variable $q$ and the shifted
+integer $q + 2 = s(c)\, m n$ changes the congruence from $d \mid (q+2)$ to the switched
+$-2$ shift $d \mid (m n - 2)$ with phase $\e{\alpha(m n - 2)} = \e{-2\alpha}\e{\alpha m n}$.
+Two distinct switched sums arise (\nolinkurl{Task73ba2e7b574_base.lean:L20759--20780}, with
+$y \coloneqq \lfloor (2X)^{1/3} \rfloor$):
+\begin{itemize}[leftmargin=2em,itemsep=0.2em]
+\item $S_2$ (\emph{bilinear $A_2$-tail sum}): $m$ runs over primes in the narrow tail
+  $(P_{\mathrm{cut,chen}}(X),\, y]$ and $n$ satisfies $s(c) \mid n$ with $n/s(c)$ being
+  $z_{\mathrm{chen}}(2X)$-rough (\nolinkurl{chen10_S2_tail_a/b}, \texttt{L20775--20780}).
+\item $S_3$ (\emph{triple-prime $E_3$ switching sum}): $m = p_1 p_2$ with primes
+  $z_{\mathrm{chen}}(2X) \le p_1 \le y < p_2$ partitioned into
+  $K_{e_3} = \lceil \log(2X+2)/\log(201/200)\rceil + 1$ geometric shells
+  $p_2 \in (V_k, V_{k+1}]$ ($V_k = \lfloor y(201/200)^k\rfloor$), and $n = s(c)\,p_3$ with
+  prime $p_3 > \max(y, V_k)$ (\nolinkurl{chen10_e3_a/b}, \texttt{L20759--20773}).
+\end{itemize}
+In both $S_2$ and $S_3$, the shifted variable $p = m n - 2 \in (L, U]$ is weighted by the
+product of a Brun--Hooley upper-sieve weight on $[5, P_1(2X))$ (with selected divisor
+product $\le C_{\mathrm{fin}} P_1(2X)^{34}$) and an upper Rosser sieve weight of level
+$D_{\mathrm{ros}}^{\mathrm{A1}}(2X)$ sifting primes in $[P_1(2X),\, w_{M_3}(2X))$, where
+$w_{M_3}(2X) = \lceil D_{\mathrm{ros}}^{\mathrm{A1}}(2X)^{2/3} \rceil$ is the upper Rosser
+sifting limit on $p$ (not an upper bound on $p_2$).
 
 \begin{theorem}[Switched $S_2$ and $S_3$ minor-arc bounds; Block~A1]
 \label{thm:minor_switched}
-There exist constants $K_0 \ge 100$ and $C_{\mathrm{fin}} > 0$ such that for all
-sufficiently large $X$, every admissible Brun--Hooley partition $\mathcal{P}$ of primes in
-$[5, P_1(2X))$ with selected product at most $C_{\mathrm{fin}} P_1(2X)^{34}$, every
-$c \in R_{18}$, every $L_{\mathrm{cut}}(X) \le L \le U \le 2X$, and every $\alpha \in \fm(X)$,
-both switched exponential sums satisfy
+There exist constants $K_0 \ge 100$ and $C_{\mathrm{fin}} > 0$ (constructively provided by
+\nolinkurl{brun_block_partition}, \texttt{L1017}) such that for all sufficiently large $X$,
+every admissible Brun--Hooley partition $\mathcal{P}$ of $[5, P_1(2X))$ with selected
+product $\le C_{\mathrm{fin}} P_1(2X)^{34}$, every $c \in R_{18}$, every
+$L_{\mathrm{cut}}(X) \le L \le U \le 2X$, and every $\alpha \in \fm(X)$,
 \begin{equation}
 \label{eq:minor_switched}
   \bigl|S_2(X, L, U, c; \alpha)\bigr| \;\le\; X^{1 - 56/10^6},
@@ -706,45 +887,84 @@ both switched exponential sums satisfy
 \end{equation}
 \end{theorem}
 
+\begin{proof}[Derivation and exact exponent budget]
+In \nolinkurl{minor_arc_bilinear_primeShift_bound} (\texttt{L20783--21434}), we expand
+the upper Brun--Rosser product on $p = m n - 2$ into \nolinkurl{rosserSieveVal} with
+$\mathrm{use\_p1} = \mathrm{false}$, isolate the at most $2$ boundary points
+$p \in \{2X-1, 2X\}$ (bounded by $\frac{1}{2} X^{1 - 58/10^6}$, \texttt{L21394}), and
+apply the switched bilinear bound \emph{Case~A$(-2)$}
+(\nolinkurl{minor_arc_bilinear_mod18_caseA_minusTwo}, \texttt{L18176}, saving $60/10^6$
+per dyadic box). Summing over dyadic $(J_A, J_B)$ boxes costs
+$1296(4 + \log(8X+22))^2 \le \frac{1}{2} X^{2/10^6}$ (\texttt{L21270}), yielding
+$X^{1 - 58/10^6}$. For $S_2$ (\nolinkurl{minor_arc_S2_tail_switched_bound},
+\texttt{L21437--21567}), a single box ($A \in (P_{\mathrm{cut,chen}}, y]$,
+$B \in [L_{\mathrm{cut}}/(3y), 2X]$) immediately gives $X^{1 - 58/10^6} \le X^{1 - 56/10^6}$.
+For $S_3$ (\nolinkurl{minor_arc_S3_switched_bound}, \texttt{L21570--21784}), summing over
+the $K_{e_3} \le 1000(4 + \log(8X+22)) \le X^{2/10^6}$ geometric $p_2$-shells
+(\texttt{L21754}) upgrades $X^{1 - 58/10^6}$ to $X^{1 - 56/10^6}$. (The interface wrappers
+\nolinkurl{minor_S2_tail_field} \texttt{L25128} and \nolinkurl{minor_S3_field}
+\texttt{L25170} strengthen the Brun product hypothesis to $C_{\mathrm{fin}} P_1^{29} \le C_{\mathrm{fin}} P_1^{34}$.)
+\end{proof}
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_circle_bilinear.pdf}
-  \caption{(a) Major/minor arc decomposition of $\T$ at denominator scale
-    $Q_{\mathrm{arc}} = X^{17/10000}$ and uniform power-saving floors across Block~\textbf{A1}
-    ($\delta = 52\times 10^{-6}$, $56\times 10^{-6}$) and Stage-2 transference
-    ($\delta = 51.4\times 10^{-6}$).
-    (b) Support regions in the $(\log_{2X} d,\, \log_{2X} p_1)$ plane for Type-I linear
-    sums ($d \le (2X)^{0.494}$), Rosser Type-II strips ($d\cdot p_1 \le (2X)^{0.496}$),
-    and the $M_3$ triple-prime switching domain ($z_{\mathrm{chen}} \le p_1 \le p_2 \le w_{M_3}$).}
+  \caption{\emph{Schematic illustration.}
+    (a)~Schematic circle-method saving profile on $\T$ with major-arc cutoff
+    $Q_{\mathrm{arc}} = X^{17/10000}$ (horizontal axis expanded near $0$ and $1$). Only
+    the horizontal dashed rules represent proved uniform saving floors: Block~\textbf{A1}
+    ($56\times 10^{-6}$ for $S_2, S_3$; $52\times 10^{-6}$ for sieved primes) and
+    Stage-2 transference ($51.4\times 10^{-6}$); the smooth arch is purely schematic.
+    (b)~Schematic support geometry in log-scale coordinates illustrating Type-I linear
+    sums ($d \le x^{0.494}$), Rosser Type-II strips ($d\cdot p_1 \le x^{0.496}$,
+    Case~A/B2), and the $E_3/M_3$ triple-prime domain ($z_{\mathrm{chen}} \le p_1 \le y < p_2$,
+    $p_1 p_2^2 \le 2X$, with $y = (2X)^{1/3}$).}
   \label{fig:circle}
 \end{figure}
 
 \subsection{Squarefree Error Control for Rough Shifts}
-A subtle technical point in passing from the linear-sieve lower bound $W_{\mathrm{chen}}$
-to the actual forced-three indicator $F_{\mathrm{chen}}$ is ruling out $z$-rough integers
-$m = (q+2)/s(c) \le 2X$ that are not squarefree. Since every prime factor of $m$ is at
-least $z = z_{\mathrm{chen}}(X) = \lceil (2X)^{1/8} \rceil$, any non-squarefree $m$ is
-divisible by $p^2$ for some prime $p \ge z$.
+Passing from a linear-sieve switching weight to the forced-three indicator $F_{\mathrm{chen}}$
+requires eliminating $z$-rough integers $m = (q+2)/s(c) \le 2X$ that are not squarefree
+(hence divisible by $p^2$ for some prime $p \ge z$).
 
-\begin{lemma}[Non-squarefree rough shift count]
+\begin{lemma}[Non-squarefree rough shift count; \nolinkurl{card_rough_not_squarefree_le}]
 \label{lem:sqerr}
-For all $M \ge z \ge 2$,
+For all integers $M \ge z \ge 2$ (\nolinkurl{Task73ba2e7b574_base.lean:L23922--23969}),
 \[
   \#\bigl\{ m \in [1, M] : (p \mid m \implies p \ge z) \text{ and } \mu^2(m) = 0 \bigr\}
   \;\le\; \sum_{n=z}^{M} \frac{M}{n^2}
   \;\le\; \frac{M}{z - 1}.
 \]
-Consequently, on $I_X = (L_{\mathrm{cut}}(X), 2X]$, the squarefree discrepancy indicator
-$\mathrm{sqErrInd}_R$ obeys the uniform $L^\infty$ Fourier bound
-$\|\cF_{I_X}(\mathrm{sqErrInd}_R)\|_{L^\infty(\T)} \le 4(2X)^{7/8}$.
+Consequently:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=0.15em]
+\item For any subinterval $(L, U]$ with $q + 2 \le 2X$ for all $q \in (L, U]$ (e.g.\
+  $(L_{\mathrm{cut}}(N+1), 2N]$ at scale $X = N + 1$), the unnormalized rough squarefree
+  discrepancy $\mathrm{sqErrInd}_R$ satisfies
+  $\|\cF_{(L,U]}(\mathrm{sqErrInd}_R)\|_{L^\infty(\T)} \le 4(2X)^{7/8}$
+  (\nolinkurl{norm_expSum_sqErrIndR_le}, \texttt{L27726--27792}).
+\item For the normalized Block~\textbf{A4} squarefree weight (\nolinkurl{DraftChenStage2C.lean:L81--86}),
+  \[
+    \mathrm{SqErr}(N,c,p) \;\coloneqq\; \log(2N)\,W_5(z_{\mathrm{chen}}(N)-1)\,
+    \1_{\substack{p \in I_N^{\mathrm{hi}},\; p \equiv c \pmod{18},\; p \text{ prime},\\
+                  \mu^2((p+2)/s(c))=0,\; (p+2)\text{ is }z\text{-rough}}},
+  \]
+  one has for all sufficiently large $N$ and all
+  $\theta \in \R$ (\nolinkurl{sqErr_fourier_bound}, \nolinkurl{DraftChenStage2C.lean:L164--230}):
+  \begin{equation}
+  \label{eq:sqerr_fourier}
+    \bigl|\cF_{I_N}\bigl(\mathrm{SqErr}(N,c)\bigr)(\theta)\bigr|
+    \;\le\; (2N)^{1 - 515/10^7}.
+  \end{equation}
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The first inequality follows by union bounding over $p \in [z, M]$ via
-$\lfloor M/p^2 \rfloor \le M/p^2$ and telescoping
-$\frac{1}{n^2} \le \frac{1}{n-1} - \frac{1}{n}$ for $n \ge 2$. Substituting $M = 2X$ and
-$z = \lceil (2X)^{1/8} \rceil$ gives $M/(z-1) \le 4(2X)^{7/8}$ for large $X$, and the
-trivial triangle inequality bounds the exponential sum by its $\ell^1$ norm.
+Union bounding over $p \in [z, M]$ via $\lfloor M/p^2 \rfloor \le M/p^2$ and telescoping
+$\frac{1}{n^2} \le \frac{1}{n-1} - \frac{1}{n}$ gives the count bound $\le M/(z-1)$.
+Since $q \mapsto (q+2)/s(c)$ is injective on $q \equiv c \pmod{18}$ with image $\le 2X$,
+bounding the exponential sum by its $\ell^1$ norm gives (i). For (ii), multiplying the
+count $O((2N)^{7/8})$ by $\log(2N)\,W_5(z_{\mathrm{chen}}-1) \ll (\log 2N)^2$ yields
+$O((2N)^{7/8} \log^2(2N)) \le (2N)^{1 - 515/10^7}$ for large $N$.
 \end{proof}
 
 % =============================================================================
@@ -752,15 +972,15 @@ trivial triangle inequality bounds the exponential sum by its $\ell^1$ norm.
 \label{sec:cramer}
 % =============================================================================
 
-In order to compare the sparse forced-three Chen weight against a smooth positive model
-without suffering a logarithmic loss in the exceptional set, we introduce a two-scale
-compact Cram\'er model supported on $I_N \cap \{p \equiv c \pmod{18}\}$.
+To compare the sparse forced-three Chen weight against a smooth positive model without
+suffering a logarithmic loss in the exceptional set, we introduce a two-scale compact
+Cram\'er model supported on $I_N \cap \{p \equiv c \pmod{18}\}$.
 
 \begin{definition}[Compact Cram\'er pair models and weighted Chen function]
 \label{def:pairModel}
 For $N \in \N$ and $c \in R_{18}$, recall $Y_{\mathrm{cram}}(N) = \lceil (2N)^{8/10^5} \rceil$
 and $Z_{\mathrm{cram}}(N) = \lceil (2N)^{20/10^4} \rceil$. Define the fine and coarse
-compact Cram\'er pair models on $I_N$ by
+compact Cram\'er pair models on $I_N$ (\nolinkurl{DraftChenCramer.lean:L258--271}) by
 \begin{align}
   \mu_{N,c}(p) &\coloneqq 3\,\nu_{Z_{\mathrm{cram}}(N)}(p)\,\nu_{Z_{\mathrm{cram}}(N)}(p+2)\,
     \1_{p \in I_N,\; p \equiv c \pmod{18}}, \label{eq:pairModel}\\
@@ -780,14 +1000,45 @@ Correspondingly, the normalized forced-three Chen weight is defined by
 \end{definition}
 
 The factor $3$ in \eqref{eq:pairModel}--\eqref{eq:smallPairModel} accounts precisely for
-the prime $3$ and the parity factor modulo~$18$, while $\nu_Z(p)\nu_Z(p+2)$ enforces
-$5$-roughness up to $Z$ on both $p$ and $p+2$ simultaneously. Because $Y_{\mathrm{cram}}(N)$
-is much smaller than $N^{10^{-4}}$, the coarse model $\tilde{\mu}_{N,c}$ has a completely
-elementary major-arc convolution asymptotic proportional to $N \fS_5(m)$. The bridge
-between the fine model $\mu_{N,c}$ and the coarse model $\tilde{\mu}_{N,c}$ is provided by
-the following frozen-test transference theorem.
+the prime $3$ and parity normalization modulo~$18$, while $\nu_Z(p)\nu_Z(p+2)$ enforces
+$5$-roughness up to $Z$ on both $p$ and $p+2$. Because $Y_{\mathrm{cram}}(N)$ is tiny
+compared to $N^{10^{-4}}$, the coarse model $\tilde{\mu}_{N,c}$ obeys an elementary
+explicit convolution lower bound (\nolinkurl{smallPairModel_conv_lower},
+\nolinkurl{DraftChenMain.lean:L3257--3261}): for all sufficiently large $N$, all
+$c_1, c_2 \in R_{18}$, and every $m \in (N, 2N]$ with $m \equiv c_1 + c_2 \pmod{18}$,
+\begin{equation}
+\label{eq:coarse_lower}
+  (\tilde{\mu}_{N,c_1} *_{I_N} \tilde{\mu}_{N,c_2})(m) \;\ge\; \frac{1}{25}\, N\, \fS_5(m).
+\end{equation}
 
-\begin{theorem}[Compact Cram\'er transference on frozen tests; Block~A2]
+We first record the Bessel--Parseval inequality for restricted box convolutions
+(\nolinkurl{bessel_boxConvOn} at \nolinkurl{DraftChenCramer.lean:L179--232} and
+\nolinkurl{bessel_boxConv} at \texttt{L234--242}):
+
+\begin{lemma}[Bessel inequality for restricted box convolutions]
+\label{lem:bessel_conv}
+For any $N \in \N$, any subset $S \subseteq (N, 2N]$, and any functions
+$f, g \colon \N \to \R$,
+\begin{equation}
+\label{eq:parseval_cramer}
+  \sum_{m \in S} \bigl|(f *_{I_N} g)(m)\bigr|^2
+  \;\le\; \sum_{m=0}^{4N} \bigl|(f *_{I_N} g)(m)\bigr|^2
+  \;=\; \int_0^1 \bigl|\cF_{I_N}(f)(\theta)\bigr|^2 \bigl|\cF_{I_N}(g)(\theta)\bigr|^2 \, d\theta
+  \;\le\; \|\cF_{I_N}(f)\|_{L^\infty(\T)}^2 \sum_{b \in I_N} g(b)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since every $a, b \in I_N \subseteq (0, 2N]$ satisfies $a + b \in [0, 4N]$, the product
+$\cF_{I_N}(f)(\theta)\cF_{I_N}(g)(\theta)$ equals the trigonometric polynomial
+$\sum_{m=0}^{4N} (f *_{I_N} g)(m)\,\e{m\theta}$ (\nolinkurl{realFourier_mul_eq_boxConvOn},
+\texttt{L125--177}). Dropping the non-negative terms with $m \in [0, 4N] \setminus S$
+yields the first inequality in \eqref{eq:parseval_cramer}; Parseval's identity on
+$[0, 4N]$ gives the middle equality; bounding $|\cF_{I_N}(f)(\theta)|^2 \le
+\|\cF_{I_N}(f)\|_{L^\infty(\T)}^2$ and applying Parseval on $I_N$ yields the final bound.
+\end{proof}
+
+\begin{theorem}[Compact Cram\'er transference on frozen tests; \nolinkurl{cramer_on_frozen_test}, Block~A2]
 \label{thm:cramer_frozen}
 For all sufficiently large $N \in \N$, all $c_1, c_2 \in R_{18}$, every $K \ge 0$, and
 every test function $h \colon \N \to \R$ satisfying
@@ -804,33 +1055,51 @@ $m \equiv c_1 + c_2 \pmod{18}$,
 \end{equation}
 \end{theorem}
 
-\begin{proof}[Proof outline]
-Let $\Delta_N \coloneqq \mu_{N, c_1} - \tilde{\mu}_{N, c_1}$. By Parseval's identity on
-$\T$,
-\begin{equation}
-\label{eq:parseval_cramer}
-  \sum_{m \in (N, 2N]} \bigl|(\Delta_N *_{I_N} h)(m)\bigr|^2
-  \;=\; \int_0^1 \bigl|\cF_{I_N}(\Delta_N)(\theta)\bigr|^2 \bigl|\cF_{I_N}(h)(\theta)\bigr|^2 \, d\theta
-  \;\le\; \|\cF_{I_N}(\Delta_N)\|_{L^\infty(\T)}^2 \sum_{b \in I_N} h(b)^2.
-\end{equation}
-To control $\|\cF_{I_N}(\Delta_N)\|_{L^\infty(\T)}$, we insert an intermediate Brun
-geometric-block upper sieve on the prime interval $(Y_{\mathrm{cram}}(N), Z_{\mathrm{cram}}(N)]$
-(formalized as \nolinkurl{exists_blockBrun5_eventually}). Since every divisor $d$ of the
-block Brun sieve satisfies $d \le Z_{\mathrm{cram}}(N)^{O(1)} \ll N^{0.02}$, its
-exponential sum $\cF_{I_N}(\Delta_N)(\theta)$ is controlled uniformly in $\theta \in \T$
-via the presieved middle-prime Fourier bound (\nolinkurl{presieved_middle_fourier_bound}),
-yielding a power saving strictly stronger than $N^{-10^{-4}/2}$ after accounting for
-Mertens factors $W_5(Z_{\mathrm{cram}})^4 \ll (\log N)^4$. On the other hand, since
-$0 \le h \le K \mu_{N, c_2}$, the $\ell^2$ norm of $h$ obeys
-$\sum_{b \in I_N} h(b)^2 \ll K^2 N (\log N)^4$. Applying Markov's inequality to
-\eqref{eq:parseval_cramer} against the threshold $10^{-10}(K+1) N \fS_5(m)$ (using
-$\fS_5(m) \ge 1$) bounds the exceptional set $E$ by
-\[
-  |E| \;\le\; \frac{\|\cF_{I_N}(\Delta_N)\|_{L^\infty}^2 \sum_{b \in I_N} h(b)^2}
-                    {10^{-20}(K+1)^2 N^2}
-  \;\le\; N^{1 - 10^{-4}}
-\]
-for all sufficiently large $N$.
+\begin{proof}[Derivation and exact exponent budget]
+Formalized in \nolinkurl{DraftChenMain.lean:L1827--1972}. We decompose
+$\Delta_N \coloneqq \mu_{N,c_1} - \tilde{\mu}_{N,c_1}$ as follows:
+\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
+\item \emph{Small-prime Brun pre-sieve on $[5, Y_{\mathrm{cram}}(N)]$.}
+  By \nolinkurl{exists_blockBrun5_eventually} (\nolinkurl{DraftChenCramer.lean:L3324--3328}),
+  for large $N$ there exists a geometric-block Brun upper sieve
+  $\mathrm{bb} : \texttt{BlockBrun5}\,(Y_{\mathrm{cram}}(N))$ on the \emph{small} primes
+  $[5, Y_{\mathrm{cram}}(N)]$ with divisor cutoff $D_{\mathrm{lim}} \le (2N)^{1/100}$,
+  at most $\log(2N)$ blocks, and block tail error $\le 10^{-22}$. Replacing
+  $\nu_{Y_{\mathrm{cram}}}$ by this pre-sieve produces a deterministic convolution
+  remainder bounded pointwise by $10800 K \cdot 5\cdot 10^{-21} N \fS_5(m)$
+  (\nolinkurl{preSieve_cramer_diff_boxConv}).
+\item \emph{Bonferroni truncation on $(Y_{\mathrm{cram}}(N), Z_{\mathrm{cram}}(N)]$.}
+  For the middle primes $(Y_{\mathrm{cram}}(N), Z_{\mathrm{cram}}(N)]$, inserting
+  Bonferroni truncations of lengths $(k_1, k_2) \in \{(76,76), (76,77), (77,76)\}$
+  (whose divisor products reach $Z_{\mathrm{cram}}^{77} \approx (2N)^{0.154}$) sandwiches
+  $\mu_{N,c_1} - \tilde{\mu}_{N,c_1}$ between three centered pre-sieved functions
+  $f_{k_1, k_2}$ (\nolinkurl{centeredMiddleProd}) plus a mean-value error $\le 10^{-17}$.
+  By \nolinkurl{presieved_middle_fourier_bound} (\nolinkurl{DraftChenMain.lean:L570--575}),
+  each centered function obeys the uniform Fourier bound
+  \[
+    \bigl\|\cF_{I_N}(f_{k_1, k_2})\bigr\|_{L^\infty(\T)} \;\le\; (2N)^{1 - 75/10^6}.
+  \]
+\item \emph{Bessel--Markov exceptional-set bound.}
+  From $0 \le h \le K \mu_{N, c_2}$ and $W_5(Z_{\mathrm{cram}}) \le 60(2N)^{1/10^6}$, we
+  have $\sum_{b \in I_N} h(b)^2 \le ((K+1)\cdot 10800)^2 (2N)^{1 + 4/10^6}$
+  (\nolinkurl{cramer_frozen_h_L2}, \texttt{L1265--1313}). Applying
+  Lemma~\ref{lem:bessel_conv} and Markov's inequality (\nolinkurl{markov_bessel_card_aux},
+  \texttt{L1315--1380}) to each of the three pairs $(k_1, k_2)$ at threshold
+  $t = (K+1) N^{1 - 10^{-5}} / (3 \cdot 10800)$ gives an exceptional set $E_{k_1, k_2}$ of
+  size
+  \begin{align*}
+    |E_{k_1, k_2}|
+    &\;\le\; \frac{((2N)^{1 - 75/10^6})^2 \cdot ((K+1)\cdot 10800)^2 (2N)^{1 + 4/10^6}}
+                 {(K+1)^2 N^{2 - 20/10^6} / (3 \cdot 10800)^2} \\
+    &\;\ll\; N^{1 - (150 - 4 - 20)/10^6}
+     \;=\; N^{1 - 126/10^6}
+     \;\le\; \frac{1}{3}\, N^{1 - 10^{-4}}
+  \end{align*}
+  for large $N$ (\nolinkurl{cramer_frozen_num_eventually}, \texttt{L1084}). Taking
+  $E = E_{76,76} \cup E_{76,77} \cup E_{77,76}$ gives $|E| \le N^{1 - 10^{-4}}$, and on
+  $(N, 2N] \setminus E$ combining the three $< t$ bounds with the Brun pre-sieve error
+  yields \eqref{eq:cramer_frozen} (\nolinkurl{cramer_frozen_pt_diff}, \texttt{L1629--1825}).
+\end{enumerate}
 \end{proof}
 
 % =============================================================================
@@ -838,93 +1107,163 @@ for all sufficiently large $N$.
 \label{sec:fourier}
 % =============================================================================
 
-We now approximate the actual Chen switching weight by a Cram\'er-type surrogate
-$S_{\mathrm{cram}}(N, c, p)$ uniformly in the $L^\infty(\T)$ Fourier norm.
+We now approximate every component of the four-layer Chen switching weight
+$W_{\mathrm{sieved}}$ on $I_N^{\mathrm{hi}}$ (zero-extended to $I_N$) by smooth
+Cram\'er-type surrogates uniformly in $L^\infty(\T)$.
 
-\subsection{Major-Arc Phase Freezing and Non-Coprime Divisor Fibers}
+\subsection{Major-Arc Right-Endpoint Phase Freezing and Divisor Fibers}
 Let $\alpha = a/q_0 + \beta \in \fM(N)$ with $1 \le q_0 \le Q_{\mathrm{arc}}(N)$,
 $\gcd(a, q_0) = 1$, and $|\beta| \le Q_{\mathrm{width}}(N)/(q_0 N)$. For any weighted
-sum $\sum_{p \in I_N} f(p) \e{\alpha p}$, we partition $I_N$ into $T$ consecutive
-subblocks of uniform length chosen so that the phase variation $2\pi |\beta| \cdot \Delta p$
-on each block is bounded by $100 (2N)^{-1/10000}$ (\nolinkurl{major_arc_block_phase_reduce_T}).
-Freezing $\e{\beta p}$ at the left endpoint of each subblock reduces the sum to
-residue-class sums of the form
+sum $\sum_{p \in I_N^{\mathrm{hi}}} f(p)\,\e{\alpha p}$ (after isolating the last two
+boundary points $2N-1, 2N$), we partition the active interval of width
+$W = 2N - 2 - N_{\mathrm{cut}}(N)$ into
+$T \coloneqq \lfloor (2N)^{18/10000}/q_0 \rfloor + 1$ consecutive subblocks
+$B_t = (L_t, U_t]$ of uniform step $\lceil W/T \rceil \le 3 q_0 (2N)^{1 - 18/10000}$
+(\nolinkurl{major_arc_block_phase_reduce}, \nolinkurl{DraftChenStage2D.lean:L3094--3214};
+an analogous version \nolinkurl{major_arc_block_phase_reduce_T} on $(L_{\mathrm{cut}}, 2N]$
+appears at \nolinkurl{Task73ba2e7b574_base.lean:L25978}). Freezing $\e{\beta p}$ at the
+\emph{right endpoint} $U_t$ of each block incurs phase variation
 \[
-  \sum_{r=0}^{q_0 - 1} \e{\frac{a r}{q_0}} \sum_{\substack{p \in B_j \\ p \equiv r \pmod{q_0}}} f(p).
+  \bigl|\e{\beta p} - \e{\beta U_t}\bigr|
+  \;\le\; 2\pi |\beta| (U_t - p)
+  \;\le\; 2\pi \cdot 12\, (2N)^{-1/10000}
+  \;\le\; 100\, (2N)^{-1/10000}
 \]
-When $f$ carries Rosser divisors $d \in \mathcal{A}$ and Brun divisors $d_b \in B_{\mathrm{set}}$,
-the congruence $d d_b \mid (p+2)$ splits into two regimes:
+(\texttt{L3028--3091}) and reduces each block sum to residue-class sums
+\[
+  \e{\beta U_t} \sum_{r=0}^{q_0 - 1} \e{\frac{a r}{q_0}}
+  \sum_{\substack{p \in (L_t, U_t] \\ p \equiv r \pmod{q_0}}} f(p).
+\]
+When $f$ carries Rosser divisors $d \in \mathcal{A}$ and Brun divisors $d_b \in B_{\mathrm{set}}(N)$
+(with $D_b^{\mathrm{A2}}(N) = \lfloor (2N)^{16/10000} \rfloor$), the congruence
+$d d_b \mid (p+2)$ splits into two regimes:
 \begin{enumerate}[leftmargin=2em,itemsep=0.25em]
-\item \emph{Coprime divisors} $\gcd(d d_b, q_0) = 1$: the Chinese Remainder Theorem merges
-  $p \equiv r \pmod{q_0}$, $p \equiv c \pmod{18}$, and $d d_b \mid (p+2)$ into a single
-  residue class modulo $q = \operatorname{lcm}(18, q_0, d d_b)$, to which the GRH bound
-  \eqref{eq:grh_prog} applies with error $O\bigl(\sqrt{N}\log^2(2qN)\bigr)$. Since
-  $q \le 18 Q_{\mathrm{arc}} D_b D_{\mathrm{ros}} \ll N^{0.499}$, summing the GRH error
-  over all admissible divisors remains $O(N^{0.999} \log^{O(1)} N)$, well below the target
-  Fourier error $(2N)^{1 - 514\cdot 10^{-7}}$.
-\item \emph{Non-coprime divisors} $\gcd(d d_b, q_0) > 1$: because $q_0 \le Q_{\mathrm{arc}} = N^{17/10000}$
-  has at most $O(\log N)$ prime factors, the total reciprocal totient weight of admissible
-  Rosser sets sharing a prime factor $p \ge Y_{\mathrm{mid}}$ with $q_0$ is bounded
-  explicitly (\nolinkurl{noncoprime_adm_q0_sum_le} and \nolinkurl{card_fiber_lcm_le}),
-  contributing a negligible fraction $O(Y_{\mathrm{mid}}^{-1} \log^{O(1)} N)$.
+\item \emph{Coprime divisors $\gcd(d d_b, q_0) = 1$.}
+  The Chinese Remainder Theorem merges $p \equiv r \pmod{q_0}$, $p \equiv c \pmod{18}$,
+  and $d d_b \mid (p+2)$ into a single residue class modulo
+  $q = \operatorname{lcm}(18, q_0, d d_b) \le 18 Q_{\mathrm{arc}} D_b^{\mathrm{A2}} D_{\mathrm{ros}}
+  \ll N^{0.0017 + 0.0016 + 0.496} = N^{0.4993}$, to which the GRH bound \eqref{eq:grh_prog}
+  applies with error $O(\sqrt{N}\log^2(2qN))$. Summing over all admissible divisors yields
+  an error $O(N^{0.9993} \log^{O(1)} N)$ (formalized in \nolinkurl{stage1_major_bound},
+  \nolinkurl{DraftChenStep4.lean:L4225--4251}, using the loose bound $D_b^{\mathrm{A2}} \le x^{19/10000}$,
+  as $x^{0.9996012} \le x^{1 - 516/10^7} = x^{0.9999484}$, retaining a wide margin of
+  $3.47\times 10^{-4}$ below the Stage-1 target).
+\item \emph{Non-coprime divisors $\gcd(d d_b, q_0) > 1$.}
+  Since $q_0 \le Q_{\mathrm{arc}}(N)$ has at most $O(\log N)$ prime factors and every
+  Rosser prime satisfies $p \ge Y_{\mathrm{mid}}(N) = \lceil (2N)^{55/10^6} \rceil$,
+  \nolinkurl{card_fiber_lcm_le} (\nolinkurl{DraftChenStage2D.lean:L2351}) and
+  \nolinkurl{noncoprime_adm_q0_sum_le} (\texttt{L2566--2576}) prove that the total
+  reciprocal totient weight of non-coprime admissible Rosser sets is
+  $O\bigl((2N)^{-55/10^6}\log^2(2N)\bigr)$. Multiplying by $O(X\log^3 X)$ and
+  $\log(2N)\,W_5(z_{\mathrm{chen}}-1) \le (2N)^{1/10^6}$ yields a total major-arc
+  non-coprime contribution $\le (2N)^{1 - 53/10^6} = (2N)^{1 - 530/10^7} \le (2N)^{1 - 515/10^7}$
+  (\nolinkurl{DraftChenStage2E.lean:L396--417, L5398--5403, L6448--6453}).
 \end{enumerate}
 
 \subsection{Stage 1 and Stage 2 Uniform Fourier Approximations}
-Combining the GRH major-arc reductions above with the unconditional minor-arc estimates
-of Theorems~\ref{thm:minor_sieved} and~\ref{thm:minor_switched} yields uniform $L^\infty(\T)$
-Fourier control across every component of Chen's switching identity.
+Combining the GRH major-arc reductions above with the unconditional minor-arc bounds of
+Theorems~\ref{thm:minor_sieved} and~\ref{thm:minor_switched} yields uniform $L^\infty(\T)$
+Fourier control across every component of the four-layer switching decomposition.
 
-\begin{proposition}[Stage 1 ($A_1$) and Stage 2 ($G_2$) Fourier bounds; Block~A2]
+\begin{proposition}[Stage 1 ($A_1$) and Stage 2 ($G_2$, $A_2$) Fourier bounds; Blocks~A2--A3]
 \label{prop:stage12_G2}
-Assume \texttt{ChenGrhInputs} and \texttt{Step4ExtraInputs}. Then for all sufficiently
-large $N \in \N$, every $c \in R_{18}$, and every $\theta \in \R$:
-\begin{enumerate}[label=(\roman*),leftmargin=2em]
-\item The linear-sieve lower-bound weight $A_1$ and its smooth Cram\'er surrogate
-  $\mathrm{Surr}_{A_1}$ satisfy
-  \begin{equation}
-  \label{eq:stage1_fourier}
-    \bigl|\cF_{I_N}\bigl(A_1 - \mathrm{Surr}_{A_1}\bigr)(\theta)\bigr|
-    \;\le\; (2N)^{1 - 515/10^7}.
-  \end{equation}
-\item For every Brun weight $w_b$ on $B_{\mathrm{set}}(N)$ bounded by $|w_b(d)| \le C_b$
-  ($C_b > 0$), the Stage-2 $G_2$-component and its surrogate $G_{2,w}$ satisfy
-  \begin{equation}
-  \label{eq:stage2_G2_fourier}
-    \bigl|\cF_{I_N}\bigl(G_{2,U} - G_{2,w}\bigr)(\theta)\bigr|
-    \;\le\; C_b\,(2N)^{1 - 515/10^7}.
-  \end{equation}
-\end{enumerate}
+Assume \texttt{ChenGrhInputs} and \nolinkurl{Step4ExtraInputs}. For all sufficiently large
+$N \in \N$, every $c \in R_{18}$, and every $\theta \in \R$:
+\begin{align}
+  \bigl|\cF_{I_N}\bigl(A_1 - \mathrm{Surr}_{A_1}\bigr)(\theta)\bigr|
+    &\;\le\; (2N)^{1 - 515/10^7}
+    && \text{(\nolinkurl{stage1_fourier_bound}, \nolinkurl{Step4:L4273})}, \label{eq:stage1_fourier}\\
+  \bigl|\cF_{I_N}\bigl(G_{2,U} - G_{2,w}\bigr)(\theta)\bigr|
+    &\;\le\; C_b\,(2N)^{1 - 515/10^7}
+    && \text{(\nolinkurl{stage2_G2_fourier_bound}, \nolinkurl{Stage2:L6881})}, \label{eq:stage2_G2_fourier}\\
+  \bigl|\cF_{I_N}\bigl(A_{2,\mathrm{sieved}} - \mathrm{Surr}_{A_2}\bigr)(\theta)\bigr|
+    &\;\le\; (2N)^{1 - 5148/10^8}
+    && \text{(\nolinkurl{stage2_A2_fourier_bound}, \nolinkurl{Stage2C:L6167})}, \label{eq:stage2_A2_fourier}
+\end{align}
+where \eqref{eq:stage2_G2_fourier} holds for every Brun weight $w_b$ on $B_{\mathrm{set}}(N)$
+with $|w_b(d)| \le C_b$ ($C_b > 0$).
 \end{proposition}
 
-\begin{theorem}[Stage 2 ($M_3$, tail, and Cram\'er) Fourier bounds; Block~A3]
+\begin{theorem}[Stage 2 ($M_3$, tail, $S_{\mathrm{cram}}$) and total switching Fourier bounds; Blocks~A3--A4]
 \label{thm:stage2_full}
-Assume \texttt{ChenGrhInputs} and \texttt{Step4ExtraInputs}. For all sufficiently large
-$N \in \N$, every $c \in R_{18}$, and every $\theta \in \R$, the sieved triple-switching
-weight $M_{3,\mathrm{sieved}}$, the Brun tail split $\mathrm{tailSplit}_{\mathrm{sieved}}$,
-and the assembled Cram\'er surrogate $S_{\mathrm{cram}}$ satisfy
+Assume \texttt{ChenGrhInputs} and \nolinkurl{Step4ExtraInputs}. Let $S_{\mathrm{cram}}$ denote
+the Cram\'er surrogate for $A_1$ (\nolinkurl{DraftChenStage3.lean:L139}), and let
+\[
+  \mathrm{Surr}_{\mathrm{total}} \;\coloneqq\;
+  S_{\mathrm{cram}} - \tfrac{1}{2}\mathrm{Surr}_{A_2}
+  - \tfrac{1}{2}\mathrm{Surr}_{\mathrm{tail}} - \tfrac{1}{2}\mathrm{Surr}_{M_3}
+\]
+denote the assembled four-layer Cram\'er surrogate (\nolinkurl{DraftChenFinal1.lean:L19--21})
+corresponding to the switching weight
+$W_{\mathrm{sieved}} \coloneqq A_1 - \frac{1}{2}A_{2,\mathrm{sieved}} -
+\frac{1}{2}\mathrm{tailSplit}_{\mathrm{sieved}} - \frac{1}{2}M_{3,\mathrm{sieved}} - \mathrm{SqErr}$
+(\nolinkurl{DraftChenStage2C.lean:L88--90}). Then for all sufficiently large $N \in \N$, every
+$c \in R_{18}$, and every $\theta \in \R$:
 \begin{align}
   \bigl|\cF_{I_N}\bigl(M_{3,\mathrm{sieved}} - \mathrm{Surr}_{M_3}\bigr)(\theta)\bigr|
-    &\;\le\; (2N)^{1 - 514/10^7}, \label{eq:stage2_M3}\\
+    &\;\le\; (2N)^{1 - 514/10^7}
+    && \text{\footnotesize(\nolinkurl{stage2_M3_fourier_bound}, \nolinkurl{Stage2E:5405})}, \label{eq:stage2_M3}\\
   \bigl|\cF_{I_N}\bigl(\mathrm{tailSplit}_{\mathrm{sieved}} - \mathrm{Surr}_{\mathrm{tail}}\bigr)(\theta)\bigr|
-    &\;\le\; (2N)^{1 - 514/10^7}, \label{eq:stage2_tail}\\
+    &\;\le\; (2N)^{1 - 514/10^7}
+    && \text{\footnotesize(\nolinkurl{stage2_tail_fourier_bound}, \nolinkurl{Stage2E:6455})}, \label{eq:stage2_tail}\\
   \bigl|\cF_{I_N}\bigl(A_1 - S_{\mathrm{cram}}\bigr)(\theta)\bigr|
-    &\;\le\; (2N)^{1 - 514/10^7}. \label{eq:stage12_cram}
+    &\;\le\; (2N)^{1 - 514/10^7}
+    && \text{\footnotesize(\nolinkurl{stage12_cram_fourier_bound}, \nolinkurl{Stage3:155})}, \label{eq:stage12_cram}\\
+  \bigl|\cF_{I_N}\bigl(W_{\mathrm{sieved}} - \mathrm{Surr}_{\mathrm{total}}\bigr)(\theta)\bigr|
+    &\;\le\; (2N)^{1 - 513/10^7}
+    && \text{\footnotesize(\nolinkurl{stage_all_fourier_bound}, \nolinkurl{Final1:23})}. \label{eq:stage_all}
 \end{align}
 \end{theorem}
 
 \begin{proof}[Proof structure]
-On $\fm(N)$, the surrogate exponential sums $\cF_{I_N}(\mathrm{Surr}_{M_3})$ and
-$\cF_{I_N}(\mathrm{Surr}_{\mathrm{tail}})$ are evaluated directly as short divisor sums
-over $5$-rough progressions of modulus $\le Z_{\mathrm{cram}}^{O(1)}$, giving minor-arc
-bounds strictly smaller than $(2N)^{1-56\cdot 10^{-6}}$, while the actual sieved sums
-$M_{3,\mathrm{sieved}}$ and $\mathrm{tailSplit}_{\mathrm{sieved}}$ are bounded by
-Theorems~\ref{thm:minor_sieved} and~\ref{thm:minor_switched} (saving $52\times 10^{-6}$
-and $56\times 10^{-6}$ respectively). On $\fM(N)$, the GRH phase-frozen block reductions
-(\nolinkurl{M3_major_arc_block_reduce} and \nolinkurl{tail_major_arc_block_reduce}) match
-the main terms of the sieved sums to those of their surrogates up to the non-coprime
-fiber error and the GRH remainder. Allowing a $10^{-7}$ exponent cushion for the
-logarithmic multiplicity factors upgrades $515\times 10^{-7}$ to
-$515\times 10^{-7} - 1\times 10^{-7} = 514\times 10^{-7}$ uniformly across $\T$.
+On $\fm(N)$, the surrogate sums $\cF_{I_N}(\mathrm{Surr}_{M_3})$ and
+$\cF_{I_N}(\mathrm{Surr}_{\mathrm{tail}})$ are short divisor sums over progressions of
+modulus $\le Z_{\mathrm{cram}}^{O(1)}$, bounded well below $(2N)^{1 - 56\cdot 10^{-6}}$,
+while the sieved sums are controlled by Theorems~\ref{thm:minor_sieved}
+and~\ref{thm:minor_switched}. On $\fM(N)$, \nolinkurl{M3_major_arc_block_reduce}
+(\nolinkurl{DraftChenStage2D.lean:L3583}) and \nolinkurl{tail_major_arc_block_reduce}
+(\texttt{L3552}) align the sieved main terms to their surrogates up to the non-coprime
+fiber error ($\le (2N)^{1 - 53/10^6}$) and GRH remainder ($\le (2N)^{1 - 1/10000}$).
+Reserving a $10^{-7}$ exponent cushion for logarithmic multiplicity factors gives
+$515\times 10^{-7} - 1\times 10^{-7} = 514\times 10^{-7}$ in \eqref{eq:stage2_M3}--\eqref{eq:stage12_cram}.
+Finally, combining \eqref{eq:stage2_A2_fourier}, \eqref{eq:stage2_M3}--\eqref{eq:stage12_cram},
+and \eqref{eq:sqerr_fourier} via the triangle inequality gives at most
+$4(2N)^{1 - 514/10^7} \le (2N)^{1 - 513/10^7}$, establishing \eqref{eq:stage_all}.
+\end{proof}
+
+\subsection{Complete Exponent Budget: From $514 \times 10^{-7}$ to $N^{1 - 10^{-4}}$}
+\label{sec:exp_budget}
+To verify that the Stage-2 Fourier saving $\delta_{\mathrm{St2}} = 514\times 10^{-7}$ is
+strictly sufficient to force an exceptional set of size $O(N^{1 - 10^{-4}})$, we record
+the exact Bessel--Markov accounting proved in \nolinkurl{markov_bessel_card_linear}
+(\nolinkurl{DraftChenFinal2.lean:L1898--2005}):
+
+\begin{lemma}[Linear Bessel--Markov exceptional-set conversion]
+\label{lem:markov_linear}
+For any fixed $\eps > 0$, all sufficiently large $N \in \N$, any $c_2 \in R_{18}$, any
+$K \ge 0$, any $0 \le h \le K \mu_{N,c_2}$ on $I_N$, and any $f \colon \N \to \R$ satisfying
+$\|\cF_{I_N}(f)\|_{L^\infty(\T)} \le (2N)^{1 - 51/10^6}$, the exceptional set
+$E(f, h, \eps) \coloneqq \{ m \in (N, 2N] : |(f *_{I_N} h)(m)| \ge \eps(K+1) N \}$
+satisfies $|E(f, h, \eps)| \le \frac{1}{16}\, N^{1 - 10^{-4}}$.
+\end{lemma}
+
+\begin{proof}
+Since $W_5(Z_{\mathrm{cram}}(N)) \le (2N)^{2/10^7}$ for large $N$
+(\nolinkurl{modelNorm5_tight_eventually}), the bound $0 \le h \le K \mu_{N, c_2}$ gives
+$\sum_{b \in I_N} h(b)^2 \le 18 (K+1)^2 N (2N)^{8/10^7}$. Applying
+Lemma~\ref{lem:bessel_conv} and Markov's inequality at threshold $t = \eps(K+1) N$ yields
+\[
+  |E(f, h, \eps)|
+  \;\le\; \frac{(2N)^{2 - 1020/10^7} \cdot 18 (K+1)^2 N (2N)^{8/10^7}}{\eps^2 (K+1)^2 N^2}
+  \;\le\; \frac{144}{\eps^2}\, N^{1 - 1012/10^7}.
+\]
+For large $N$, $16 \cdot 144 / \eps^2 \le (2N)^{1/10^6} \le N^{12/10^7}$, so
+$|E(f, h, \eps)| \le \frac{1}{16} N^{1 - (1012 - 12)/10^7} = \frac{1}{16} N^{1 - 10^{-4}}$.
+In particular, the raw squared surplus $2\times 514\times 10^{-7} - 10^{-4} = 2.8\times 10^{-6}$
+is spent cleanly as: $0.2\times 10^{-6}$ combining the five terms in \eqref{eq:stage_all}
+($514 \to 513$), $0.6\times 10^{-6}$ rounding $513 \to 510$, $0.8\times 10^{-6}$ for
+$W_5(Z_{\mathrm{cram}})^4$, and $1.2\times 10^{-6}$ absorbing $16\cdot 144/\eps^2$ and
+powers of $2$, landing exactly at $1 - 10^{-4}$.
 \end{proof}
 
 % =============================================================================
@@ -932,64 +1271,126 @@ $515\times 10^{-7} - 1\times 10^{-7} = 514\times 10^{-7}$ uniformly across $\T$.
 \label{sec:margin}
 % =============================================================================
 
-\subsection{Pointwise Switching Lower Bound}
-For every $p \in I_N$ with $p \equiv c \pmod{18}$ ($c \in R_{18}$), the forced-three
-Chen indicator $F_{\mathrm{chen}}(N,c,p)$ is bounded below unconditionally on the window
-by the Chen switching weight $W_{\mathrm{chen}}$ minus the rough non-squarefree indicator
-from Lemma~\ref{lem:sqerr} (\nolinkurl{chenW_le_chenF_add_sqErrIndR_win}):
+\subsection{Pointwise Four-Layer Switching Lower Bound}
+In Block~\textbf{A4}, the forced-three Chen indicator $F_{\mathrm{chen}}(N,c,p)$ is
+bounded below unconditionally on $\N$ by the four-layer switching weight
+$W_{\mathrm{sieved}}$ (which already subtracts the normalized squarefree correction
+$\mathrm{SqErr}$ from Lemma~\ref{lem:sqerr}(ii); \nolinkurl{W_sieved_le_F_chen},
+\nolinkurl{DraftChenStage2C.lean:L1844--2054}):
 \begin{equation}
 \label{eq:pointwise_switch}
-  W_{\mathrm{chen}}(N,c,p) \;\le\; F_{\mathrm{chen}}(N,c,p) + \mathrm{sqErrInd}_R(N,c,p).
+  W_{\mathrm{sieved}}(N,c,p)
+  \;=\; A_1 - \tfrac{1}{2} A_{2,\mathrm{sieved}}
+       - \tfrac{1}{2}\mathrm{tailSplit}_{\mathrm{sieved}}
+       - \tfrac{1}{2} M_{3,\mathrm{sieved}}
+       - \mathrm{SqErr}
+  \;\le\; F_{\mathrm{chen}}(N,c,p).
 \end{equation}
-Here $W_{\mathrm{chen}}$ decomposes structurally into the linear-sieve main term $A_1$,
-the semiprime subtraction $\frac{1}{2} A_2$, and the switched triple-prime subtraction
-$\frac{1}{2} M_3$, whose leading densities (after factoring out $\log(2N)$ and the local
-Cram\'er weight) are governed by the three sieve coefficients $R_{\mathrm{main}}(N)$,
-$R_{A_2}(N)$, and $R_{M_3}(N)$.
+(An earlier unnormalized three-layer variant \nolinkurl{chenW_le_chenF_add_sqErrIndR_win}
+appears in \nolinkurl{Task73ba2e7b574_base.lean:L27836}, but Block~\textbf{A4} exclusively
+uses \eqref{eq:pointwise_switch}.) When $p \in I_N^{\mathrm{hi}}$, $p \equiv c \pmod{18}$
+is prime, $(p+2)/s(c)$ is $z_{\mathrm{chen}}$-rough and squarefree, and $p \notin \cC^*$
+(so $\Omega((p+2)/s(c)) \ge 3$), the combinatorial identity \nolinkurl{chen10_tail_M3_comb}
+ensures $1 - \frac{1}{2} A_{2,\mathrm{cnt}} - \frac{1}{2}\mathrm{tail}_{\mathrm{cnt}} -
+\frac{1}{2} M_{3,\mathrm{cnt}} \le 0$, yielding \eqref{eq:pointwise_switch}. The leading
+densities of $A_1$, $A_{2,\mathrm{sieved}}$, and $M_{3,\mathrm{sieved}}$ (after factoring
+out $\log(2N)$ and the local Cram\'er weight) are governed by the three sieve coefficients
+$R_{\mathrm{main}}(N)$, $R_{A_2,\mathrm{cut}}(N)$, and $R_{M_3,\mathrm{main}}(N)$.
 
 \subsection{Sharp Linear-Sieve Margin Certification}
 Recall from \eqref{eq:s0} that $s_0 = \frac{496}{125} = 3.968$, and define the classical
 linear-sieve lower and upper Buchstab constants at $s_0$:
 \begin{align}
   a_1 &\coloneqq \frac{2 e^\gamma \ln(s_0 - 1)}{s_0}
-       = \frac{2 e^\gamma \ln(371/125)}{496/125} \approx 0.97661, \label{eq:a1}\\
+       = \frac{2 e^\gamma \ln(371/125)}{496/125} \approx 0.97662, \label{eq:a1}\\
   a_2 &\coloneqq \frac{2 e^\gamma}{s_0} \ln\!\left(\frac{\frac{8}{3}(s_0 - 1)}{s_0 - \frac{8}{3}}\right)
-       = \frac{2 e^\gamma}{496/125} \ln\!\left(\frac{371}{61}\right) \approx 1.62057, \label{eq:a2}
+       = \frac{2 e^\gamma}{496/125} \ln\!\left(\frac{371}{61}\right) \approx 1.62068, \label{eq:a2}
 \end{align}
-where $\gamma$ is the Euler--Mascheroni constant.
+where $\gamma$ is the Euler--Mascheroni constant ($e^\gamma = 1.7810724\dots$,
+$\ln(371/125) = 1.0878883\dots$, $\ln(371/61) = 1.8053282\dots$).
 
-\begin{proposition}[Sharp sieve coefficient bounds; Block~A4]
+\begin{proposition}[Sharp sieve coefficient and integral bounds; Block~A4]
 \label{prop:sharp_R}
 For all sufficiently large $N \in \N$,
 \begin{align}
   R_{\mathrm{main}}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
     &\;\ge\; \left(1 - \frac{31}{100000}\right) a_1\, W_5(Y_{\mathrm{mid}}(N) - 1), \label{eq:Rmain_lb}\\
-  R_{A_2}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
+  R_{A_2,\mathrm{cut}}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
     &\;\le\; \left(a_2 - 2e^\gamma \cdot \frac{135}{100000}\right) W_5(Y_{\mathrm{mid}}(N) - 1), \label{eq:RA2_ub}\\
-  R_{M_3}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
+  R_{M_3,\mathrm{main}}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
     &\;\le\; 2e^\gamma \cdot \frac{2501}{9800}\, W_5(Y_{\mathrm{mid}}(N) - 1). \label{eq:RM3_ub}
 \end{align}
+Furthermore, for every $c \in R_{18}$ and every $p \in I_N^{\mathrm{hi}}$, the smooth
+triple-prime and tail-split density weights satisfy
+\begin{equation}
+\label{eq:w_M3_tail_ub}
+  \log(2N)\, w_{M_3,\mathrm{sm}}(N,c,p) \;\le\; \frac{3632}{10000},
+  \qquad
+  \log(2N)\, w_{\mathrm{tail,sm}}(N,c,p) \;\le\; \frac{45}{10000}.
+\end{equation}
 \end{proposition}
 
-\begin{proof}[Proof outline]
-For \eqref{eq:Rmain_lb}, the linear-sieve lower bound on $[Y_{\mathrm{mid}}(N), z_{\mathrm{chen}}(N))$
-produces the totient sieve product
-\[
-  W_5(z_{\mathrm{chen}}-1) \prod_{\substack{Y_{\mathrm{mid}} \le p < z_{\mathrm{chen}} \\ p \text{ prime}}} \left(1 - \frac{1}{p-1}\right)
-  \;=\; W_5(Y_{\mathrm{mid}}-1) \prod_{\substack{Y_{\mathrm{mid}} \le p < z_{\mathrm{chen}} \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right).
-\]
-Since $Y_{\mathrm{mid}}(N) \ge 10^6$ for large $N$, telescoping
-$\sum_{k \ge 10^6} (k-1)^{-2} \le \frac{1}{999998}$ gives
-$\prod_{p \ge Y_{\mathrm{mid}}} (1 - (p-1)^{-2}) \ge 1 - \frac{1}{500000}$.
-Combining this with $(1 - 10^{-4})^3 \cdot (1 - \frac{1}{500000}) \ge 1 - \frac{31}{100000}$
-yields \eqref{eq:Rmain_lb}. Inequality \eqref{eq:RA2_ub} follows symmetrically from the
-upper-bound linear sieve on $A_2$ together with $\prod (1 - (p-1)^{-2}) \le 1$.
-For \eqref{eq:RM3_ub}, the upper-bound Rosser sieve~\cite{HalberstamRichert1974,FriedlanderIwaniec2010}
-at level $D'_{M_3} = \lfloor (2N)^{490/1000} \rfloor$ with cutoff
-$w'_{M_3} = \lceil (D'_{M_3})^{2/3} \rceil$ has sifting parameter $s = 3/2$, where the
-Jurkat--Richert upper bound $F(3/2) = \frac{2e^\gamma}{3/2}$ combines with the Mertens
-ratio $W_5(z_{\mathrm{chen}})/W_5(w'_{M_3})$ to give the rational upper constant
-$2e^\gamma \cdot \frac{2501}{9800}$.
+\begin{proof}[Derivation]
+\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
+\item \emph{Proof of \eqref{eq:Rmain_lb} (\nolinkurl{R_main_sharp_lower},
+  \nolinkurl{DraftChenFinal1.lean:L1962--2035}).}
+  By \nolinkurl{chen_A1_density_lower} (\nolinkurl{Task73ba2e7b574_base.lean:L2067}, via
+  Jurkat--Richert at $s_0 = 496/125 \in [2,4]$ with slack $10^{-4}$),
+  $R_{\mathrm{main}}(N) \ge (1 - 10^{-4})^3 a_1 \prod_{Y_{\mathrm{mid}} \le p < z_{\mathrm{chen}}} (1 - \frac{1}{p-1})$.
+  Multiplying by $W_5(z_{\mathrm{chen}}-1)$ yields the identity
+  (\nolinkurl{totientSieve_mul_modelNorm5}, \texttt{L1903--1960})
+  \[
+    W_5(z_{\mathrm{chen}}-1) \prod_{\substack{Y_{\mathrm{mid}} \le p < z_{\mathrm{chen}} \\ p \text{ prime}}}
+      \left(1 - \frac{1}{p-1}\right)
+    \;=\; W_5(Y_{\mathrm{mid}}-1) \prod_{\substack{Y_{\mathrm{mid}} \le p < z_{\mathrm{chen}} \\ p \text{ prime}}}
+      \left(1 - \frac{1}{(p-1)^2}\right).
+  \]
+  For $Y_{\mathrm{mid}}(N) \ge 10^6$, telescoping gives
+  $\sum_{k \ge 10^6} (k-1)^{-2} \le \frac{1}{999998} \le \frac{1}{900000}$, so
+  \nolinkurl{euler_product_lower_tight} yields
+  $\prod_{p \ge Y_{\mathrm{mid}}} (1 - (p-1)^{-2}) \ge \exp(-\frac{10001}{10000}\cdot\frac{1}{900000})
+  \ge 1 - \frac{1}{500000}$. Since
+  $(1 - 10^{-4})^3(1 - \frac{1}{500000}) = 0.99969803\dots \ge 1 - \frac{31}{100000}$,
+  \eqref{eq:Rmain_lb} follows.
+
+\item \emph{Proof of \eqref{eq:RA2_ub} and the tail bound in \eqref{eq:w_M3_tail_ub}
+  (\nolinkurl{chen_A2_cut_upper} \nolinkurl{Stage2C:L7567}, \nolinkurl{R_A2_cut_sharp_upper}
+  \nolinkurl{Final1:L2037}, \nolinkurl{w_tail_sm_sharp_upper} \nolinkurl{Final1:L1490}).}
+  In \nolinkurl{DraftChenStage2C.lean:L2062}, the semiprime sum $R_{A_2,\mathrm{cut}}(N)$
+  truncates the prime $p_1$ at $P_{\mathrm{cut,chen}}(N) = \lfloor (2N)^{33268/100000} \rfloor$
+  rather than $\lfloor (2N)^{1/3} \rfloor$. Over the full interval
+  $[z_{\mathrm{chen}}, \lfloor (2N)^{1/3} \rfloor]$, the Jurkat--Richert upper sieve gives
+  $(1 + 10^{-4})\frac{a_2}{2e^\gamma}$. Excising the tail
+  $(P_{\mathrm{cut,chen}}(N), \lfloor (2N)^{1/3} \rfloor]$ subtracts a rigorous Mertens
+  lower bound $\ge \frac{1459}{1000000}$ (\nolinkurl{chen_A2_tail_mertens_lb},
+  \nolinkurl{Stage2C:L7423, L7470}). After multiplying by $(1+\frac{1}{20000})\cdot 2e^\gamma$
+  and absorbing $((1+\frac{1}{20000})(1+\frac{1}{10000})-1)a_2 \le 2e^\gamma\cdot\frac{100}{1000000}$
+  (\nolinkurl{chen_A2_comb_final_aux}, \nolinkurl{Stage2C:L7307}), we retain a net saving of
+  at least $2e^\gamma\cdot\frac{135}{100000}$; multiplying by $W_5(z_{\mathrm{chen}}-1)$
+  and using $\prod(1-(p-1)^{-2}) \le 1$ gives \eqref{eq:RA2_ub}. The excised primes in
+  $(P_{\mathrm{cut,chen}}, (2N)^{1/3}]$ are moved into $\mathrm{tailSplit}_{\mathrm{sieved}}$,
+  whose smooth density obeys $\log(2N)\,w_{\mathrm{tail,sm}} \le \frac{197}{10^5}\cdot\frac{228}{100}
+  = 0.0044916 \le \frac{45}{10000}$ (\nolinkurl{w_tail_sm_sharp_upper}).
+
+\item \emph{Proof of \eqref{eq:RM3_ub} and the triple-integral bound in \eqref{eq:w_M3_tail_ub}
+  (\nolinkurl{R_M3_main_sharp_upper} \nolinkurl{Final1:L2068}, \nolinkurl{I3_exact_integral_upper}
+  \nolinkurl{Final1:L612}, \nolinkurl{w_M3_sm_sharp_upper} \nolinkurl{Final1:L746}).}
+  At level $D'_{M_3}(N) = \lfloor (2N)^{490/1000} \rfloor$ with cutoff
+  $w'_{M_3}(N) = \lceil (D'_{M_3}(N))^{2/3} \rceil$, the upper Rosser sieve has parameter
+  $s = 3/2$ and Jurkat--Richert factor $F(3/2) = \frac{4}{3}e^\gamma$
+  (\cite{HalberstamRichert1974,FriedlanderIwaniec2010}), yielding
+  $R_{M_3,\mathrm{main}}(N)\, W_5(w'_{M_3}-1) \le 2e^\gamma(\frac{2}{3} + 10^{-6}) W_5(Y_{\mathrm{mid}}-1)$.
+  By \nolinkurl{modelNorm5_ratio_mertens_lower} (\nolinkurl{Final1:L413}),
+  $W_5(z_{\mathrm{chen}}-1)/W_5(w'_{M_3}-1) \le \frac{300}{784}(1 + \frac{1}{5000})$, and
+  $(\frac{2}{3} + 10^{-6})\cdot\frac{300}{784}(1+\frac{1}{5000}) = 0.2551534\dots \le
+  \frac{2501}{9800} = 0.2552041\dots$, proving \eqref{eq:RM3_ub}. For $w_{M_3,\mathrm{sm}}$,
+  two applications of Mertens--Abel summation reduce $\log(2N)\,w_{M_3,\mathrm{sm}}$ to
+  the Chen triple-prime integral $\int_{1/8}^{1/3} \frac{\ln(2 - 3u)}{u(1-u)}\,du$;
+  splitting at $u = 2/9$ and applying $\ln(1+y) \le y - \frac{y^2}{2} + \frac{y^3}{3}$
+  (\nolinkurl{log_one_add_le_cubic}, \nolinkurl{Final1:L73}) around $c = 3/2$ on $[1/8,2/9]$
+  ($\le 275404/10^6$) and $c = 7/6$ on $[2/9,1/3]$ ($\le 87705/10^6$) proves the integral
+  is $\le 36311/10^5$, whence $\log(2N)\,w_{M_3,\mathrm{sm}} \le \frac{3632}{10000}$. \qedhere
+\end{enumerate}
 \end{proof}
 
 \begin{marginresult}
@@ -998,71 +1399,162 @@ $2e^\gamma \cdot \frac{2501}{9800}$.
 For all sufficiently large $N \in \N$,
 \begin{multline}
 \label{eq:net_margin}
-  W_5(z_{\mathrm{chen}}(N)-1)\bigl(R_{\mathrm{main}}(N) - \tfrac{1}{2} R_{A_2}(N)\bigr)\bigl(1 - 2\cdot 10^{-15}\bigr) \\
-  -\; \tfrac{1}{2} W_5(z_{\mathrm{chen}}(N)-1)\, R_{M_3}(N)\,\left(\frac{3632}{10000} + \frac{45}{10000}\right)\bigl(1 + 2\cdot 10^{-15}\bigr)
+  W_5(z_{\mathrm{chen}}(N)-1)\bigl(R_{\mathrm{main}}(N) - \tfrac{1}{2} R_{A_2,\mathrm{cut}}(N)\bigr)\bigl(1 - 2\cdot 10^{-15}\bigr) \\
+  -\; \tfrac{1}{2} W_5(z_{\mathrm{chen}}(N)-1)\, R_{M_3,\mathrm{main}}(N)\,\left(\frac{3632}{10000} + \frac{45}{10000}\right)\bigl(1 + 2\cdot 10^{-15}\bigr)
   \;\ge\; \frac{11}{10000}\, W_5(Y_{\mathrm{mid}}(N) - 1).
 \end{multline}
 \end{theorem}
 \end{marginresult}
 
 \begin{proof}
+The factors $(1 \mp 2\cdot 10^{-15})$ originate from the smooth prime-density reciprocal
+weight $w_N(N, y) = \rho_N(N, y)^{-1}$ (\nolinkurl{w_N_bounds_ev4},
+\nolinkurl{DraftChenStage2.lean:L3361--3365}), which obeys
+$1 - 2\cdot 10^{-15} \le w_N(N, y) \le 1 + 2\cdot 10^{-15}$ on $[N_{\mathrm{cut}4}(N), 2N]$.
 Substituting Proposition~\ref{prop:sharp_R} into the left-hand side of \eqref{eq:net_margin}
-and factoring out $W_5(Y_{\mathrm{mid}}(N)-1) > 0$, we obtain a lower bound of
+and factoring out $2e^\gamma\, W_5(Y_{\mathrm{mid}}(N)-1) > 0$, the bracketed expression is
+\begin{align*}
+  B \;\coloneqq\;
+  &\left(1 - \frac{31}{10^5}\right)\frac{\ln(371/125)}{496/125}\bigl(1 - 2\cdot 10^{-15}\bigr) \\
+  &\quad -\; \frac{1}{2}\left(\frac{\ln(371/61)}{496/125} - \frac{135}{10^5}\right)\bigl(1 - 2\cdot 10^{-15}\bigr)
+   \;-\; \frac{1}{2}\cdot\frac{2501}{9800}\cdot\frac{3677}{10000}\bigl(1 + 2\cdot 10^{-15}\bigr).
+\end{align*}
+Evaluated to high precision, the three terms of $2e^\gamma B$ equal
+$+0.976314 - 0.807933 - 0.167133 = +0.001248$ (Figure~\ref{fig:margin}(a)). In Lean
+(\nolinkurl{DraftChenFinal1.lean:L228--246, L2291--2295}), the certificate uses the
+completely elementary rational bounds $e^\gamma \ge \frac{173}{100}$ (from
+$H_{17} - \ln 18 \ge 0.549$), $\ln(371/125) \ge \frac{108782}{100000}$, and
+$\ln(371/61) \le \frac{180543}{100000}$, giving
 \[
-\begin{aligned}
-  2e^\gamma\, W_5(Y_{\mathrm{mid}}-1)\Biggl[
-    &\left(1 - \frac{31}{10^5}\right)\frac{\ln(371/125)}{3.968}
-    - \frac{1}{2}\left(\frac{\ln(371/61)}{3.968} - \frac{135}{10^5}\right) \\
-    &- \frac{1}{2}\cdot\frac{2501}{9800}\cdot\frac{3677}{10000}
-  \Biggr] + O(10^{-15}).
-\end{aligned}
+  B \;\ge\; 0.0003201892\dots \;>\; \frac{11/10000}{2\cdot(173/100)} = 0.0003179191\dots,
 \]
-Using the rigorous rational bounds $e^\gamma \ge 1.78107$,
-$\ln(371/125) \ge 1.08782$, and $\ln(371/61) \le 1.80539$, the three terms inside
-$W_5(Y_{\mathrm{mid}}-1)$ evaluate to
-\[
-  +0.97631 \;-\; 0.80793 \;-\; 0.16713 \;=\; +0.00125 \;>\; \frac{11}{10000} = 0.00110,
-\]
-as illustrated in Figure~\ref{fig:margin}(a). Thus \eqref{eq:net_margin} holds for all
-sufficiently large $N$.
+i.e.\ $2e^\gamma B \ge 2\cdot 1.73\cdot B \ge 0.00110785 > \frac{11}{10000} = 0.00110$.
 \end{proof}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_sieve_margin_footprint.pdf}
   \caption{(a) Cumulative linear-sieve margin waterfall relative to $W_5(Y_{\mathrm{mid}}-1)$
-    at $s_0 = 3.968$, with a magnified inset zooming into the surviving positive excess
-    $+0.00125$ clearing the formalized floor $+11/10000 = 0.00110$.
+    at $s_0 = 3.968$, with a magnified inset comparing both the exact real excess
+    ($+12.48\times 10^{-4}$) and Lean's certified rational lower bound
+    ($+11.08\times 10^{-4}$) against the formalized floor $+11\times 10^{-4}$.
     (b) Readable source size ($6.465\,\mathrm{MiB}$) versus kernel-pruned closure size
     ($4.515\,\mathrm{MiB}$, $4{,}928$ constants) across the four modular blocks
     \textbf{A1}--\textbf{A4}, each falling comfortably below $1.50\,\mathrm{MiB}$.}
   \label{fig:margin}
 \end{figure}
 
-\subsection{Middle-Prime Brun Error and Final Convolution Transference}
-To convert the positive surrogate density of Theorem~\ref{thm:net_margin} into a positive
-lower bound on the convolution $(F_{\mathrm{chen}}(\cdot, c_1) *_{I_N} F_{\mathrm{chen}}(\cdot, c_2))(m)$,
-one remaining intermediate scale must be bridged: the primes lying in
-$(Y_{\mathrm{mid}}(N), Z_{\mathrm{cram}}(N)]$ between the linear-sieve lower cutoff
-$Y_{\mathrm{mid}}$ and the compact Cram\'er cutoff $Z_{\mathrm{cram}}$. In
-\nolinkurl{DraftChenFinal1}--\nolinkurl{DraftChenFinalBrun}, we construct explicit Brun upper-
-and lower-sieve truncations (\texttt{bpS}, \texttt{bpY}) on this middle range, prove a
-centered Bessel/Markov $L^2$ Fourier error bound (\nolinkurl{mid_centered_fourier_bound}),
-and transfer the convolution in two steps:
-\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
-\item Replace the first copy of $F_{\mathrm{chen}}$ by the compact Cram\'er model
-  $\mu_{N, c_1}$ (times the positive net margin factor $\ge \frac{11}{10000}$), using
-  Proposition~\ref{prop:stage12_G2}, Theorem~\ref{thm:stage2_full}, and Parseval/Markov
-  to discard at most $O(N^{1-10^{-4}})$ exceptional even integers.
-\item Apply Theorem~\ref{thm:cramer_frozen} (with the remaining factor $h$ bounded above
-  by $K \mu_{N, c_2}$ via the upper Brun sieve) to pass from $\mu_{N, c_1} *_{I_N} h$ to
-  $\tilde{\mu}_{N, c_1} *_{I_N} h$, and repeat symmetrically on the second copy
-  (\nolinkurl{hTrans_final}).
-\end{enumerate}
-Since the coarse model convolution $(\tilde{\mu}_{N,c_1} *_{I_N} \tilde{\mu}_{N,c_2})(m)$
-exceeds $c_0 N \fS_5(m) \ge c_0 N$ for an explicit absolute constant $c_0 > 0$ on every
-$m \in (N, 2N]$ with $m \equiv c_1 + c_2 \pmod{18}$, the net lower bound remains strictly
-positive outside an exceptional set of size $\ll N^{1 - 10^{-4}}$.
+\subsection{Middle-Prime Brun Sieve, $K = 32000$ Control, and Quantitative Convolution Positivity}
+\label{sec:positivity}
+Converting Theorem~\ref{thm:net_margin} into a strictly positive lower bound on the
+convolution $(F_{\mathrm{chen}}(N,c_1) *_{I_N} F_{\mathrm{chen}}(N,c_2))(m)$ requires
+three explicit ingredients formalized in
+\nolinkurl{DraftChenFinal2.lean}--\nolinkurl{DraftChenFinal3.lean}:
+
+\paragraph{1. Three Brun sieves and middle-prime uniform $L^\infty$ Fourier control.}
+On the small primes $[5, Y_{\mathrm{mid}}(N))$, we construct two Brun partitions
+\nolinkurl{bpS_Y} (exponent bound $29$) and \nolinkurl{bpY_N} (exponent bound $74$, divisors
+$\le (2N)^{45/10000}$), whose CRT convolution discrepancies against exact indicators are
+bounded deterministically in \nolinkurl{DraftChenFinalBrun.lean:L4807--5099} by
+$\le \frac{18}{10^{17}}(K+1)N\fS_5(m)$ and $\le \frac{1}{10^{19}}(K+1)N\fS_5(m)$
+respectively. On the intermediate prime range $[Y_{\mathrm{mid}}(N),\, P_{\mathrm{two}}(N))$
+(where $P_{\mathrm{two}}(N) = \max(5, \lceil (2N)^{16/1000} \rceil + 1)$), we construct a
+third Brun sieve \nolinkurl{bp_mid} of level $D_{\mathrm{mid}}(N) = \lfloor (2N)^{465/1000}\rfloor$
+(\nolinkurl{DraftChenFinal2.lean:L396--406}) whose mean values satisfy
+$V_{\mathrm{mid}}(1 - 10^{-14}) \le \mu_L \le V_{\mathrm{mid}} \le \mu_U \le V_{\mathrm{mid}}(1 + 10^{-14})$
+(\texttt{L616--623}). Crucially, \nolinkurl{mid_centered_fourier_bound}
+(\nolinkurl{DraftChenFinal2.lean:L1638--1654}) establishes a \emph{uniform $L^\infty(\T)$}
+Fourier bound $\le C_w^2 (2N)^{1 - 52/10^6}$ for the centered middle-prime sieve
+weighted by smooth divisors $\le (2N)^{45/10000}$, which Lemma~\ref{lem:markov_linear}
+(with $\eps = 10^{-14}$) converts into an exceptional set of size $\le \frac{1}{16}N^{1-10^{-4}}$.
+
+\paragraph{2. Pointwise test-function majorization $K = 32000$ (\nolinkurl{F_chen_le_32000_pairModel},
+\nolinkurl{DraftChenFinal3.lean:L159--221}).}
+No Brun sieve is required to majorize $F_{\mathrm{chen}}$ by $\mu_{N,c}$: on the support
+of $F_{\mathrm{chen}}(N,c,p)$, $p > L_{\mathrm{cut}}(N) > Z_{\mathrm{cram}}(N)$ is prime
+and $p + 2$ has no prime factor in $\mathcal{P}_5(Z_{\mathrm{cram}}(N))$, so
+$\mu_{N,c}(p) = 3 W_5(Z_{\mathrm{cram}}(N))^2$. Using the elementary Mertens lower bound
+$W_5(Z_{\mathrm{cram}}) \ge \frac{1}{3}\log(Z_{\mathrm{cram}}+1) \ge \frac{1}{1500}\log(2N)$
+and the Mertens ratio upper bound
+$W_5(z_{\mathrm{chen}}-1)/W_5(Z_{\mathrm{cram}}) \le \frac{1/8}{20/10^4}\cdot\frac{1002}{1000} = 62.625 \le 64$
+(\nolinkurl{modelNorm5_ratio_bounds_ev}, \nolinkurl{DraftChenFinal3.lean:L24--96}), we obtain
+for all sufficiently large $N$ and all $p \in \N$:
+\begin{equation}
+\label{eq:K32000}
+  0 \;\le\; F_{\mathrm{chen}}(N, c, p)
+  \;=\; \log(2N)\, W_5(z_{\mathrm{chen}}-1)
+  \;\le\; \bigl(1500\,W_5(Z_{\mathrm{cram}})\bigr)\bigl(64\,W_5(Z_{\mathrm{cram}})\bigr)
+  \;=\; 32000\,\mu_{N,c}(p).
+\end{equation}
+
+\paragraph{3. Single-factor transference (\nolinkurl{hTrans_final}, \nolinkurl{DraftChenFinal3.lean:L763--1460}).}
+For any $0 \le h \le K \mu_{N,c_2}$ on $I_N$, subtracting the middle-prime mean slack
+$10^{-14}(C_{\mathrm{pos}} + C_{\mathrm{neg}}) \le 3\cdot 10^{-14} W_5(Y_{\mathrm{mid}}-1)$
+from Theorem~\ref{thm:net_margin} ($\ge \frac{11}{10000} W_5(Y_{\mathrm{mid}}-1)$) yields
+$\frac{1099}{10^6} W_5(Y_{\mathrm{mid}}-1)$, and converting $W_5(Y_{\mathrm{mid}}-1)^2$ to
+$W_5(Y_{\mathrm{mid}})^2$ via $W_5(Y_{\mathrm{mid}}-1) \ge (1 - 10^{-4}) W_5(Y_{\mathrm{mid}})$
+gives the certified transfer coefficient
+\[
+  \kappa \;\coloneqq\; \frac{109}{100000}
+  \;\le\; \frac{1099}{1000000}\left(1 - \frac{1}{10000}\right)^2 = 0.00109878\dots.
+\]
+Summing all 12 convolution error terms against $(K+1) N \fS_5(m)$ gives:
+(a)~four Bessel--Markov $L^2$ errors at $\eps = 10^{-14}$ each ($W_{\mathrm{sieved}} - \mathrm{Surr}_{\mathrm{total}}$
+including $\mathrm{SqErr}$, plus three centered middle-prime terms $f_{\mathrm{mid},1..3}$):
+$4\times 10^{-14}$;
+(b)~five deterministic small-prime Brun CRT errors ($2285\,g_{S1} + 2285\,g_{S3} + 2\,g_{S2}
++ 303\,g_{Y1} + 301\,g_{Y2} \le 8.2302\times 10^{-13}$);
+(c)~window cutoff $I_N \setminus I_N^{\mathrm{hi}}$ ($\kappa \cdot 10^{-15} = 1.09\times 10^{-18}$);
+and (d)~two Cram\'er-scale transfers ($\kappa \cdot 10^{-11} + \kappa \cdot 10^{-10} = 1.199\times 10^{-13}$).
+The total error coefficient is $9.8292\times 10^{-13} < \frac{11}{10^{13}} = 1.10\times 10^{-12}$,
+while the union of the six internal exceptional sets satisfies
+$|E_{\mathrm{stage}}| + |E_{m1}| + |E_{m2}| + |E_{m3}| + |E_{\mathrm{tiny}}| + |E_{\mathrm{froz}}|
+\le (\frac{4}{16} + \frac{1}{4} + 1) N^{1-10^{-4}} = \frac{3}{2} N^{1-10^{-4}} \le 2 N^{1-10^{-4}}$.
+Hence outside a set of size $\le 2 N^{1-10^{-4}}$,
+\begin{equation}
+\label{eq:hTrans_final}
+  (F_{\mathrm{chen}}(N,c_1) *_{I_N} h)(m)
+  \;\ge\; \frac{109}{100000}\,(\mu_{N,c_1} *_{I_N} h)(m)
+         - \frac{11}{10^{13}}(K+1)\, N\, \fS_5(m).
+\end{equation}
+
+\paragraph{4. Complete quantitative positivity budget.}
+In \nolinkurl{chen_chaining_final} (\nolinkurl{DraftChenFinal3.lean:L1467--1543}),
+chaining \eqref{eq:hTrans_final} and Theorem~\ref{thm:cramer_frozen} four times merges
+four exceptional sets $E = E_1 \cup E_2 \cup E_3 \cup E_4$ of total cardinality
+$|E| \le (2 + 2 + 1 + 1) N^{1 - 10^{-4}} = 6 N^{1 - 10^{-4}}$ and yields the explicit
+quantitative budget recorded in Table~\ref{tab:positivity}.
+
+\begin{table}[ht!]
+\centering
+\caption{Complete quantitative positivity budget for $(F_{\mathrm{chen}}(N,c_1) *_{I_N} F_{\mathrm{chen}}(N,c_2))(m)$
+  in \nolinkurl{chen_chaining_final} (\nolinkurl{DraftChenFinal3.lean:L1488--1540}), in units of
+  $N\,\fS_5(m)$ with $\kappa = 109/100000$ and $c_0 = 1/25$.}
+\label{tab:positivity}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.9cm}lr@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Step / Set} & \textbf{Applied Theorem} & \textbf{Test Bound} & \textbf{Excep.\ Size} & \textbf{Coeff.\ of $N\fS_5(m)$} \\
+\midrule
+Main term & \nolinkurl{smallPairModel_conv_lower} \eqref{eq:coarse_lower} & $\kappa^2 \cdot c_0 = (\frac{109}{10^5})^2 \cdot \frac{1}{25}$ & $0$ & $+4.7524000\times 10^{-8}$ \\
+\midrule
+Error 1 ($E_1$) & \nolinkurl{hTrans_final} on $(c_1, c_2)$ & $h = F_{c_2} \le 32000\mu_{c_2}$ & $\le 2 N^{1-10^{-4}}$ & $-3.5201100\times 10^{-8}$ \\
+Error 2 ($E_2$) & \nolinkurl{hTrans_final} on $(c_2, c_1)$ ($\times\kappa$) & $h = \mu_{c_1} \le 1\cdot\mu_{c_1}$ & $\le 2 N^{1-10^{-4}}$ & $-2.3980000\times 10^{-15}$ \\
+Error 3 ($E_3$) & \nolinkurl{cramer_on_frozen_test} ($\times\kappa^2$) & $h = \mu_{c_1} \le 1\cdot\mu_{c_1}$ & $\le 1 N^{1-10^{-4}}$ & $-2.3762000\times 10^{-16}$ \\
+Error 4 ($E_4$) & \nolinkurl{cramer_on_small_pairModel} ($\times\kappa^2$) & $h = \tilde{\mu}_{c_2}$ & $\le 1 N^{1-10^{-4}}$ & $-2.3762000\times 10^{-16}$ \\
+\midrule
+\rowcolor{TableHead}
+\textbf{Net Surplus} & \textbf{Merged $E = E_1 \cup E_2 \cup E_3 \cup E_4$} & \textbf{Total error $3.5201103\times 10^{-8}$} & $\mathbf{\le 6 N^{1-10^{-4}}}$ & $\mathbf{+1.2322897\times 10^{-8}}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Since $N \ge 1$ and $\fS_5(m) \ge 1$, the surviving net lower bound
+$(F_{\mathrm{chen}}(N,c_1) *_{I_N} F_{\mathrm{chen}}(N,c_2))(m) \ge 1.232\times 10^{-8} N \fS_5(m) > 0$
+is strictly positive for every $m \in (N, 2N] \setminus E$ with $m \equiv c_1 + c_2 \pmod{18}$.
 
 % =============================================================================
 \section{Dyadic Chaining and Proof of the Main Theorem}
@@ -1072,39 +1564,28 @@ positive outside an exceptional set of size $\ll N^{1 - 10^{-4}}$.
 \begin{proof}[Proof of Theorem~\ref{thm:dyadic_fixed}]
 Fix $c_1, c_2 \in R_{18}$. By \nolinkurl{ChenBridgeImpl}, the GRH bound \eqref{eq:grh_prog}
 and the unconditional minor-arc Theorems~\ref{thm:minor_sieved}--\ref{thm:minor_switched}
-instantiate \texttt{ChenGrhInputs} and \texttt{Step4ExtraInputs}. Combining
-\eqref{eq:pointwise_switch}, Lemma~\ref{lem:sqerr}, Theorem~\ref{thm:cramer_frozen},
-Theorem~\ref{thm:stage2_full}, Theorem~\ref{thm:net_margin}, and the final convolution
-transference (\nolinkurl{hTrans_final}), there exist $C(c_1, c_2) > 0$ and
-$N_0(c_1, c_2) \in \N$ such that for every $N \ge N_0(c_1, c_2)$, the set of
-$m \in (N, 2N]$ with $m \equiv c_1 + c_2 \pmod{18}$ for which
-\[
-  (F_{\mathrm{chen}}(N, c_1) *_{I_N} F_{\mathrm{chen}}(N, c_2))(m) \le 0
-\]
-has cardinality at most $C(c_1, c_2)\, N^{1 - 10^{-4}}$. Whenever this convolution is
-strictly positive, there exists $p \in I_N$ with $p < m$, $m - p \in I_N$,
-$F_{\mathrm{chen}}(N,c_1,p) > 0$, and $F_{\mathrm{chen}}(N,c_2,m-p) > 0$; by
-Definition~\ref{def:pairModel}, both $p$ and $m - p$ lie in $\cC^*$. This establishes
-\eqref{eq:dyadic_fixed}.
+instantiate \texttt{ChenGrhInputs} and \nolinkurl{Step4ExtraInputs}. By Table~\ref{tab:positivity},
+for all $N \ge N_0(c_1, c_2)$ there exists $E \subseteq (N, 2N]$ with
+$|E| \le 6 N^{1 - 10^{-4}}$ such that every $m \in (N, 2N] \setminus E$ with
+$m \equiv c_1 + c_2 \pmod{18}$ satisfies
+$(F_{\mathrm{chen}}(N,c_1) *_{I_N} F_{\mathrm{chen}}(N,c_2))(m) > 0$. Consequently there
+exists $p \in I_N$ with $p < m$, $m - p \in I_N$, $F_{\mathrm{chen}}(N,c_1,p) > 0$, and
+$F_{\mathrm{chen}}(N,c_2,m-p) > 0$; by Definition~\ref{def:pairModel}, both $p$ and
+$m - p$ lie in $\cC^*$ (and $p \in \{0,\dots,m\}$). This proves \eqref{eq:dyadic_fixed}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
+Formalized as \nolinkurl{chen_goldbach_final} (\nolinkurl{DraftChenFinal3.lean:L1546--1782}).
 Let $\mathrm{Bad}(m)$ denote the predicate
 \[
   \mathrm{Bad}(m) \;\Longleftrightarrow\;
   2 \mid m \;\land\; \neg\,\exists\, p \in \{0,\dots,m\}\ \text{with } p \in \cC^* \text{ and } m - p \in \cC^*.
 \]
 Applying Theorem~\ref{thm:dyadic_fixed} to each of the nine pairs $(c_1, c_2) \in R_{18}^2$
-listed in Lemma~\ref{lem:mod18}(ii), we obtain constants $C_{2r} > 0$ and $N_{2r} \in \N$
-($0 \le r \le 8$). Set
-\[
-  N_* \coloneqq \max\bigl(4,\, N_0, N_2, N_4, N_6, N_8, N_{10}, N_{12}, N_{14}, N_{16}\bigr),
-  \qquad
-  C_{\mathrm{dyad}} \coloneqq \sum_{r=0}^{8} C_{2r}.
-\]
-Because every even integer $m \in (N, 2N]$ falls into one of the nine even classes
-modulo~$18$, summing \eqref{eq:dyadic_fixed} over $r \in \{0,\dots,8\}$ gives the
-uniform dyadic block bound
+in Lemma~\ref{lem:mod18}(ii) gives thresholds $N_{2r} \in \N$ ($0 \le r \le 8$) and
+uniform dyadic constant $C_{\mathrm{dyad}} = 9 \cdot 6 = 54$ (or $\sum_{r=0}^8 C_{2r}$ in
+general). Set $N_* \coloneqq \max(4, N_0, N_2, \dots, N_{16})$. Summing
+\eqref{eq:dyadic_fixed} over all nine even classes modulo~$18$ gives
 \begin{equation}
 \label{eq:dyad_all}
   \#\bigl\{ m \in (N, 2N] : \mathrm{Bad}(m) \bigr\}
@@ -1112,125 +1593,147 @@ uniform dyadic block bound
   \qquad \text{for all } N \ge N_*.
 \end{equation}
 
-Now let $X \ge 2$ and put $M \coloneqq \lfloor X/2 \rfloor$ (for the left-half form
-\eqref{eq:main_half}; the full-interval form \eqref{eq:main_full} follows identically with
-$M = X$). If $M \le 2 N_*$, then the trivial bound gives at most $2 N_* \le 2 N_*\, X^{1 - 10^{-4}}$
-exceptions (and for $X \le 10^6$, we also have the explicit small-range bound
-$10^6 X^{1 - 10^{-4}}$). For $M > 2 N_*$, cover $(2 N_*, M]$ by descending dyadic
-intervals $(N_k, 2 N_k]$ with $N_0 = \lceil M/2 \rceil$, $N_{k+1} = \lceil N_k / 2 \rceil$,
-terminating once $N_k \le N_*$. Applying \eqref{eq:dyad_all} on each block and summing the
-convergent geometric series with ratio $\rho = 2^{-(1 - 10^{-4})} < 1$ yields
+Let $X \ge 2$, put $M \coloneqq \lfloor X/2 \rfloor$ and $\alpha \coloneqq 1 - 10^{-4}$,
+and set $C' \coloneqq N_* + 4 C_{\mathrm{dyad}} + 1$.
+If $M \le N_*$, then trivially
+$\#\{m \in [4, M] : \mathrm{Bad}(m)\} \le N_* \le C' X^\alpha$.
+If $M > N_*$, cover $(N_*, M]$ by the \emph{ascending} dyadic intervals
+$(N_* 2^j,\, 2(N_* 2^j)]$ for $0 \le j < J \coloneqq \lfloor \log_2(M/N_*) \rfloor + 1$
+(so $N_* 2^{J-1} \le M < N_* 2^J$, avoiding ceiling accumulation). Since
+$\alpha \ge \frac{1}{2}$, we have $2^\alpha \ge \sqrt{2} \ge \frac{4}{3}$, hence
+$\frac{1}{2^\alpha - 1} \le 3$ and
+$\sum_{j=0}^{J-1} (2^\alpha)^j = \frac{(2^\alpha)^J - 1}{2^\alpha - 1} \le 4(2^\alpha)^{J-1}$.
+Applying \eqref{eq:dyad_all} on each block yields
 \begin{align*}
   \#\bigl\{ m \in [4, M] : \mathrm{Bad}(m) \bigr\}
-  &\;\le\; 2 N_* + \sum_{k \ge 0} C_{\mathrm{dyad}}\, (M / 2^k)^{1 - 10^{-4}} \\
-  &\;\le\; \left(2 N_* + \frac{C_{\mathrm{dyad}}}{1 - 2^{-(1 - 10^{-4})}}\right) X^{1 - 10^{-4}}.
+  &\;\le\; N_* + \sum_{j=0}^{J-1} C_{\mathrm{dyad}}\,(N_* 2^j)^\alpha
+   \;\le\; N_* + 4 C_{\mathrm{dyad}}\,(N_* 2^{J-1})^\alpha \\
+  &\;\le\; N_* + 4 C_{\mathrm{dyad}}\, M^\alpha
+   \;\le\; (N_* + 4 C_{\mathrm{dyad}} + 1)\, X^{1 - 10^{-4}},
 \end{align*}
-Setting $C' \coloneqq 2 N_* + C_{\mathrm{dyad}} / \bigl(1 - 2^{-(1 - 10^{-4})}\bigr)$
-completes the proof of \eqref{eq:main_half}, and hence of \eqref{eq:main_full}.
+which proves \eqref{eq:main_half}, and hence \eqref{eq:main_full} via $X \mapsto 2X$.
 \end{proof}
 
 % =============================================================================
-\section{Machine Verification in Lean~4 and Modularity Audit}
+\section{Machine Verification in Lean~4, Provenance, and Modularity Audit}
 \label{sec:lean}
 % =============================================================================
 
-\subsection{Toolchain, Axiom Audit, and Verification Protocol}
-The complete proof of Theorem~\ref{thm:main} (in the exact form \eqref{eq:main_half}) has
-been formalized in Lean~4.36.0~\cite{deMouraUllrich2021} against the pinned
-\texttt{Mathlib}~\cite{Mathlib2020} release (commit \texttt{fc4f59e577feb1a495}) of the
-\texttt{goldbach-proofs} research repository. Aside from \texttt{Mathlib} and the pinned
-\texttt{Main} GRH library (an adaptation of Levent Alp\"oge's Lean~4 formalization of GRH
-via \texttt{lsernau/grh-lean}), our 18 modules import only seven verified foundational
-modules from the repository:
-\begin{itemize}[leftmargin=2em,itemsep=0.25em]
-\item Four core analytic libraries: {\small\texttt{GrhProgressionError}}, {\small\texttt{AnalyticLargeSieve}},
-  {\small\texttt{FareyInitialSieveLower}}, and {\small\texttt{UnconditionalMinorFiveSixths}}.
-\item Three elementary and sieve auxiliary modules:
-  {\small\texttt{Task1a7e94ca94d6edbbbfe77fd8}} ($14$ lines, small-range $X \le 10^6$),\\
-  {\small\texttt{Taske501a766669a89fff4ee44e7}} ($50$ lines, mod-$18$ factor-of-$3$ stripping), and\\
-  {\small\texttt{Taske724d7d203de1af512de02c5}} (Rosser/Brun--Hooley upper-sieve identities).
+\subsection{Toolchain, External Dependencies, and Verification Protocol}
+The complete proof of \eqref{eq:main_half} has been formalized in
+Lean~4.36.0~\cite{deMouraUllrich2021} against the pinned \texttt{Mathlib}~\cite{Mathlib2020}
+release (\nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) and baseline commit
+\nolinkurl{23bf681cc35a73951b23e4b2a6fa753f536b5881} of \nolinkurl{goldbach-proofs}.
+Auditing every \texttt{import} across our 18 modules shows that, beyond \texttt{Mathlib}
+and the two roots \texttt{Main} and \texttt{Statements} of the pinned upstream
+\texttt{GRH} library (\nolinkurl{Migrated/lsernau/grh-lean/grh_show_term}), the repository
+dependency closure consists of \textbf{7 direct} and \textbf{1 transitive} verified
+community modules:
+\begin{itemize}[leftmargin=2em,itemsep=0.2em]
+\item Four direct core analytic libraries: {\small\nolinkurl{GrhProgressionError}},
+  {\small\nolinkurl{AnalyticLargeSieve}} (used for \texttt{parseval}),
+  {\small\nolinkurl{FareyInitialSieveLower}} (Brun geometric-block sieve), and
+  {\small\nolinkurl{UnconditionalMinorFiveSixths}}.
+\item Three direct auxiliary modules:
+  {\small\nolinkurl{Taske501a766669a89fff4ee44e7}} (mod-$18$ factor-of-$3$ stripping),
+  {\small\nolinkurl{Taske724d7d203de1af512de02c5}} (Rosser/Brun--Hooley upper-sieve
+  identities, which transitively imports {\small\nolinkurl{Conjectures.Goldbach.RoughFifthMass}}
+  for Mertens/sieve density estimates), and
+  {\small\nolinkurl{Task1a7e94ca94d6edbbbfe77fd8}} (imported in upstream helper headers, not
+  invoked by \nolinkurl{chen_goldbach_final}).
 \end{itemize}
 
-A full build of the target module via
+On the pinned upstream baseline commit
+\nolinkurl{23bf681cc35a73951b23e4b2a6fa753f536b5881} (verified to have $0$ diff lines across
+all upstream files, with all 18 archived modules matched byte-for-byte against their
+SHA256 manifest and all 18 target \nolinkurl{.olean}/\nolinkurl{.ir} build artifacts
+removed prior to rebuild), the from-scratch build
 \[
   \texttt{LEAN\_NUM\_THREADS=2 lake build Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf}
 \]
-completed with exit code $0$ ($19{,}907$ Lake jobs). Subsequent kernel axiom auditing via
+and subsequent kernel axiom inspection
 \[
   \texttt{\#print axioms Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf}
 \]
-confirmed that the final theorem depends strictly on the three standard Lean~4 foundations:
-\[
-  \texttt{[propext, Classical.choice, Quot.sound]},
-\]
-with zero occurrences of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}s,
-\texttt{native\_decide}, or metaprogramming escapes. An automated static guard audit
-matching the repository's \nolinkurl{tools/goldbach.py} verification rules reports
-\textbf{0 guard issues} and \textbf{0 \texttt{sorry}} across all 18 modules.
+confirm exit code~$0$ and sole dependence on Lean's three standard axioms
+\nolinkurl{[propext, Classical.choice, Quot.sound]}, with \textbf{0 \texttt{sorry}},
+\textbf{0 \texttt{admit}}, \textbf{0 custom \texttt{axiom}}, \textbf{0 \nolinkurl{native_decide}},
+and \textbf{0 static guard issues} across all 18 modules (all 78 local
+\nolinkurl{set_option} directives are elaboration-budget \texttt{maxHeartbeats} settings).
+As stressed in Remark~\ref{rem:grh_scope}, this kernel check verifies both the logical
+correctness of our 18 modules \emph{and} their composition with the pinned upstream
+\texttt{Main} GRH library, while the mathematical claim of this paper remains explicitly
+conditional on GRH.
 
-\subsection{Module Inventory and Natural Four-Block Decomposition}
-Table~\ref{tab:modules} summarizes all 18 formalization modules grouped into the four
-natural mathematical blocks \textbf{A1}--\textbf{A4}, contrasting raw readable source size
-($6.465\,\mathrm{MiB}$) with exact kernel-reachable closure size ($4.515\,\mathrm{MiB}$,
-$4{,}928$ kernel constants, $1{,}012$ top-level source declarations) extracted directly
-from the Lean~4 kernel environment.
+\subsection{Module Inventory, Originality, and Attribution}
+Table~\ref{tab:modules} summarizes all 18 modules across Blocks~\textbf{A1}--\textbf{A4}
+($6.465\,\mathrm{MiB}$ raw source; $4.515\,\mathrm{MiB}$, $4{,}928$ kernel constants, and
+$1{,}012$ top-level declarations in the minimal kernel closure). Note that
+\texttt{DraftChen10}, \nolinkurl{DraftChen10Stage1}, and \texttt{DraftChenTail} retain
+earlier draft declarations largely pruned by the kernel (contributing 12 and 11 reachable
+declarations respectively).
 
 \begin{table}[ht!]
 \centering
-\caption{Complete 18-module Lean~4 formalization inventory grouped by the four natural
-  mathematical blocks \textbf{A1}--\textbf{A4}. Kernel-pruned figures report declarations
-  and byte sizes strictly reachable from \nolinkurl{Task73ba2e7b574babbaab3c31cf}.}
+\caption{Complete 18-module Lean~4 formalization inventory grouped by Blocks~\textbf{A1}--\textbf{A4}.
+  Kernel-pruned figures report declarations and byte sizes strictly reachable from
+  \nolinkurl{Task73ba2e7b574babbaab3c31cf}.}
 \label{tab:modules}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.14}
 \setlength{\tabcolsep}{6pt}
 \footnotesize
 \begin{tabular}{@{}llrrr@{}}
 \toprule
 \rowcolor{TableHead}
-\textbf{Block} & \textbf{Lean Module (\texttt{Conjectures.Cuts.*})} & \textbf{Raw (B)} & \textbf{Pruned (B)} & \textbf{Decls} \\
+\textbf{Block} & \textbf{Lean Module (\nolinkurl{Conjectures.Cuts.*})} & \textbf{Raw (B)} & \textbf{Pruned (B)} & \textbf{Decls} \\
 \midrule
-\textbf{A1} & \texttt{Task73ba2e7b574\_base} & $1{,}874{,}216$ & $1{,}009{,}347$ & $222$ \\
+\textbf{A1} & \nolinkurl{Task73ba2e7b574_base} & $1{,}874{,}216$ & $1{,}009{,}347$ & $222$ \\
 \midrule
 \multirow{7}{*}{\textbf{A2}}
   & \texttt{DraftChen10} & $209{,}091$ & \multirow{2}{*}{$15{,}768$} & \multirow{2}{*}{$12$} \\
-  & \texttt{DraftChen10Stage1} & $227{,}735$ & & \\
-  & \texttt{DraftChenCramer} & $359{,}664$ & $314{,}286$ & $134$ \\
+  & \nolinkurl{DraftChen10Stage1} & $227{,}735$ & & \\
+  & \nolinkurl{DraftChenCramer} & $359{,}664$ & $314{,}286$ & $134$ \\
   & \texttt{DraftChenMain} & $455{,}685$ & $413{,}073$ & $127$ \\
   & \texttt{DraftChenTail} & $422{,}524$ & $80{,}998$ & $11$ \\
-  & \texttt{DraftChenStep4} & $282{,}396$ & $255{,}801$ & $79$ \\
-  & \texttt{DraftChenStage2} & $487{,}619$ & $475{,}156$ & $66$ \\
+  & \nolinkurl{DraftChenStep4} & $282{,}396$ & $255{,}801$ & $79$ \\
+  & \nolinkurl{DraftChenStage2} & $487{,}619$ & $475{,}156$ & $66$ \\
 \midrule
 \multirow{4}{*}{\textbf{A3}}
-  & \texttt{DraftChenStage2C} & $671{,}553$ & $658{,}010$ & $130$ \\
-  & \texttt{DraftChenStage2D} & $243{,}235$ & $52{,}113$ & $19$ \\
-  & \texttt{DraftChenStage2E} & $479{,}612$ & $466{,}013$ & $39$ \\
-  & \texttt{DraftChenStage3} & $33{,}521$ & $13{,}079$ & $5$ \\
+  & \nolinkurl{DraftChenStage2C} & $671{,}553$ & $658{,}010$ & $130$ \\
+  & \nolinkurl{DraftChenStage2D} & $243{,}235$ & $52{,}113$ & $19$ \\
+  & \nolinkurl{DraftChenStage2E} & $479{,}612$ & $466{,}013$ & $39$ \\
+  & \nolinkurl{DraftChenStage3} & $33{,}521$ & $13{,}079$ & $5$ \\
 \midrule
 \multirow{6}{*}{\textbf{A4}}
-  & \texttt{ChenBridgeImpl} & $240{,}085$ & $228{,}789$ & $21$ \\
-  & \texttt{DraftChenFinal1} & $172{,}148$ & $170{,}644$ & $31$ \\
-  & \texttt{DraftChenFinal2} & $138{,}828$ & $133{,}005$ & $22$ \\
-  & \texttt{DraftChenFinalBrun} & $347{,}720$ & $317{,}480$ & $78$ \\
-  & \texttt{DraftChenFinal3} & $131{,}568$ & $128{,}534$ & $15$ \\
-  & \texttt{Task73ba2e7b574babbaab3c31cf} & $2{,}088$ & $2{,}103$ & $1$ \\
+  & \nolinkurl{ChenBridgeImpl} & $240{,}085$ & $228{,}789$ & $21$ \\
+  & \nolinkurl{DraftChenFinal1} & $172{,}148$ & $170{,}644$ & $31$ \\
+  & \nolinkurl{DraftChenFinal2} & $138{,}828$ & $133{,}005$ & $22$ \\
+  & \nolinkurl{DraftChenFinalBrun} & $347{,}720$ & $317{,}480$ & $78$ \\
+  & \nolinkurl{DraftChenFinal3} & $131{,}580$ & $128{,}534$ & $15$ \\
+  & \nolinkurl{Task73ba2e7b574babbaab3c31cf} & $2{,}088$ & $2{,}103$ & $1$ \\
 \midrule
 \rowcolor{TableHead}
-\textbf{Total} & \textbf{18 modules (A1--A4: 0.96 / 1.48 / 1.13 / 0.94 MiB)} & $\mathbf{6{,}779{,}288}$ & $\mathbf{4{,}734{,}199}$ & $\mathbf{1{,}012}$ \\
+\textbf{Total} & \textbf{18 modules (A1--A4: 0.96 / 1.48 / 1.13 / 0.94 MiB)} & $\mathbf{6{,}779{,}300}$ & $\mathbf{4{,}734{,}199}$ & $\mathbf{1{,}012}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Independent formalizations and modularity]
-Our formalization was developed from scratch on the November~30 / December~1, 2026
-baseline (\texttt{23bf681c}) of \texttt{goldbach-proofs}, independently of the
-single-file formalization \nolinkurl{Conjectures.Goldbach.ChenForcedThree} subsequently
-merged into upstream \texttt{main} on December~1, 2026 (commit \texttt{767cfbc1},
-$1.952\,\mathrm{MiB}$, which builds upon six additional high-level community modules and
-whitespace-compacted formatting to satisfy the platform's $2.00\,\mathrm{MiB}$ single-file
-cap). By contrast, our proof prioritizes self-contained analytic transparency and
-human-readable modular decomposition: each of the four natural blocks
-\textbf{A1}--\textbf{A4} occupies $0.935\text{--}1.483\,\mathrm{MiB}$ and exposes clean
-mathematical interfaces reusable across future additive prime problems.
+\begin{remark}[Original contributions vs.\ upstream foundations]
+Our original contribution is the self-contained, fully explicit 18-module analytic
+synthesis and Lean~4 formalization of Theorem~\ref{thm:main} across all nine even classes
+modulo~$18$—specifically: the two-stage Vaughan + Weyl/Fej\'er minor-arc dispersion
+engine modulo~$18$ (Block~\textbf{A1}), the two-scale compact Cram\'er transference
+engine (Block~\textbf{A2}), the GRH right-frozen major-arc closure with explicit
+non-coprime divisor fiber bounds (Block~\textbf{A3}), and the $P_{\mathrm{cut,chen}}$-split
+linear-sieve margin certification and middle-prime Brun convolution transfer
+(Block~\textbf{A4}). Conceptually, the compact-model transference framework builds on
+Green~\cite{Green2005} and Grimmelt--Ter\"av\"ainen~\cite{GrimmeltTeravainen2025}, while
+the Lean formalization builds on \texttt{Mathlib}~\cite{Mathlib2020}, the eight community
+modules listed above (including \nolinkurl{GrhProgressionError}, \nolinkurl{FareyInitialSieveLower},
+and \nolinkurl{RoughFifthMass}), and the pinned \nolinkurl{lsernau/grh-lean} library. Our
+development on baseline \texttt{23bf681c} is completely independent of the single-file
+formalization \nolinkurl{Conjectures.Goldbach.ChenForcedThree} merged later into upstream
+\texttt{main} (commit \texttt{767cfbc1}, $1.952\,\mathrm{MiB}$).
 \end{remark}
 
 \FloatBarrier
@@ -1240,42 +1743,101 @@ mathematical interfaces reusable across future additive prime problems.
 \label{app:params}
 % =============================================================================
 
-For convenient cross-referencing between the analytic arguments of
-Sections~\ref{sec:notation}--\ref{sec:chaining} and the Lean~4 source files in
-\texttt{lean/Conjectures/Cuts/}, Table~\ref{tab:params} compiles every explicit parameter,
-exponent, and numerical constant appearing in the proof.
+Table~\ref{tab:params} compiles every explicit analytic parameter, cutoff, and numerical
+constant appearing across Sections~\ref{sec:notation}--\ref{sec:chaining} and the Lean~4
+source files in \nolinkurl{lean/Conjectures/Cuts/}.
 
 \begin{table}[ht!]
 \centering
 \caption{Dictionary of explicit analytic parameters and Lean~4 definitions ($x = 2N$).}
 \label{tab:params}
-\renewcommand{\arraystretch}{1.18}
-\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
 \footnotesize
-\begin{tabular}{@{}llll@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
 \toprule
 \rowcolor{TableHead}
-\textbf{Symbol} & \textbf{Exact Definition} & \textbf{Lean~4 Identifier} & \textbf{Primary Module} \\
+\textbf{Symbol} & \textbf{Exact Definition} & \textbf{Lean~4 Identifier} & \textbf{Primary Module (Line)} \\
 \midrule
-$L_{\mathrm{cut}}(N)$ & $\lfloor (2N)^{99/100} \rfloor$ & \texttt{L\_cut}, \texttt{winLo} & \texttt{Task73\_base}, \texttt{Cramer} \\
-$Q_{\mathrm{arc}}(X),\, Q_{\mathrm{width}}(X)$ & $\lceil X^{17/10000} \rceil$ & \texttt{Q\_arc}, \texttt{Q\_width} & \texttt{Task73\_base} \\
-$P_1(x)$ & $\lceil x^{1/100000} \rceil$ & \texttt{chen10\_P1} & \texttt{Task73\_base} \\
-$Y_{\mathrm{mid}}(N)$ & $\lceil (2N)^{55/1000000} \rceil$ & \texttt{Y\_mid} & \texttt{DraftChenMain} \\
-$Y_{\mathrm{cram}}(N)$ & $\lceil (2N)^{8/100000} \rceil$ & \texttt{Y\_cram} & \texttt{DraftChenCramer} \\
-$D_b(x)$ & $\lfloor x^{1/2000} \rfloor$ (admissible $\le x^{16/10^4}$) & \texttt{chen10\_Db} & \texttt{Task73\_base} \\
-$Z_{\mathrm{cram}}(N)$ & $\lceil (2N)^{20/10000} \rceil$ & \texttt{Z\_cram} & \texttt{DraftChenCramer} \\
-$z_{\mathrm{chen}}(N)$ & $\lceil (2N)^{1/8} \rceil$ & \texttt{z\_chen}, \texttt{chen10\_z} & \texttt{Cramer}, \texttt{Task73\_base} \\
-$U_{\mathrm{v2}},\, V_{\mathrm{v2}},\, U_{\mathrm{v}},\, A_I$ & $x^{0.12},\, x^{0.18},\, x^{0.24},\, x^{0.494}$ & \texttt{U\_vaughan2}--\texttt{A\_I\_vaughan} & \texttt{Task73\_base} \\
-$w_{M_3}(x)$ & $\lceil D_{\mathrm{ros}}(x)^{2/3} \rceil \approx x^{0.3307}$ & \texttt{chen10\_wM3} & \texttt{Task73\_base} \\
-$D'_{M_3}(N)$ & $\lfloor (2N)^{490/1000} \rfloor$ & \texttt{D\_M3'} & \texttt{DraftChenFinal1} \\
-$D_{\mathrm{ros}}(x)$ & $\lfloor x^{496/1000} \rfloor$ & \texttt{chen10\_D} & \texttt{Task73\_base} \\
-$s_0$ & $496/125 = 3.968$ & \texttt{chen\_s0} & \texttt{DraftChenMain} \\
-$\delta_{\mathrm{minor}},\, \delta_{\mathrm{sw}}$ & $52\times 10^{-6},\; 56\times 10^{-6}$ & \texttt{minor\_arc\_*} & \texttt{Task73\_base} \\
-$\delta_{\mathrm{St1}},\, \delta_{\mathrm{St2}}$ & $515\times 10^{-7},\; 514\times 10^{-7}$ & \texttt{stage1/2\_*\_fourier\_bound} & \texttt{Step4}, \texttt{Stage2E} \\
-Net margin & $\ge \frac{11}{10000} W_5(Y_{\mathrm{mid}}-1)$ & \texttt{chen\_net\_margin\_ev} & \texttt{DraftChenFinal1} \\
-$\delta_{\mathrm{exc}}$ & $10^{-4}$ (exceptional set $O(X^{1-10^{-4}})$) & \texttt{chen\_goldbach\_final} & \texttt{DraftChenFinal3} \\
+$L_{\mathrm{cut}}(N)$ & $\lfloor x^{99/100} \rfloor$ & \nolinkurl{L_cut}, \texttt{winLo} & \nolinkurl{Task73_base:12878}, \nolinkurl{Cramer:28} \\
+$N_{\mathrm{cut}}(N)$ & $\lfloor x / (\log x)^{10} \rfloor$ ($I_N^{\mathrm{hi}} = (N_{\mathrm{cut}}, x]$) & \nolinkurl{N_cut}, \texttt{hiI} & \nolinkurl{DraftChenStep4:406--410} \\
+$Q_{\mathrm{arc}}(X), Q_{\mathrm{width}}(X)$ & $\lceil X^{17/10000} \rceil$ & \nolinkurl{Q_arc}, \nolinkurl{Q_width} & \nolinkurl{Task73_base:4848--4850} \\
+$P_{\mathrm{minor}}(X)$ & $(4X)^{14/100000}$ & \nolinkurl{P_minor} & \nolinkurl{Task73_base:4846} \\
+$P_1^{\mathrm{A1}}(x)$ & $\lceil x^{1/100000} \rceil$ & \nolinkurl{chen10_P1} & \nolinkurl{Task73_base:18671} \\
+$Y_{\mathrm{mid}}(N)$ & $\lceil x^{55/1000000} \rceil$ ($= P_1^{\mathrm{A2}}$) & \nolinkurl{Y_mid} & \nolinkurl{DraftChenMain:3634} \\
+$Y_{\mathrm{cram}}(N)$ & $\lceil x^{8/100000} \rceil$ & \nolinkurl{Y_cram} & \nolinkurl{DraftChenCramer:254} \\
+$D_b^{\mathrm{A1}}(x), D_b^{\mathrm{A2}}(N)$ & $\lfloor x^{1/2000} \rfloor$, $\lfloor x^{16/10000} \rfloor$ & \nolinkurl{chen10_Db}, \nolinkurl{D_b} & \nolinkurl{Task73_base:18672}, \nolinkurl{Step4:1050} \\
+$Z_{\mathrm{cram}}(N)$ & $\lceil x^{20/10000} \rceil$ & \nolinkurl{Z_cram} & \nolinkurl{DraftChenCramer:255} \\
+$P_{\mathrm{two}}(N)$ & $\max(5, \lceil x^{16/1000} \rceil + 1)$ & \nolinkurl{P_two} & \nolinkurl{DraftChenStage2:166} \\
+$z_{\mathrm{chen}}(N)$ & $\lceil x^{1/8} \rceil$ & \nolinkurl{z_chen}, \nolinkurl{chen10_z} & \nolinkurl{Cramer:256}, \nolinkurl{Task73_base:18669} \\
+$U_{\mathrm{v2}}, V_{\mathrm{v2}}, U_{\mathrm{v}}, A_I$ & $x^{0.12}, x^{0.18}, x^{0.24}, x^{0.494}$ & \nolinkurl{U_vaughan2}--\nolinkurl{A_I_vaughan} & \nolinkurl{Task73_base:12879--12882} \\
+$P_{\mathrm{cut,chen}}, N_{\mathrm{thr}}$ & $\lfloor x^{33268/10^5} \rfloor$, $\lfloor x^{33325/10^5} \rfloor$ & \nolinkurl{P_cut_chen}, \nolinkurl{N_thr_minor} & \nolinkurl{Task73_base:11806--11809} \\
+$w_{M_3}(x), w'_{M_3}(N)$ & $\lceil (D_{\mathrm{ros}}^{\mathrm{A1}})^{2/3} \rceil$, $\lceil (D'_{M_3})^{2/3} \rceil$ & \nolinkurl{chen10_wM3}, \nolinkurl{w_M3'} & \nolinkurl{Task73_base:18674}, \nolinkurl{Stage2C:17} \\
+$D_{\mathrm{mid}}(N), D'_{M_3}(N)$ & $\lfloor x^{465/1000} \rfloor$, $\lfloor x^{490/1000} \rfloor$ & \nolinkurl{D_mid}, \nolinkurl{D_M3'} & \nolinkurl{Final2:402}, \nolinkurl{Stage2C:15} \\
+$D_{\mathrm{ros}}^{\mathrm{A1}}(x), D_{\mathrm{ros}}(N)$ & $\lfloor x^{496/1000} \rfloor$, $\lceil z_{\mathrm{chen}}^{s_0} \rceil$ & \nolinkurl{chen10_D}, \nolinkurl{D_ros} & \nolinkurl{Task73_base:18670}, \nolinkurl{Step4:1047} \\
+$s_0$ & $496/125 = 3.968$ & \nolinkurl{chen_s0} & \nolinkurl{Task73_base:2011}, \nolinkurl{Main:5232} \\
+$\delta_{\mathrm{minor}}, \delta_{\mathrm{sw}}$ & $52\times 10^{-6}$, $56\times 10^{-6}$ & \nolinkurl{minor_arc_*} & \nolinkurl{Task73_base:17502, 21437} \\
+$\delta_{\mathrm{St1}}, \delta_{\mathrm{St2}}, \delta_{\mathrm{all}}$ & $515, 514, 513 \times 10^{-7}$ & \nolinkurl{stage*_fourier_bound} & \nolinkurl{Step4, Stage2, 2C, 2E, 3, Final1} \\
+$K$, $\kappa$, $c_0$ & $32000$, $109/100000$, $1/25$ & \nolinkurl{F_chen_le_32000}, \nolinkurl{hTrans_final} & \nolinkurl{DraftChenFinal3}, \nolinkurl{Main:3257} \\
+Net margin & $\ge \frac{11}{10000} W_5(Y_{\mathrm{mid}}-1)$ & \nolinkurl{chen_net_margin_ev} & \nolinkurl{DraftChenFinal1:2249} \\
+$\delta_{\mathrm{exc}}$ & $10^{-4}$ (excep.\ set $O(X^{1-10^{-4}})$) & \nolinkurl{chen_goldbach_final} & \nolinkurl{DraftChenFinal3:1546} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+% =============================================================================
+\section{Paper--Lean Theorem Concordance}
+\label{app:concordance}
+% =============================================================================
+
+Table~\ref{tab:concordance} provides a direct traceability map between every theorem,
+proposition, lemma, and key formula in this paper and its exact Lean~4 formalization.
+
+\begin{table}[ht!]
+\centering
+\caption{Paper--Lean~4 theorem and equation concordance across all 18 modules and upstream interfaces.}
+\label{tab:concordance}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize\linespread{1.04}\selectfont
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{3.85cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.05cm}@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Paper Result} & \textbf{Lean~4 Identifier} & \textbf{File \& Line} & \textbf{Key Preconditions} & \textbf{Status} \\
+\midrule
+Eq.~\eqref{eq:grh_prog} (GRH prog.) & \nolinkurl{GrhProgressionError} & \nolinkurl{GrhProgressionError.lean:3897} & Explicit \nolinkurl{DirichletLZerosOnLine} & Verified (ext.) \\
+GRH discharge & \nolinkurl{grh_progression_bound} & \nolinkurl{Task73_base.lean:24933} & Uses \nolinkurl{Main.LFunction_eq_zero_re} & Verified (upstream GRH) \\
+Eq.~\eqref{eq:dirichlet_minor} & \nolinkurl{minor_arc_dirichlet} & \nolinkurl{Task73_base.lean:4856} & $\alpha \in \fm(X)$, $1 \le Q_w \le X$ & Verified (uncond.) \\
+Thm~\ref{thm:minor_sieved} & \nolinkurl{minor_arc_sieved_prime_sum} & \nolinkurl{Task73_base.lean:17502} & $K_{\max}$, \texttt{capacity}, $D_{\mathrm{ros}}, D_b$ & Verified (uncond.) \\
+Thm~\ref{thm:minor_switched} ($S_2$) & \nolinkurl{minor_arc_S2_tail_switched_bound} & \nolinkurl{Task73_base.lean:21437} & Brun--Hooley $\le C_{\mathrm{fin}}P_1^{34}$ & Verified (uncond.) \\
+Thm~\ref{thm:minor_switched} ($S_3$) & \nolinkurl{minor_arc_S3_switched_bound} & \nolinkurl{Task73_base.lean:21570} & Brun--Hooley $\le C_{\mathrm{fin}}P_1^{34}$ & Verified (uncond.) \\
+Lem~\ref{lem:sqerr} (count) & \nolinkurl{card_rough_not_squarefree_le} & \nolinkurl{Task73_base.lean:23922} & $2 \le z \le M$ & Verified (uncond.) \\
+Lem~\ref{lem:sqerr}(ii), \eqref{eq:sqerr_fourier} & \nolinkurl{sqErr_fourier_bound} & \nolinkurl{DraftChenStage2C.lean:164} & Large $N$, $c \in R_{18}$ & Verified (uncond.) \\
+Eq.~\eqref{eq:coarse_lower} & \nolinkurl{smallPairModel_conv_lower} & \nolinkurl{DraftChenMain.lean:3257} & Large $N$, $m \equiv c_1+c_2\,(18)$ & Verified (uncond.) \\
+Lem~\ref{lem:bessel_conv}, \eqref{eq:parseval_cramer} & \nolinkurl{bessel_boxConvOn} / \nolinkurl{bessel_boxConv} & \nolinkurl{DraftChenCramer.lean:179, 234} & $S \subseteq (N, 2N]$, $\|\cF_{I_N}(f)\|_\infty \le B$ & Verified (uncond.) \\
+Thm~\ref{thm:cramer_frozen} & \nolinkurl{cramer_on_frozen_test} & \nolinkurl{DraftChenMain.lean:1827} & $0 \le h \le K \mu_{N, c_2}$ & Verified (uncond.) \\
+§\ref{sec:fourier}.1 phase freeze & \nolinkurl{major_arc_block_phase_reduce} & \nolinkurl{DraftChenStage2D.lean:3094} & $\alpha \in \fM(N)$, right-frozen $U_t$ & Verified (uncond.) \\
+§\ref{sec:fourier}.1 non-coprime & \nolinkurl{noncoprime_adm_q0_sum_le} & \nolinkurl{DraftChenStage2D.lean:2566} & $1 \le q_0 \le Q_{\mathrm{arc}}(N)$ & Verified (uncond.) \\
+Prop~\ref{prop:stage12_G2}, \eqref{eq:stage1_fourier} & \nolinkurl{stage1_fourier_bound} & \nolinkurl{DraftChenStep4.lean:4273} & \texttt{ChenGrhInputs}, \texttt{Step4Extra} & Verified (cond.\ GRH) \\
+Prop~\ref{prop:stage12_G2}, \eqref{eq:stage2_G2_fourier} & \nolinkurl{stage2_G2_fourier_bound} & \nolinkurl{DraftChenStage2.lean:6881} & $|w_b| \le C_b$, interfaces & Verified (cond.\ GRH) \\
+Prop~\ref{prop:stage12_G2}, \eqref{eq:stage2_A2_fourier} & \nolinkurl{stage2_A2_fourier_bound} & \nolinkurl{DraftChenStage2C.lean:6167} & \texttt{ChenGrhInputs}, \texttt{Step4Extra} & Verified (cond.\ GRH) \\
+Thm~\ref{thm:stage2_full}, \eqref{eq:stage2_M3} & \nolinkurl{stage2_M3_fourier_bound} & \nolinkurl{DraftChenStage2E.lean:5405} & \texttt{ChenGrhInputs}, \texttt{Step4Extra} & Verified (cond.\ GRH) \\
+Thm~\ref{thm:stage2_full}, \eqref{eq:stage2_tail} & \nolinkurl{stage2_tail_fourier_bound} & \nolinkurl{DraftChenStage2E.lean:6455} & \texttt{ChenGrhInputs}, \texttt{Step4Extra} & Verified (cond.\ GRH) \\
+Thm~\ref{thm:stage2_full}, \eqref{eq:stage12_cram} & \nolinkurl{stage12_cram_fourier_bound} & \nolinkurl{DraftChenStage3.lean:155} & \texttt{ChenGrhInputs}, \texttt{Step4Extra} & Verified (cond.\ GRH) \\
+Thm~\ref{thm:stage2_full}, \eqref{eq:stage_all} & \nolinkurl{stage_all_fourier_bound} & \nolinkurl{DraftChenFinal1.lean:23} & \nolinkurl{ChenBridgeImpl} & Verified (cond.\ GRH) \\
+Lem~\ref{lem:markov_linear} & \nolinkurl{markov_bessel_card_linear} & \nolinkurl{DraftChenFinal2.lean:1898} & $\|\cF_{I_N}(f)\|_\infty \le (2N)^{1-51/10^6}$ & Verified (uncond.) \\
+Eq.~\eqref{eq:pointwise_switch} & \nolinkurl{W_sieved_le_F_chen} & \nolinkurl{DraftChenStage2C.lean:1844} & Large $N$, $c \in R_{18}$ & Verified (uncond.) \\
+Prop~\ref{prop:sharp_R}, \eqref{eq:Rmain_lb}--\eqref{eq:RM3_ub} & \nolinkurl{R_main_sharp_lower}, \nolinkurl{R_A2_cut_*}, \nolinkurl{R_M3_*} & \nolinkurl{DraftChenFinal1.lean:1962, 2037, 2068} & Large $N$ & Verified (uncond.) \\
+Prop~\ref{prop:sharp_R}, \eqref{eq:w_M3_tail_ub} & \nolinkurl{w_M3_sm_sharp_upper}, \nolinkurl{w_tail_sm_*} & \nolinkurl{DraftChenFinal1.lean:746, 1490} & Large $N$, $p \in I_N^{\mathrm{hi}}$ & Verified (uncond.) \\
+Thm~\ref{thm:net_margin}, \eqref{eq:net_margin} & \nolinkurl{chen_net_margin_ev} & \nolinkurl{DraftChenFinal1.lean:2249} & Large $N$ (rational cert.) & Verified (uncond.) \\
+§\ref{sec:positivity} mid Fourier & \nolinkurl{mid_centered_fourier_bound} & \nolinkurl{DraftChenFinal2.lean:1638} & $D_1, D_2 \le (2N)^{45/10^4}$ & Verified (uncond.) \\
+Eq.~\eqref{eq:K32000} ($K=32000$) & \nolinkurl{F_chen_le_32000_pairModel} & \nolinkurl{DraftChenFinal3.lean:159} & Large $N$, $c \in R_{18}$ & Verified (uncond.) \\
+Eq.~\eqref{eq:hTrans_final} & \nolinkurl{hTrans_final} & \nolinkurl{DraftChenFinal3.lean:763} & $0 \le h \le K\mu_{N, c_2}$, \texttt{BridgeImpl} & Verified (cond.\ GRH) \\
+Thm~\ref{thm:dyadic_fixed} & \nolinkurl{chen_chaining_final} & \nolinkurl{DraftChenFinal3.lean:1467} & $c_1, c_2 \in R_{18}$, \texttt{BridgeImpl} & Verified (cond.\ GRH) \\
+Thm~\ref{thm:main}, \eqref{eq:main_half} & \nolinkurl{chen_goldbach_final} / \nolinkurl{Task73ba2e...} & \nolinkurl{Final3.lean:1546}, \nolinkurl{Task73...lean:28} & Discharged via \texttt{Main} in Lean & Verified (see Rem.~\ref{rem:grh_scope}) \\
+\bottomrule
+\end{tabularx}
 \end{table}
 
 \FloatBarrier

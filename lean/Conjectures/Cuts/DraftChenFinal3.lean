@@ -1744,7 +1744,8 @@ theorem chen_goldbach_final :
       have hden_pos : 0 < (2 : ℝ) ^ α - 1 := sub_pos.mpr hgt1
       rw [div_le_iff₀ hden_pos]
       have hJ : ((2 : ℝ) ^ α) ^ J = (2 : ℝ) ^ α * ((2 : ℝ) ^ α) ^ (J - 1) := by
-        conv_lhs => rw [show J = (J - 1) + 1 by omega, pow_succ']
+        conv_lhs => rw [show J = (J - 1) + 1 by omega, pow_succ]
+        ring
       rw [hJ]
       have hpow_nn : 0 ≤ ((2 : ℝ) ^ α) ^ (J - 1) := by positivity
       have h34_ge : (4 : ℝ) ≤ 3 * (2 : ℝ) ^ α := by
