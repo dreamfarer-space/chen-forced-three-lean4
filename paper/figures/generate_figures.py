@@ -145,7 +145,7 @@ def make_hero_banner():
     # Bottom metadata strip (using STSong / SimSun fallback for CJK name)
     ax.text(
         0.85, 0.52,
-        "Author: Zemeng Zhou  (dreamfarer-space)   |   18 Lean Modules   |   0 sorry   |   4,928 Kernel Constants   |   Standard 3 Axioms",
+        "Author: dreamfarer   |   18 Lean Modules   |   0 sorry   |   4,928 Kernel Constants   |   Standard 3 Axioms",
         fontsize=8.3, color="#CBD5E1", va="center", ha="left", zorder=3
     )
 

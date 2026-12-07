@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="paper/main.pdf"><img src="https://img.shields.io/badge/Paper-PDF%20(Libertinus%20AMS)-1B3A5C?style=flat-square" alt="Paper PDF"/></a>
+  <a href="paper/main.pdf"><img src="https://img.shields.io/badge/English%20Paper-PDF%20(dreamfarer)-1B3A5C?style=flat-square" alt="English Paper PDF"/></a>
+  <a href="paper/main_zh.pdf"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87%E7%89%88%E8%AE%BA%E6%96%87-PDF%20(%E6%8B%A9%E6%A2%A6%E8%88%9F)-9E2A2B?style=flat-square" alt="Chinese Paper PDF"/></a>
   <img src="https://img.shields.io/badge/Lean-4.36.0-1B6B63?style=flat-square" alt="Lean 4.36.0"/>
   <img src="https://img.shields.io/badge/sorry-0-1B6B63?style=flat-square" alt="0 sorry"/>
   <img src="https://img.shields.io/badge/Axioms-propext%20%C2%B7%20choice%20%C2%B7%20quot-0F172A?style=flat-square" alt="Standard Axioms"/>
@@ -12,11 +13,12 @@
 </p>
 
 <p align="center">
-  <strong>Author / 作者：择梦舟</strong> (<a href="https://github.com/dreamfarer-space"><code>dreamfarer-space</code></a>)
+  <strong>Author: dreamfarer</strong> &nbsp;·&nbsp; <strong>中文版作者：择梦舟</strong> (<a href="https://github.com/dreamfarer-space"><code>dreamfarer-space</code></a>)
 </p>
 
 <p align="center">
-  <a href="paper/main.pdf"><strong>Read Paper (PDF)</strong></a> &nbsp;·&nbsp;
+  <a href="paper/main.pdf"><strong>English Paper (PDF)</strong></a> &nbsp;·&nbsp;
+  <a href="paper/main_zh.pdf"><strong>中文版论文 (PDF)</strong></a> &nbsp;·&nbsp;
   <a href="#main-theorem">Main Theorem</a> &nbsp;·&nbsp;
   <a href="#visual-blueprint">Visual Blueprint</a> &nbsp;·&nbsp;
   <a href="#modular-architecture">Modular Architecture</a> &nbsp;·&nbsp;
@@ -92,18 +94,18 @@ The proof isolates its single GRH dependency in `ChenGrhInputs` and decomposes n
 | **Static Guard Audit** | `0` guard issues across all `18` modules (`6.465 MiB` raw / `4.515 MiB` pruned / `4,928` constants) |
 
 <details>
-<summary><strong>Reproduce Figures & Paper PDF (XeLaTeX + BibTeX)</strong></summary>
+<summary><strong>Reproduce Figures & Bilingual Paper PDFs (XeLaTeX + BibTeX)</strong></summary>
 
 ```bash
 # 1. Regenerate hero banner + all 4 editorial figures (PDF + 300-DPI PNG)
 python paper/figures/generate_figures.py
 
-# 2. Compile the Libertinus AMS-style paper (requires XeLaTeX + BibTeX)
+# 2. Compile English Edition (paper/main.pdf, Author: dreamfarer)
 cd paper
-xelatex main.tex
-bibtex main
-xelatex main.tex
-xelatex main.tex
+xelatex main.tex && bibtex main && xelatex main.tex && xelatex main.tex
+
+# 3. Compile Chinese Edition (paper/main_zh.pdf, 作者：择梦舟)
+xelatex main_zh.tex && bibtex main_zh && xelatex main_zh.tex && xelatex main_zh.tex
 ```
 
 </details>
@@ -135,8 +137,8 @@ See [`lean/README.md`](lean/README.md) and [`lean/metadata/ARCHIVE_MANIFEST.md`]
 <summary><strong>Citation (BibTeX)</strong></summary>
 
 ```bibtex
-@misc{ZemengZhou2026ChenForcedThree,
-  author       = {Zemeng Zhou},
+@misc{dreamfarer2026ChenForcedThree,
+  author       = {dreamfarer},
   title        = {Power-Saving Exceptional Sets for Forced-Three Chen Prime Pairs under GRH: Compact Cram{\'e}r Transference, Modular Rosser Dispersion, and a Complete Lean 4 Formalization},
   year         = {2026},
   howpublished = {\url{https://github.com/dreamfarer-space/chen-forced-three-lean4}}
@@ -149,7 +151,7 @@ See [`lean/README.md`](lean/README.md) and [`lean/metadata/ARCHIVE_MANIFEST.md`]
 
 ## 中文学术导读
 
-本仓库完整收录了**在广义黎曼猜想（GRH）下全偶数类强迫三因子陈素数对（forced-three Chen prime pairs）哥德巴赫例外集幂节省上界**的英文学术论文（[`paper/main.pdf`](paper/main.pdf)）以及从零独立完成的 **Lean 4.36** 形式化证明代码库（[`lean/Conjectures/Cuts/`](lean/Conjectures/Cuts/)）。
+本仓库完整收录了**在广义黎曼猜想（GRH）下全偶数类强迫三因子陈素数对（forced-three Chen prime pairs）哥德巴赫例外集幂节省上界**的中英双语期刊级学术论文——**中文版** [`paper/main_zh.pdf`](paper/main_zh.pdf)（作者：**择梦舟**）与**英文版** [`paper/main.pdf`](paper/main.pdf)（Author: **dreamfarer**）——以及从零独立完成的 **Lean 4.36** 形式化证明代码库（[`lean/Conjectures/Cuts/`](lean/Conjectures/Cuts/)）。
 
 - **数学动机与主结果**：经典陈素数对（$p+2 \in P_2$）受模 $6$ 算术限制只能覆盖 $n \equiv 4 \pmod 6$；通过定义强迫三因子陈素数 $\mathcal{C}^*$（当 $3 \mid p+2$ 时剥去恰好一个因子 $3$ 且禁止 $9 \mid p+2$），容许剩余类扩充至 $R_{18} = \{1, 5, 11, 13, 17\}$，其和集 $R_{18} + R_{18}$ 完整覆盖模 $18$ 全部 9 个偶数剩余类。在 Dirichlet $L$-函数 GRH 下，我们严格证明全偶数区间 $[4, X]$ 内不能表为两强迫三因子陈素数之和的例外数满足 $O(X^{1 - 10^{-4}})$。
 - **核心证明结构（四大解耦模块）**：

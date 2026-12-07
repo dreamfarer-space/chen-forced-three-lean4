@@ -1,0 +1,957 @@
+\documentclass[11pt,a4paper]{article}
+
+% =============================================================================
+% 顶级中文数学期刊排版（XeLaTeX + Libertinus 数学/拉丁字体 + 华文宋体/黑体/楷体）
+% =============================================================================
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{libertinus}
+\usepackage[CJKchecksingle,SlantFont,BoldFont]{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=STKaiti]{STSong}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{STSong}
+\xeCJKsetup{
+  PunctStyle=quanjiao,
+  CJKecglue={\hskip 0.18em plus 0.08em minus 0.04em},
+  AutoFakeBold=false
+}
+
+\usepackage{geometry}
+\geometry{top=25mm, bottom=25mm, left=24mm, right=24mm, headheight=22pt, headsep=9mm}
+\linespread{1.24}
+
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{0F172A}
+\definecolor{OxfordNavy}{HTML}{1B3A5C}
+\definecolor{EditorialTeal}{HTML}{1B6B63}
+\definecolor{EditorialCrimson}{HTML}{9E2A2B}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{MutedGray}{HTML}{64748B}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{BoxTint}{HTML}{F7F9FC}
+\definecolor{TealTint}{HTML}{F4FAF8}
+\definecolor{TableHead}{HTML}{F1F5F9}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[skins]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont={bf,color=OxfordNavy},labelsep=space,margin=6pt]{caption}
+\usepackage{tocloft}
+\usepackage[colorlinks=true,linkcolor=OxfordNavy,citecolor=EditorialTeal,urlcolor=OxfordNavy]{hyperref}
+
+% 中文环境标题名
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{\textbf{\color{OxfordNavy}证明}}
+\renewcommand{\contentsname}{\normalsize\bfseries\color{OxfordNavy} 目\quad 录}
+
+% =============================================================================
+% 页眉与页脚（《中国科学：数学》/ 剑桥专著现代风格）
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\footnotesize\color{MutedGray} 广义黎曼猜想下强迫三因子陈素数对的幂节省例外集}
+\fancyhead[R]{\footnotesize\color{MutedGray} 择梦舟}
+\fancyfoot[C]{\footnotesize\color{MutedGray}\thepage}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\footnotesize\color{MutedGray}\thepage}
+}
+
+% =============================================================================
+% 章节标题与目录格式
+% =============================================================================
+\titleformat{\section}
+  {\large\bfseries\color{OxfordNavy}}
+  {\thesection.}{0.55em}{}
+  [\vspace{-0.45em}{\color{RuleGray}\rule{\textwidth}{0.4pt}}]
+\titlespacing*{\section}{0pt}{1.45em}{0.75em}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{Ink}}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.05em}{0.4em}
+
+\setcounter{tocdepth}{1}
+\setlength{\cftbeforesecskip}{1.2pt}
+\setlength{\cftbeforetoctitleskip}{4pt}
+\setlength{\cftaftertoctitleskip}{4pt}
+\renewcommand{\cftsecfont}{\small\color{Ink}}
+\renewcommand{\cftsecpagefont}{\small\color{MutedGray}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+% =============================================================================
+% 定理环境与高亮核心结论框
+% =============================================================================
+\numberwithin{equation}{section}
+
+\newtheoremstyle{zhplain}
+  {8pt}{8pt}{\normalfont}{}{\bfseries\color{OxfordNavy}}{}{0.6em}{}
+\newtheoremstyle{zhdef}
+  {8pt}{8pt}{\normalfont}{}{\bfseries\color{OxfordNavy}}{}{0.6em}{}
+\newtheoremstyle{zhrem}
+  {7pt}{7pt}{\normalfont}{}{\itshape\color{SlateText}}{}{0.6em}{}
+
+\theoremstyle{zhplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+
+\theoremstyle{zhdef}
+\newtheorem{definition}[theorem]{定义}
+
+\theoremstyle{zhrem}
+\newtheorem{remark}[theorem]{注}
+
+\newtcolorbox{keyresult}[1][OxfordNavy]{
+  enhanced,
+  colback=BoxTint,
+  colframe=#1,
+  boxrule=0pt,
+  leftrule=2.4pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=10pt, after skip=10pt
+}
+
+\newtcolorbox{marginresult}{
+  enhanced,
+  colback=TealTint,
+  colframe=EditorialTeal,
+  boxrule=0pt,
+  leftrule=2.4pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=10pt, after skip=10pt
+}
+
+\newtcolorbox{abstractbox}{
+  enhanced,
+  colback=BoxTint,
+  colframe=OxfordNavy,
+  boxrule=0pt,
+  leftrule=2.6pt,
+  arc=2pt,
+  left=11pt, right=11pt, top=7pt, bottom=7pt,
+  before skip=6pt, after skip=6pt
+}
+
+% =============================================================================
+% 数学宏
+% =============================================================================
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}[1]{e\!\left(#1\right)}
+\newcommand{\1}{\mathbf{1}}
+
+\begin{document}
+\color{Ink}
+\thispagestyle{plain}
+
+% =============================================================================
+% 封面报头与标题区（第 1 页）
+% =============================================================================
+\noindent
+{\footnotesize\bfseries\color{OxfordNavy} 预印本 \;\;$\cdot$\;\; 解析数论与形式化数学}
+\hfill
+{\footnotesize\color{MutedGray} 2026年12月7日}
+\vspace{3pt}
+\noindent{\color{OxfordNavy}\rule{\textwidth}{1.1pt}}
+
+\vspace{11pt}
+\noindent
+{\fontsize{18.5}{25}\selectfont\bfseries\color{Ink}
+广义黎曼猜想下强迫三因子陈素数对的\\[2pt]
+幂节省例外集估计}
+
+\vspace{5pt}
+\noindent
+{\large\itshape\color{SlateText}
+紧致 Cram\'er 转移、模 18 Rosser 色散与完整 Lean~4 形式化证明}
+
+\vspace{9pt}
+\noindent
+{\normalsize\bfseries\color{Ink} 择梦舟} \quad
+{\small\color{MutedGray} 独立研究者 \;\;$\cdot$\;\; \texttt{github.com/dreamfarer-space/chen-forced-three-lean4}}
+
+\vspace{3pt}
+\noindent
+{\footnotesize\color{MutedGray}
+\textbf{MSC 2020：} 主分类 11P32, 11N36；副分类 11L07, 11N35, 68V20。\quad
+\textbf{关键词：} 哥德巴赫问题，陈素数，例外集，线性筛，紧致 Cram\'er 模型，GRH，Lean~4。}
+
+\vspace{5pt}
+\begin{abstractbox}
+\noindent{\small\bfseries\color{OxfordNavy} 摘要.}\enspace
+{\small
+令 $\cC^*$ 表示\emph{强迫三因子陈素数}（forced-three Chen primes）的集合，即满足 $p > 3$、$9 \nmid (p+2)$
+且剥离至多一个因子 $3$ 后的余因子 $(p+2)/\gcd(3,p+2)$ 至多含有两个素因子（计重数）的素数 $p$。
+与经典陈素数受限于模 $6$ 同余类 $p \equiv 5 \pmod{6}$、从而两两之和仅覆盖 $n \equiv 4 \pmod{6}$ 不同，
+$\cC^*$ 在模 $18$ 下的容许剩余类集合 $R_{18} = \{1, 5, 11, 13, 17\}$ 满足
+$R_{18} + R_{18} \equiv 2\Z/18\Z$，完整覆盖模 $18$ 的全部九个偶数剩余类。
+
+在 Dirichlet $L$-函数的广义黎曼猜想（GRH）假设下，本文证明了 $\cC^*$ 中二元哥德巴赫例外集的幂节省上界：存在绝对常数 $C > 0$，使得对一切整数 $X \ge 2$，
+\[
+  \#\bigl\{\, n \in [4, X] \cap 2\Z : n \notin \cC^* + \cC^* \,\bigr\}
+  \;\le\; C\, X^{1 - 10^{-4}}.
+\]
+证明采用全显式、高度模块化的四段式架构：
+(i)~无条件建立模 $18$ Rosser Type-I/II 双线性条带与切换三素数权重 $S_2, S_3$ 在次弧 $\fm$ 上的一致色散界，分别省出 $X^{-52\cdot 10^{-6}}$ 与 $X^{-56\cdot 10^{-6}}$；
+(ii)~构造截断于 $Z_{\mathrm{cram}} = (2N)^{2\cdot 10^{-3}}$ 的两尺度紧致 Cram\'er 对模型 $\mu_{N,c}$，证明冰冻测试函数上的 $L^2$ 卷积转移定理（例外数至多 $N^{1-10^{-4}}$）；
+(iii)~在主弧 $\fM$ 上执行 GRH 相位冻结分块约化与非互素除数纤维估计，对全部陈氏切换项获得 $(2N)^{1 - 514\cdot 10^{-7}}$ 阶的一致 $L^\infty$ Fourier 逼近；
+(iv)~在筛法比值 $s_0 = 496/125 = 3.968$ 处完成显式线性筛余量核验，严格证明净主项余量至少为 $\frac{11}{10000} W_5(Y_{\mathrm{mid}}-1) > 0$。
+
+本文的全部推导已在 Lean~4.36 中独立完成机器形式化验证，涵盖 $18$ 个可读模块（原始源码 $6.465\,\mathrm{MiB}$；内核最小可达闭包 $4.515\,\mathrm{MiB}$、$4{,}928$ 条常量），全程 $0$ 个 \texttt{sorry}，在给定 GRH 接口下仅依赖标准三公理 \texttt{[propext, Classical.choice, Quot.sound]}。}
+\end{abstractbox}
+
+\vspace{2pt}
+\tableofcontents
+
+\clearpage
+
+% =============================================================================
+\section{引言与主定理}
+\label{sec:intro}
+% =============================================================================
+
+\subsection{研究背景与动机}
+研究不能表为两个素数（或两类带几乎素数平移的素数）之和的偶数例外集规模，是二元哥德巴赫猜想的核心推进方向之一。继陈景润~\cite{Chen1973} 证明充分大偶数均可表为 $n = p + P_2$（一个素数与一个至多两素因子合数之和）的里程碑工作之后，Montgomery 与 Vaughan~\cite{MontgomeryVaughan1975} 首次给出经典哥德巴赫例外集 $E(X) = \#\{n \le X : 2 \mid n,\ n \notin \mathbb{P} + \mathbb{P}\}$ 的无条件幂节省上界 $E(X) \ll X^{1-\delta}$，后续又通过显式零点密度与零点排斥方法不断改进（例如~\cite{Pintz2018}）。
+
+近期，Grimmelt 与 Ter\"av\"ainen~\cite{GrimmeltTeravainen2025} 研究了更为稀疏的\emph{双陈素数}二元加法问题，其中经典陈素数指满足 $\Omega(p+2) \le 2$ 的素数 $p$。他们证明：对 $X$ 以内所有满足 $n \equiv 4 \pmod{6}$ 的偶数，除去至多 $O(X^{1-\delta})$ 个例外外，均可表为两个陈素数之和。需要指出，同余条件 $n \equiv 4 \pmod{6}$ 对经典陈素数具有算术必然性：凡满足 $p > 3$ 且 $p \equiv 1 \pmod{6}$ 的素数必有 $3 \mid (p+2)$，若同时要求 $\Omega(p+2) \le 2$，便会强迫 $(p+2)/3$ 为素数——这一孪生素数型障碍的难度与二元哥德巴赫猜想本身相当。
+
+为消除这一同余限制、同时覆盖\emph{全部}偶数剩余类，自然的做法是在 $3 \mid (p+2)$ 时允许剥去恰好一个被同余类强迫出现的因子 $3$，同时排除 $9 \mid (p+2)$ 以保持素数 $3$ 处的局部密度非退化。
+
+\begin{definition}[强迫三因子陈素数]
+\label{def:chenstar}
+称自然数 $p \in \N$ 为\emph{强迫三因子陈素数}，记作 $p \in \cC^*$，若满足
+\begin{equation}
+\label{eq:chenstar}
+  p > 3, \qquad p \text{ 为素数}, \qquad 9 \nmid (p+2), \qquad
+  \Omega\!\left(\frac{p+2}{\gcd(3,\,p+2)}\right) \le 2,
+\end{equation}
+其中 $\Omega(m)$ 表示 $m$ 的素因子总个数（计重数）。
+\end{definition}
+
+容易看出，对素数 $p > 3$，条件 $9 \nmid (p+2)$ 当且仅当 $p \bmod 18$ 落入五元既约剩余类集合
+\begin{equation}
+\label{eq:R18}
+  R_{18} \coloneqq \{1, 5, 11, 13, 17\} \subset (\Z/18\Z)^\times.
+\end{equation}
+事实上，$(\Z/18\Z)^\times = \{1, 5, 7, 11, 13, 17\}$ 中唯一被排除的剩余类是 $p \equiv 7 \pmod{18}$（此时 $p+2 \equiv 9 \equiv 0 \pmod{9}$）。对任意 $c \in R_{18}$，记 $s(c) = 3$（当 $c \in \{1, 13\}$）或 $s(c) = 1$（当 $c \in \{5, 11, 17\}$），则凡 $p \equiv c \pmod{18}$ 必自动满足 $\gcd\bigl((p+2)/s(c), 6\bigr) = 1$。更重要的是，和集 $R_{18} + R_{18} \pmod{18}$ 通过第~\ref{sec:mod18} 节给出的九组显式配对完整覆盖了模 $18$ 的全部偶数剩余类。
+
+\subsection{主定理陈述}
+全文记 $\mathrm{GRH}$ 为 Dirichlet $L$-函数的广义黎曼猜想：对任意模 $q \ge 1$、任意 Dirichlet 特征 $\chi \pmod{q}$ 以及 $L(s, \chi)$ 位于临界带 $0 < \operatorname{Re}(\rho) < 1$ 内的任意零点 $\rho \in \C$，均有 $\operatorname{Re}(\rho) = \frac{1}{2}$。本文的主结果如下。
+
+\begin{keyresult}
+\begin{theorem}[主定理]
+\label{thm:main}
+假设所有 Dirichlet $L$-函数的 $\mathrm{GRH}$ 成立。则存在常数 $C > 0$，使得对一切整数 $X \ge 2$，
+\begin{equation}
+\label{eq:main_full}
+  \#\bigl\{\, n \in [4, X] \cap 2\Z :
+    \neg\,\exists\, p,q \in \cC^* \text{ 使 } p + q = n \,\bigr\}
+  \;\le\; C\, X^{1 - 10^{-4}}.
+\end{equation}
+等价地，在左半区间 $[4, \lfloor X/2 \rfloor]$ 上，存在常数 $C' > 0$ 使得对一切 $X \ge 2$（此即 Lean~4 模块 \texttt{\small Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf} 形式化的精确命题），
+\begin{equation}
+\label{eq:main_half}
+  \#\left\{\, n \in [4, \lfloor X/2 \rfloor] \cap 2\Z :
+    \neg\,\exists\, p \in \{0,\dots,n\} \text{ 使 } p \in \cC^* \text{ 且 } n - p \in \cC^* \,\right\}
+  \;\le\; C'\, X^{1 - 10^{-4}}.
+\end{equation}
+\end{theorem}
+\end{keyresult}
+
+\begin{remark}[式 \eqref{eq:main_full} 与式 \eqref{eq:main_half} 的等价性]
+显然 \eqref{eq:main_full} 以 $C' = C$ 推出 \eqref{eq:main_half}；反之，在 \eqref{eq:main_half} 中以 $2X$ 代换 $X$，即以 $C = 2^{1 - 10^{-4}} C'$ 推出 \eqref{eq:main_full}。因此左半区间命题与全区间主定理在分析强度上完全等价。
+\end{remark}
+
+\begin{remark}[GRH 的精确作用范围与机器验证]
+在本文的整个证明中，$\mathrm{GRH}$ 仅在唯一一处被使用：用于在主弧 $\fM(X)$（模 $q_0 \le \lceil X^{17/10000} \rceil$）上提供经典的等差数列素数平方根误差估计
+\begin{equation}
+\label{eq:grh_prog}
+  \left|\sum_{\substack{k \le X \\ k \equiv a \pmod{q}}} \Lambda(k) - \frac{X}{\varphi(q)}\right|
+  \;\le\; C_{\mathrm{GRH}} \sqrt{X}\, \log^2(2qX)
+  \qquad (q \ge 1,\ \gcd(a,q) = 1,\ X \ge 2).
+\end{equation}
+其余所有次弧双线性估计（第~\ref{sec:minor} 节）、紧致 Cram\'er 转移定理（第~\ref{sec:cramer} 节）、线性筛余量不等式（第~\ref{sec:margin} 节）与二进拼接（第~\ref{sec:chaining} 节）均为完全无条件结果。在配套 Lean~4 形式化（第~\ref{sec:lean} 节）中，这一唯一依赖被封装在结构 \texttt{ChenGrhInputs} 内，并经由 \texttt{goldbach-proofs} 生态锁定的 \texttt{GrhProgressionError} 模块实例化。
+\end{remark}
+
+\subsection{方法概览与核心技术贡献}
+将 Green~\cite{Green2005} 与 Grimmelt--Ter\"av\"ainen~\cite{GrimmeltTeravainen2025} 的紧致模型转移思想拓展为模 $18$ 全剩余类上的显式、可机检证明，关键在于协同攻克以下四个紧密耦合的技术环节：
+
+\begin{enumerate}[leftmargin=2em,itemsep=0.35em]
+\item \emph{次弧上的模 $18$ 双线性色散（模块~A1）。}
+  针对满足 $p \equiv c \pmod{18}$（$c \in R_{18}$）的 Rosser--Brun 筛化素数指数和，我们在次弧 $\fm(X)$ 上联合使用 Vaughan 恒等式~\cite{Vaughan1977}、Cauchy--Schwarz 色散与解析大筛法~\cite{IwaniecKowalski2004}，分 \emph{Case~A}、\emph{Case~A$(-2)$} 与 \emph{Case~B2} 三类同余体制把分布水平推至 $D_{\mathrm{ros}} = \lfloor (2X)^{0.496} \rfloor$，并同步处理切换三素数权重 $S_2$ 与 $S_3$。
+\item \emph{两尺度紧致 Cram\'er 模型与冰冻测试转移（模块~A2）。}
+  为避免在卷积内部直接操作粗糙度高达 $z_{\mathrm{chen}} = (2N)^{1/8}$ 的权重，我们在 $Z_{\mathrm{cram}} = (2N)^{2\cdot 10^{-3}}$ 与 $Y_{\mathrm{cram}} = (2N)^{8\cdot 10^{-5}}$ 处构造细/粗两层紧致 Cram\'er 对模型 $\mu_{N,c}, \tilde{\mu}_{N,c}$，借助预筛中段素数 Fourier 界与分块 Brun 上界筛证明：对任意受控测试函数 $0 \le h \le K \mu_{N,c_2}$，两者的盒卷积在除去至多 $N^{1-10^{-4}}$ 个例外后偏差不超过 $10^{-10}(K+1) N \fS_5(m)$。
+\item \emph{主弧 GRH 相位冻结与 Stage-2 Fourier 闭环（模块~A3）。}
+  对主弧 $\alpha = a/q_0 + \beta$（$q_0 \le Q_{\mathrm{arc}}$），将二进窗口 $I_N = (L_{\mathrm{cut}}(N), 2N]$ 划分为相位冻结子块，显式控制非互素除数纤维 $(d, q_0) > 1$ 的欧拉倒数和，并将主/次弧拼合为全部陈氏切换分量（$A_1, G_2, M_3$ 及尾项）的 $(2N)^{1 - 514\cdot 10^{-7}}$ 一致 $L^\infty$ Fourier 逼近。
+\item \emph{精密线性筛净余量认证（模块~A4）。}
+  在筛水平 $z_{\mathrm{chen}} = (2N)^{1/8}$ 与 Rosser 分布水平 $D_{\mathrm{ros}} = (2N)^{0.496}$（比值 $s_0 = 496/125 = 3.968$）处，陈氏切换下界 $A_1 - \frac{1}{2}A_2 - \frac{1}{2}M_3$ 仅余约 $+0.00125\,W_5(Y_{\mathrm{mid}}-1)$ 的极窄正余量。本文显式核验全部欧拉乘积修正、Mertens 比值与 $M_3$ 三重积分上界（$0.3632 + 0.0045 = 0.3677$），严格证得下界 $\frac{11}{10000}\,W_5(Y_{\mathrm{mid}}-1) > 0$，足以压倒全部卷积与平方因子误差。
+\end{enumerate}
+
+\newpage
+% =============================================================================
+\section{记号、模 $18$ 算术与多尺度参数体系}
+\label{sec:notation}
+% =============================================================================
+
+\subsection{基本解析记号}
+对 $t \in \R$ 记 $\e{t} \coloneqq \exp(2\pi i t)$。对有限集 $I \subset \N$ 及实值函数 $f, g \colon \N \to \R$，定义实权 Fourier 变换 $\cF_I(f)(\theta) = \widehat{f}_I(\theta)$ 与限制盒卷积如下：
+\begin{equation}
+\label{eq:fourier_boxconv}
+  \cF_I(f)(\theta) \coloneqq \sum_{a \in I} f(a)\,\e{\theta a},
+  \qquad
+  (f *_{I} g)(n) \coloneqq \sum_{\substack{a \in I \\ a < n,\; n - a \in I}} f(a)\, g(n - a).
+\end{equation}
+对 $Z \in \N$，记 $\mathcal{P}_5(Z) \coloneqq \{ p \in [5, Z] : p \text{ 为素数} \}$。定义 Mertens 归一化因子与 $5$-粗糙 Cram\'er 局部密度：
+\begin{equation}
+\label{eq:cramer5}
+  W_5(Z) \coloneqq \prod_{p \in \mathcal{P}_5(Z)} \left(1 - \frac{1}{p}\right)^{-1},
+  \qquad
+  \nu_Z(n) \coloneqq
+  \begin{cases}
+    W_5(Z) & \text{若对一切 } p \in \mathcal{P}_5(Z) \text{ 有 } p \nmid n,\\
+    0 & \text{否则.}
+  \end{cases}
+\end{equation}
+对任意整数 $m \ge 1$，记 $\mathcal{Q}_5(m)$ 为整除 $m(m+2)(m+4)$ 的所有素数 $p \ge 5$ 组成的集合，定义 $5$-粗糙奇异级数权重
+\begin{equation}
+\label{eq:singSeries5}
+  \fS_5(m) \coloneqq \prod_{p \in \mathcal{Q}_5(m)}
+  \begin{cases}
+    \dfrac{p-2}{p-4} & \text{若 } p \mid (m+2),\\[0.6em]
+    \dfrac{p-3}{p-4} & \text{若 } p \nmid (m+2).
+  \end{cases}
+\end{equation}
+由于对每个 $p \ge 5$ 式 \eqref{eq:singSeries5} 中的每个乘积因子均严格大于 $1$，故对一切 $m \in \N$ 无条件有 $\fS_5(m) \ge 1$。
+
+\subsection{模 $18$ 剩余类与偶数全覆盖}
+\label{sec:mod18}
+回顾式 \eqref{eq:R18} 中的 $R_{18} = \{1, 5, 11, 13, 17\}$，并定义强迫三因子剥离系数
+\[
+  s(c) \coloneqq
+  \begin{cases}
+    3 & \text{若 } c \equiv 1 \pmod{3}\ \text{（即 } c \in \{1, 13\}\text{）},\\
+    1 & \text{若 } c \equiv 2 \pmod{3}\ \text{（即 } c \in \{5, 11, 17\}\text{）}.
+  \end{cases}
+\]
+
+\begin{lemma}[模 $18$ 算术与全偶数覆盖]
+\label{lem:mod18}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item 对任意 $c \in R_{18}$ 及满足 $p \equiv c \pmod{18}$ 的自然数 $p$，恒有 $9 \nmid (p+2)$、$\gcd(3, p+2) = s(c)$，以及 $\gcd\bigl((p+2)/s(c),\, 6\bigr) = 1$。
+\item 模 $18$ 的全部九个偶数剩余类 $2r \pmod{18}$（$0 \le r \le 8$）均存在显式表法 $2r \equiv c_1 + c_2 \pmod{18}$（$c_1, c_2 \in R_{18}$）：
+  \begin{center}
+  \renewcommand{\arraystretch}{1.22}
+  \small
+  \begin{tabular}{@{}c|ccccccccc@{}}
+    \toprule
+    \rowcolor{TableHead}
+    $2r \bmod 18$ & $0$ & $2$ & $4$ & $6$ & $8$ & $10$ & $12$ & $14$ & $16$ \\
+    \midrule
+    $(c_1, c_2) \in R_{18}^2$ & $(1,17)$ & $(1,1)$ & $(11,11)$ & $(1,5)$ & $(13,13)$ & $(5,5)$ & $(1,11)$ & $(1,13)$ & $(5,11)$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+对 $R_{18}$ 中五个元素逐一验算即得 (i)：由于 $c$ 为奇数，$p+2$ 必为奇数；当 $c \in \{1, 13\}$ 时 $c + 2 \in \{3, 15\}$ 被 $3$ 整除而不被 $9$ 整除，故 $(p+2)/3$ 与 $6$ 互素；当 $c \in \{5, 11, 17\}$ 时 $3 \nmid (c+2)$，故 $\gcd(p+2, 6) = 1$。对表中九组数对直接做模 $18$ 加法即证 (ii)。
+\end{proof}
+
+\subsection{多尺度参数层级与主/次弧分解}
+对二进尺度 $N \in \N$（记上端 $x \coloneqq 2N$），固定活跃求和窗口
+\begin{equation}
+\label{eq:winI}
+  L_{\mathrm{cut}}(N) \coloneqq \lfloor (2N)^{99/100} \rfloor,
+  \qquad
+  I_N \coloneqq (L_{\mathrm{cut}}(N),\, 2N] \cap \N.
+\end{equation}
+在尺度 $X$ 处取主弧分母与宽度阈值
+\begin{equation}
+\label{eq:major_arcs}
+  Q_{\mathrm{arc}}(X) \coloneqq \lceil X^{17/10000} \rceil,
+  \qquad
+  Q_{\mathrm{width}}(X) \coloneqq \lceil X^{17/10000} \rceil,
+\end{equation}
+从而将圆周 $\T = \R/\Z$ 划分为主弧 $\fM(X)$ 与次弧 $\fm(X)$：
+\begin{equation}
+\label{eq:IsMajorArc}
+  \fM(X) \coloneqq
+  \bigcup_{1 \le q_0 \le Q_{\mathrm{arc}}(X)}
+  \bigcup_{\substack{a \in \Z \\ \gcd(a,q_0)=1}}
+  \left\{ \alpha \in \R :
+    \left|\alpha - \frac{a}{q_0}\right| \le \frac{Q_{\mathrm{width}}(X)}{q_0 X}
+  \right\},
+  \qquad
+  \fm(X) \coloneqq \R \setminus \fM(X).
+\end{equation}
+全证明的所有筛截断、双线性区间与幂节省指数均锚定于 $x = 2N$ 的显式幂次（参见图~\ref{fig:scales} 与附录~\ref{app:params} 表~\ref{tab:params}）。核心参数尺度如下：
+\begin{align*}
+  P_1(x) &= \lceil x^{1/10^5} \rceil, &
+  Y_{\mathrm{mid}}(N) &= \lceil x^{55/10^6} \rceil, &
+  Y_{\mathrm{cram}}(N) &= \lceil x^{8/10^5} \rceil, \\
+  D_b(x) &= \lfloor x^{1/2000} \rfloor, &
+  Z_{\mathrm{cram}}(N) &= \lceil x^{20/10^4} \rceil, &
+  z_{\mathrm{chen}}(N) &= \lceil x^{1/8} \rceil, \\
+  w_{M_3}(x) &= \lceil D_{\mathrm{ros}}(x)^{2/3} \rceil, &
+  D'_{M_3}(N) &= \lfloor x^{490/1000} \rfloor, &
+  D_{\mathrm{ros}}(x) &= \lfloor x^{496/1000} \rfloor.
+\end{align*}
+特别地，线性筛比值固定为
+\begin{equation}
+\label{eq:s0}
+  s_0 \coloneqq \frac{496}{125} = 3.968,
+\end{equation}
+略低于经典 $s = 4$ 临界值，使 Rosser 分布水平 $D_{\mathrm{ros}} = x^{0.496}$ 相对 $x^{1/2}$ 保留显式的 $x^{-0.004}$ 缓冲空间，用于吸收次弧色散与非互素除数纤维误差。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_parameter_scales.pdf}
+  \caption{全证明的多尺度指数谱。
+    \emph{上图：} 宏观指数 $\theta = \log_{2N}(\cdot)$，标示紧致 Cram\'er 截断 $Z_{\mathrm{cram}}$、线性筛与 Vaughan 双线性带 $[z_{\mathrm{chen}}, D_{\mathrm{ros}}]$（$s_0 = 3.968$）以及二进活跃窗口 $[L_{\mathrm{cut}}, 2N]$。
+    \emph{下图：} 微观区间 $[10^{-5}, 3\times 10^{-3}]$ 的对数缩放视图，清晰呈现各小素数截断 $P_1 < Y_{\mathrm{mid}} < Y_{\mathrm{cram}} < D_b < Q_{\mathrm{arc}} < Z_{\mathrm{cram}}$ 与幂节省指数 $\delta_{\mathrm{St2}} = 5.14\times 10^{-5}$、$\delta_{\mathrm{exc}} = 10^{-4}$ 之间的严格分层。}
+  \label{fig:scales}
+\end{figure}
+
+% =============================================================================
+\section{全局架构与模块化证明蓝图}
+\label{sec:blueprint}
+% =============================================================================
+
+为了将解析数论输入（GRH 等差数列误差与无条件次弧色散）同组合--Fourier 转移引擎彻底解耦，整套证明被组织为四大模块（\textbf{A1}--\textbf{A4}），模块间通过两个显式参数接口交互：
+\begin{itemize}[leftmargin=2em,itemsep=0.25em]
+\item \texttt{ChenGrhInputs}：封装 GRH 的 von~Mangoldt 等差数列界 \eqref{eq:grh_prog}、$s_0 = 3.968$ 处的线性筛下界密度不等式，以及切换权重 $S_2, S_3$ 的无条件次弧界（定理~\ref{thm:minor_switched}）。
+\item \texttt{Step4ExtraInputs}：封装参数化 Rosser--Brun 筛化素数次弧界（定理~\ref{thm:minor_sieved}）、模 $18$ Case~A$(-2)$ 双线性次弧界，以及水平为 $D_b$ 的几何分块 Brun 上界筛容许性界。
+\end{itemize}
+图~\ref{fig:arch} 展示了四块依赖有向无环图（DAG）及其对应的 Lean~4 形式化体量。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_proof_architecture.pdf}
+  \caption{全局证明架构与四大模块依赖 DAG。模块~\textbf{A1}--\textbf{A3} 分别隔离无条件次弧色散、紧致 Cram\'er 转移与 Stage-2 GRH Fourier 逼近；模块~\textbf{A4} 实例化解析接口、认证严格为正的线性筛净余量，并对模 $18$ 全部九个偶剩余类完成二进拼接。}
+  \label{fig:arch}
+\end{figure}
+
+模块~\textbf{A4} 的核心枢纽是如下定剩余类二进例外集定理：
+
+\begin{keyresult}
+\begin{theorem}[定剩余类二进例外集界]
+\label{thm:dyadic_fixed}
+假设 $\mathrm{GRH}$ 成立。对任意数对 $(c_1, c_2) \in R_{18} \times R_{18}$，存在常数 $C(c_1, c_2) > 0$ 与 $N_0(c_1, c_2) \in \N$，使得对一切 $N \ge N_0(c_1, c_2)$，
+\begin{equation}
+\label{eq:dyadic_fixed}
+  \#\left\{\, m \in (N, 2N] :
+  \begin{aligned}
+    &m \equiv c_1 + c_2 \pmod{18},\\
+    &\neg\,\exists\, p \in I_N \text{ 使 } p \in \cC^* \text{ 且 } m - p \in \cC^*
+  \end{aligned}
+  \,\right\}
+  \;\le\; C(c_1, c_2)\, N^{1 - 10^{-4}}.
+\end{equation}
+\end{theorem}
+\end{keyresult}
+
+下文按逻辑顺序依次完成四大模块：第~\ref{sec:minor} 节建立模块~\textbf{A1} 的无条件次弧界；第~\ref{sec:cramer} 节构造紧致 Cram\'er 模型并证明冰冻测试转移（模块~\textbf{A2}）；第~\ref{sec:fourier} 节完成 GRH 主弧约化与 Stage~1--2 的 $L^\infty$ Fourier 逼近（模块~\textbf{A2}--\textbf{A3}）；第~\ref{sec:margin} 节证明精密线性筛净余量与中段 Brun 误差界；第~\ref{sec:chaining} 节完成定理~\ref{thm:dyadic_fixed} 与主定理~\ref{thm:main} 的收口证明。
+
+% =============================================================================
+\section{无条件次弧色散与 Rosser Type-I/II 双线性界}
+\label{sec:minor}
+% =============================================================================
+
+本节全部估计均完全无条件（不依赖 $\mathrm{GRH}$），用于对陈氏切换展开中涉及素数 $p \equiv c \pmod{18}$ 的全部指数和在次弧 $\fm(X)$ 上提供一致幂节省界。
+
+\subsection{Dirichlet 逼近与 Vaughan 截断参数}
+由 Dirichlet 逼近定理，对任意 $\alpha \in \fm(X)$（设 $1 \le Q_{\mathrm{width}}(X) \le X$），存在 $q_0 \in \N$ 与 $a \in \Z$ 满足 $\gcd(a, q_0) = 1$ 及
+\begin{equation}
+\label{eq:dirichlet_minor}
+  Q_{\mathrm{arc}}(X) < q_0 \le \frac{X}{Q_{\mathrm{width}}(X)},
+  \qquad
+  \left|\alpha - \frac{a}{q_0}\right| \le \min\!\left(\frac{1}{q_0^2},\; \frac{Q_{\mathrm{width}}(X)}{q_0 X}\right).
+\end{equation}
+为将素数及筛化素数指数和拆分为 Type-I 与 Type-II 双线性形式，我们在尺度 $x = 2X$ 处取两组 Vaughan 截断~\cite{Vaughan1977}：
+\[
+  U_{\mathrm{v}}(X) = \lceil x^{24/100} \rceil, \quad
+  A_I(X) = \lfloor x^{494/1000} \rfloor, \quad
+  U_{\mathrm{v2}}(X) = \lceil x^{12/100} \rceil, \quad
+  V_{\mathrm{v2}}(X) = \lceil x^{18/100} \rceil.
+\]
+
+\subsection{Rosser--Brun 加权素数次弧界}
+设 $P_1 \ge 5$，$D_{\mathrm{ros}} > 0$，$D_b > 0$，$B_{\mathrm{set}}$ 为由 $[5, P_1)$ 中素数生成的 Brun 除数集（$1 \le d_b \le D_b$），权重满足 $|w_b(d_b)| \le 1$。设 $\mathcal{P}'$ 为 $p \ge P_1$ 的有限素数集，配备满足 $\operatorname{cap}(p_1)\cdot p_1 \le D_{\mathrm{ros}}$（未分离首素因子时 $\operatorname{cap}(1) \le D_{\mathrm{ros}}$）的 Rosser 停止容量及子集基数上界 $|s| \le K_{\max}$。记 $\lambda_{\mathrm{ros}}(m)$ 为作用于 $m = q+2$ 的组合 Rosser--Brun 筛权。
+
+\begin{theorem}[筛化素数次弧界；模块~A1]
+\label{thm:minor_sieved}
+对任意固定 $K_{\max} \in \N$，存在 $X_0(K_{\max})$，使得对一切 $X \ge X_0(K_{\max})$、一切 $\alpha \in \fm(X)$、一切 $c \in R_{18}$、一切子区间 $L_{\mathrm{cut}}(X) \le L \le U \le 2X$，以及满足
+\[
+  D_{\mathrm{ros}} \le 2(2X)^{496/1000}, \qquad D_b \le (2X)^{16/10000}
+\]
+的任意容许 Rosser--Brun 权重 $\lambda_{\mathrm{ros}}$，均有一致次弧估计
+\begin{equation}
+\label{eq:minor_sieved}
+  \left|\sum_{\substack{L < q \le U \\ q \text{ 素数},\; q \equiv c \pmod{18}}}
+    \lambda_{\mathrm{ros}}(q + 2)\, \e{\alpha q}\right|
+  \;\le\; X^{1 - 52/10^6}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[证明结构]
+将 $\lambda_{\mathrm{ros}}(q+2)$ 展开为除数 $d = d_b \cdot p_1 \cdot \prod_{p \in s} p \le D_b D_{\mathrm{ros}} \le 2(2X)^{0.4976}$ 上的求和，利用正交性与 Vaughan 恒等式解耦同余条件 $q \equiv c \pmod{18}$ 与 $d \mid (q+2)$。
+\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
+\item \emph{良可分解 Type-I/II 切分。} Rosser 容量条件 $\bigl(\prod_{j \le i} p_j\bigr) p_i^2 < \operatorname{cap}(p_1)$ 保证了 Iwaniec 良可分解性~\cite{Iwaniec1980,FriedlanderIwaniec2010}：每当 $d$ 较大时，均可分解为 $d = d_1 d_2$ 使 $(d_1, d_2)$ 落入避开 \eqref{eq:dirichlet_minor} 端点的 Type-II 双线性条带（图~\ref{fig:circle}(b)）。
+\item \emph{Type-I 线性指数和。} 当互补变量在模 $\operatorname{lcm}(18, d)$ 等差数列上自由变动时，直接对等比级数求和并结合 \eqref{eq:dirichlet_minor} 与除数函数界，获得至少 $Q_{\mathrm{arc}}^{-1/2} X^{\eps} \ll X^{-8\cdot 10^{-4}}$ 的节省。
+\item \emph{模 $18$ Type-II 双线性色散。} 对外层变量施用 Cauchy--Schwarz 不等式，再利用 \eqref{eq:dirichlet_minor} 与解析大筛法~\cite{IwaniecKowalski2004} 控制差变量指数和，即可一致界定全部二进 $(M, N')$-块。因平移项 $q+2$ 使 $d \mid (q+2)$ 与相位 $\e{\alpha q} = \e{-2\alpha}\e{\alpha(q+2)}$ 耦合，我们对 \emph{Case~A}、\emph{Case~A$(-2)$} 与 \emph{Case~B2} 三类剩余情形分别处理以保持模 $18$ 正交性。对 $O(\log^{O(1)} X)$ 个二进块求和即得节省指数 $52 \times 10^{-6}$ 的 \eqref{eq:minor_sieved}。 \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{切换三素因子权重 $S_2$ 与 $S_3$}
+在陈氏切换步骤中，对三素数乘积 $p_1 p_2 p_3 = (q+2)/s(c)$（$z_{\mathrm{chen}} \le p_1 \le p_2 \le w_{M_3}$）应用上界筛，互换素数变量 $q$ 与切换乘积 $q + 2 = s(c)p_1 p_2 p_3$ 的角色，由此产生两个关于 $p \in (L, U]$ 的双/三线性指数和 $S_2$ 与 $S_3$，其权重为 Rosser 上界与 Brun--Hooley 上界筛权之积，所选 Brun 除数满足 $d_b \le C_{\mathrm{fin}} P_1^{34}$。
+
+\begin{theorem}[切换权重 $S_2, S_3$ 次弧界；模块~A1]
+\label{thm:minor_switched}
+存在常数 $K_0 \ge 100$ 与 $C_{\mathrm{fin}} > 0$，使得对一切充分大的 $X$、$[5, P_1(2X))$ 中素数的任意容许 Brun--Hooley 划分 $\mathcal{P}$（所选乘积不超过 $C_{\mathrm{fin}} P_1(2X)^{34}$）、任意 $c \in R_{18}$、任意 $L_{\mathrm{cut}}(X) \le L \le U \le 2X$ 以及任意 $\alpha \in \fm(X)$，均有
+\begin{equation}
+\label{eq:minor_switched}
+  \bigl|S_2(X, L, U, c; \alpha)\bigr| \;\le\; X^{1 - 56/10^6},
+  \qquad
+  \bigl|S_3(X, L, U, c; \alpha)\bigr| \;\le\; X^{1 - 56/10^6}.
+\end{equation}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_circle_bilinear.pdf}
+  \caption{(a)~在分母尺度 $Q_{\mathrm{arc}} = X^{17/10000}$ 处的圆法主/次弧分解，以及模块~\textbf{A1}（$\delta = 52\times 10^{-6}, 56\times 10^{-6}$）与 Stage-2 转移（$\delta = 51.4\times 10^{-6}$）的一致幂节省下界。
+    (b)~$(\log_{2X} d,\, \log_{2X} p_1)$ 平面上的 Type-I 线性区域（$d \le (2X)^{0.494}$）、Rosser Type-II 条带（$d\cdot p_1 \le (2X)^{0.496}$）与 $M_3$ 三素数切换支撑域（$z_{\mathrm{chen}} \le p_1 \le p_2 \le w_{M_3}$）。}
+  \label{fig:circle}
+\end{figure}
+
+\subsection{粗糙平移的非平方自由误差控制}
+由线性筛下界 $W_{\mathrm{chen}}$ 过渡到真实强迫三因子陈素数指示权重 $F_{\mathrm{chen}}$ 时，必须排除 $z$-粗糙但非平方自由的整数 $m = (q+2)/s(c) \le 2X$。由于 $m$ 的所有素因子均不小于 $z = z_{\mathrm{chen}}(X) = \lceil (2X)^{1/8} \rceil$，任何非平方自由的 $m$ 必被某个素数 $p \ge z$ 的平方 $p^2$ 整除。
+
+\begin{lemma}[粗糙非平方自由数计数]
+\label{lem:sqerr}
+对一切 $M \ge z \ge 2$，
+\[
+  \#\bigl\{\, m \in [1, M] : (p \mid m \implies p \ge z) \text{ 且 } \mu^2(m) = 0 \,\bigr\}
+  \;\le\; \sum_{n=z}^{M} \frac{M}{n^2}
+  \;\le\; \frac{M}{z - 1}.
+\]
+从而在窗口 $I_X = (L_{\mathrm{cut}}(X), 2X]$ 上，非平方自由误差指示函数 $\mathrm{sqErrInd}_R$ 满足一致 $L^\infty$ Fourier 界 $\|\cF_{I_X}(\mathrm{sqErrInd}_R)\|_{L^\infty(\T)} \le 4(2X)^{7/8}$。
+\end{lemma}
+
+\begin{proof}
+对素数 $p \in [z, M]$ 取并集上界 $\lfloor M/p^2 \rfloor \le M/p^2$，并利用 $n \ge 2$ 时的裂项不等式 $\frac{1}{n^2} \le \frac{1}{n-1} - \frac{1}{n}$ 即得第一式。代入 $M = 2X$ 与 $z = \lceil (2X)^{1/8} \rceil$ 得 $M/(z-1) \le 4(2X)^{7/8}$，再由三角不等式以 $\ell^1$ 范数控制指数和即毕。
+\end{proof}
+
+% =============================================================================
+\section{紧致 Cram\'er 模型与冰冻测试上的稠密转移}
+\label{sec:cramer}
+% =============================================================================
+
+为将稀疏的强迫三因子陈素数权重与光滑正密度模型作比较、同时不损失例外集的幂节省指数，我们在 $I_N \cap \{p \equiv c \pmod{18}\}$ 上构造两尺度紧致 Cram\'er 模型。
+
+\begin{definition}[紧致 Cram\'er 对模型与归一化陈素数权重]
+\label{def:pairModel}
+对 $N \in \N$ 与 $c \in R_{18}$，回顾 $Y_{\mathrm{cram}}(N) = \lceil (2N)^{8/10^5} \rceil$ 与 $Z_{\mathrm{cram}}(N) = \lceil (2N)^{20/10^4} \rceil$。在 $I_N$ 上分别定义细尺度与粗尺度紧致 Cram\'er 对模型：
+\begin{align}
+  \mu_{N,c}(p) &\coloneqq 3\,\nu_{Z_{\mathrm{cram}}(N)}(p)\,\nu_{Z_{\mathrm{cram}}(N)}(p+2)\,
+    \1_{p \in I_N,\; p \equiv c \pmod{18}}, \label{eq:pairModel}\\
+  \tilde{\mu}_{N,c}(p) &\coloneqq 3\,\nu_{Y_{\mathrm{cram}}(N)}(p)\,\nu_{Y_{\mathrm{cram}}(N)}(p+2)\,
+    \1_{p \in I_N,\; p \equiv c \pmod{18}}. \label{eq:smallPairModel}
+\end{align}
+相应地，定义归一化强迫三因子陈素数权重：
+\begin{equation}
+\label{eq:F_chen}
+  F_{\mathrm{chen}}(N, c, p) \coloneqq
+  \begin{cases}
+    \log(2N)\, W_5(z_{\mathrm{chen}}(N) - 1) & \text{若 } p \in I_N,\ p \equiv c \pmod{18},\ p \in \cC^*,\\
+    & \quad\text{且对一切 } q \in \mathcal{P}_5(Z_{\mathrm{cram}}(N)) \text{ 有 } q \nmid (p+2),\\
+    0 & \text{否则.}
+  \end{cases}
+\end{equation}
+\end{definition}
+
+式 \eqref{eq:pairModel}--\eqref{eq:smallPairModel} 中的系数 $3$ 精确对应素数 $3$ 与模 $18$ 的奇偶归一化因子，而 $\nu_Z(p)\nu_Z(p+2)$ 同时施加了 $p$ 与 $p+2$ 直至 $Z$ 的 $5$-粗糙条件。由于 $Y_{\mathrm{cram}}(N)$ 远小于 $N^{10^{-4}}$，粗模型 $\tilde{\mu}_{N,c}$ 具备初等的主弧卷积下界（正比于 $N \fS_5(m)$）。连接细模型 $\mu_{N,c}$ 与粗模型 $\tilde{\mu}_{N,c}$ 的桥梁是下述冰冻测试转移定理。
+
+\begin{theorem}[冰冻测试上的紧致 Cram\'er 转移；模块~A2]
+\label{thm:cramer_frozen}
+对一切充分大的 $N \in \N$、任意 $c_1, c_2 \in R_{18}$、任意 $K \ge 0$ 及满足
+\[
+  0 \le h(b) \le K\,\mu_{N, c_2}(b) \qquad (\forall\, b \in I_N)
+\]
+的任意测试函数 $h \colon \N \to \R$，存在基数不超过 $|E| \le N^{1 - 10^{-4}}$ 的例外集 $E \subseteq (N, 2N]$，使得对一切 $m \in (N, 2N] \setminus E$ 且 $m \equiv c_1 + c_2 \pmod{18}$，
+\begin{equation}
+\label{eq:cramer_frozen}
+  \bigl|(\mu_{N,c_1} *_{I_N} h)(m) - (\tilde{\mu}_{N,c_1} *_{I_N} h)(m)\bigr|
+  \;\le\; 10^{-10}(K + 1)\, N\, \fS_5(m).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[证明概要]
+记 $\Delta_N \coloneqq \mu_{N, c_1} - \tilde{\mu}_{N, c_1}$。由圆周 $\T$ 上的 Parseval 恒等式，
+\begin{equation}
+\label{eq:parseval_cramer}
+  \sum_{m \in (N, 2N]} \bigl|(\Delta_N *_{I_N} h)(m)\bigr|^2
+  \;=\; \int_0^1 \bigl|\cF_{I_N}(\Delta_N)(\theta)\bigr|^2 \bigl|\cF_{I_N}(h)(\theta)\bigr|^2 \, d\theta
+  \;\le\; \|\cF_{I_N}(\Delta_N)\|_{L^\infty(\T)}^2 \sum_{b \in I_N} h(b)^2.
+\end{equation}
+为界定 $\|\cF_{I_N}(\Delta_N)\|_{L^\infty(\T)}$，我们在素数区间 $(Y_{\mathrm{cram}}(N), Z_{\mathrm{cram}}(N)]$ 上插入几何分块 Brun 上界筛（形式化为 \nolinkurl{exists_blockBrun5_eventually}）。由于分块 Brun 筛的全部除数满足 $d \le Z_{\mathrm{cram}}(N)^{O(1)} \ll N^{0.02}$，结合预筛中段素数 Fourier 界（\nolinkurl{presieved_middle_fourier_bound}）即可在考虑 Mertens 因子 $W_5(Z_{\mathrm{cram}})^4 \ll (\log N)^4$ 后仍获得严格优于 $N^{-10^{-4}/2}$ 的一致幂节省。另一方面，$0 \le h \le K \mu_{N, c_2}$ 蕴含 $\sum_{b \in I_N} h(b)^2 \ll K^2 N (\log N)^4$。对 \eqref{eq:parseval_cramer} 施用 Markov 不等式（并利用 $\fS_5(m) \ge 1$），当 $N$ 充分大时即得
+\[
+  |E| \;\le\; \frac{\|\cF_{I_N}(\Delta_N)\|_{L^\infty}^2 \sum_{b \in I_N} h(b)^2}
+                    {10^{-20}(K+1)^2 N^2}
+  \;\le\; N^{1 - 10^{-4}}. \qedhere
+\]
+\end{proof}
+
+% =============================================================================
+\section{GRH 主弧约化与 Stage 1--2 一致 Fourier 逼近}
+\label{sec:fourier}
+% =============================================================================
+
+本节在 $L^\infty(\T)$ Fourier 范数下将陈氏切换权重一致逼近为 Cram\'er 型替代函数 $S_{\mathrm{cram}}(N, c, p)$。
+
+\subsection{主弧相位冻结与非互素除数纤维}
+设 $\alpha = a/q_0 + \beta \in \fM(N)$，其中 $1 \le q_0 \le Q_{\mathrm{arc}}(N)$，$\gcd(a, q_0) = 1$ 且 $|\beta| \le Q_{\mathrm{width}}(N)/(q_0 N)$。对任意加权指数和 $\sum_{p \in I_N} f(p)\e{\alpha p}$，将窗口 $I_N$ 均分为 $T$ 个连续子块，使每个子块上的相位变化满足 $2\pi|\beta|\cdot\Delta p \le 100(2N)^{-1/10000}$（\nolinkurl{major_arc_block_phase_reduce_T}）。将 $\e{\beta p}$ 冻结在各子块左端点，便将原和约化为模 $q_0$ 残类和：
+\[
+  \sum_{r=0}^{q_0 - 1} \e{\frac{a r}{q_0}} \sum_{\substack{p \in B_j \\ p \equiv r \pmod{q_0}}} f(p).
+\]
+当 $f$ 携带 Rosser 除数 $d \in \mathcal{A}$ 与 Brun 除数 $d_b \in B_{\mathrm{set}}$ 时，同余条件 $d d_b \mid (p+2)$ 分为两类：
+\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
+\item \emph{互素除数 $\gcd(d d_b, q_0) = 1$：} 由中国剩余定理，可将 $p \equiv r \pmod{q_0}$、$p \equiv c \pmod{18}$ 与 $d d_b \mid (p+2)$ 合并为模 $q = \operatorname{lcm}(18, q_0, d d_b)$ 的单个剩余类，并直接套用 GRH 界 \eqref{eq:grh_prog} 获得误差 $O\bigl(\sqrt{N}\log^2(2qN)\bigr)$。由于 $q \le 18 Q_{\mathrm{arc}} D_b D_{\mathrm{ros}} \ll N^{0.499}$，对全部容许除数求和后的总 GRH 误差不超过 $O(N^{0.999}\log^{O(1)} N)$，远低于目标误差 $(2N)^{1 - 514\cdot 10^{-7}}$。
+\item \emph{非互素除数 $\gcd(d d_b, q_0) > 1$：} 因为 $q_0 \le Q_{\mathrm{arc}} = N^{17/10000}$ 至多有 $O(\log N)$ 个素因子，与 $q_0$ 共享素因子 $p \ge Y_{\mathrm{mid}}$ 的容许 Rosser 集合的欧拉倒数总和可被显式界定（\nolinkurl{noncoprime_adm_q0_sum_le} 与 \nolinkurl{card_fiber_lcm_le}），其总贡献仅占 $O(Y_{\mathrm{mid}}^{-1}\log^{O(1)} N)$。
+\end{enumerate}
+
+\subsection{Stage 1 与 Stage 2 一致 Fourier 逼近}
+综合上述 GRH 主弧约化与定理~\ref{thm:minor_sieved}--\ref{thm:minor_switched} 的无条件次弧界，即得陈氏切换全部项的一致 $L^\infty(\T)$ Fourier 控制。
+
+\begin{proposition}[Stage 1 $A_1$ 与 Stage 2 $G_2$ Fourier 界；模块~A2]
+\label{prop:stage12_G2}
+假设 \texttt{ChenGrhInputs} 与 \texttt{Step4ExtraInputs} 成立。则对一切充分大的 $N \in \N$、一切 $c \in R_{18}$ 及一切 $\theta \in \R$：
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item 线性筛下界主权 $A_1$ 与其光滑 Cram\'er 替代函数 $\mathrm{Surr}_{A_1}$ 满足
+  \begin{equation}
+  \label{eq:stage1_fourier}
+    \bigl|\cF_{I_N}\bigl(A_1 - \mathrm{Surr}_{A_1}\bigr)(\theta)\bigr|
+    \;\le\; (2N)^{1 - 515/10^7}.
+  \end{equation}
+\item 对 $B_{\mathrm{set}}(N)$ 上满足 $|w_b(d)| \le C_b$（$C_b > 0$）的任意 Brun 权重 $w_b$，Stage-2 分量 $G_{2,U}$ 与其替代函数 $G_{2,w}$ 满足
+  \begin{equation}
+  \label{eq:stage2_G2_fourier}
+    \bigl|\cF_{I_N}\bigl(G_{2,U} - G_{2,w}\bigr)(\theta)\bigr|
+    \;\le\; C_b\,(2N)^{1 - 515/10^7}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Stage 2 $M_3$、尾项与 Cram\'er Fourier 界；模块~A3]
+\label{thm:stage2_full}
+假设 \texttt{ChenGrhInputs} 与 \texttt{Step4ExtraInputs} 成立。对一切充分大的 $N \in \N$、一切 $c \in R_{18}$ 及一切 $\theta \in \R$，筛化三素数切换项 $M_{3,\mathrm{sieved}}$、Brun 尾项 $\mathrm{tailSplit}_{\mathrm{sieved}}$ 与总 Cram\'er 替代函数 $S_{\mathrm{cram}}$ 均满足
+\begin{align}
+  \bigl|\cF_{I_N}\bigl(M_{3,\mathrm{sieved}} - \mathrm{Surr}_{M_3}\bigr)(\theta)\bigr|
+    &\;\le\; (2N)^{1 - 514/10^7}, \label{eq:stage2_M3}\\
+  \bigl|\cF_{I_N}\bigl(\mathrm{tailSplit}_{\mathrm{sieved}} - \mathrm{Surr}_{\mathrm{tail}}\bigr)(\theta)\bigr|
+    &\;\le\; (2N)^{1 - 514/10^7}, \label{eq:stage2_tail}\\
+  \bigl|\cF_{I_N}\bigl(A_1 - S_{\mathrm{cram}}\bigr)(\theta)\bigr|
+    &\;\le\; (2N)^{1 - 514/10^7}. \label{eq:stage12_cram}
+\end{align}
+\end{theorem}
+
+\begin{proof}[证明结构]
+在次弧 $\fm(N)$ 上，替代函数指数和 $\cF_{I_N}(\mathrm{Surr}_{M_3})$ 与 $\cF_{I_N}(\mathrm{Surr}_{\mathrm{tail}})$ 直接化为模不超过 $Z_{\mathrm{cram}}^{O(1)}$ 的短除数等差和，其上界严格优于 $(2N)^{1 - 56\cdot 10^{-6}}$；而实际筛化和 $M_{3,\mathrm{sieved}}$、$\mathrm{tailSplit}_{\mathrm{sieved}}$ 则由定理~\ref{thm:minor_sieved} 与定理~\ref{thm:minor_switched} 分别控制（省出 $52\times 10^{-6}$ 与 $56\times 10^{-6}$）。在主弧 $\fM(N)$ 上，通过 GRH 相位冻结分块约化（\nolinkurl{M3_major_arc_block_reduce} 与 \nolinkurl{tail_major_arc_block_reduce}）将筛化主项与替代函数主项对齐至非互素纤维误差与 GRH 余项之内。预留 $10^{-7}$ 指数裕度吸收对数重数因子，即在全圆周 $\T$ 上一致得到 $515\times 10^{-7} - 1\times 10^{-7} = 514\times 10^{-7}$。
+\end{proof}
+
+% =============================================================================
+\section{中段素数筛、精密线性筛净余量与正下界}
+\label{sec:margin}
+% =============================================================================
+
+\subsection{逐点切换下界}
+对任意 $p \in I_N$ 且 $p \equiv c \pmod{18}$（$c \in R_{18}$），强迫三因子陈素数权重 $F_{\mathrm{chen}}(N,c,p)$ 在窗口上无条件满足逐点比较（\nolinkurl{chenW_le_chenF_add_sqErrIndR_win}）：
+\begin{equation}
+\label{eq:pointwise_switch}
+  W_{\mathrm{chen}}(N,c,p) \;\le\; F_{\mathrm{chen}}(N,c,p) + \mathrm{sqErrInd}_R(N,c,p),
+\end{equation}
+其中陈氏切换权重 $W_{\mathrm{chen}}$ 结构性地拆分为线性筛主项 $A_1$、半素数减项 $\frac{1}{2}A_2$ 与切换三素数减项 $\frac{1}{2}M_3$，其主部密度（提去 $\log(2N)$ 与局部 Cram\'er 因子后）分别由三个筛系数 $R_{\mathrm{main}}(N)$、$R_{A_2}(N)$ 与 $R_{M_3}(N)$ 刻画。
+
+\subsection{精密线性筛净余量认证}
+回顾式 \eqref{eq:s0} 中的 $s_0 = \frac{496}{125} = 3.968$，定义经典线性筛在 $s_0$ 处的上下 Buchstab 常数：
+\begin{align}
+  a_1 &\coloneqq \frac{2 e^\gamma \ln(s_0 - 1)}{s_0}
+       = \frac{2 e^\gamma \ln(371/125)}{496/125} \approx 0.97661, \label{eq:a1}\\
+  a_2 &\coloneqq \frac{2 e^\gamma}{s_0} \ln\!\left(\frac{\frac{8}{3}(s_0 - 1)}{s_0 - \frac{8}{3}}\right)
+       = \frac{2 e^\gamma}{496/125} \ln\!\left(\frac{371}{61}\right) \approx 1.62057, \label{eq:a2}
+\end{align}
+其中 $\gamma$ 为 Euler--Mascheroni 常数。
+
+\begin{proposition}[精密筛系数上下界；模块~A4]
+\label{prop:sharp_R}
+对一切充分大的 $N \in \N$，成立
+\begin{align}
+  R_{\mathrm{main}}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
+    &\;\ge\; \left(1 - \frac{31}{100000}\right) a_1\, W_5(Y_{\mathrm{mid}}(N) - 1), \label{eq:Rmain_lb}\\
+  R_{A_2}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
+    &\;\le\; \left(a_2 - 2e^\gamma \cdot \frac{135}{100000}\right) W_5(Y_{\mathrm{mid}}(N) - 1), \label{eq:RA2_ub}\\
+  R_{M_3}(N)\, W_5(z_{\mathrm{chen}}(N) - 1)
+    &\;\le\; 2e^\gamma \cdot \frac{2501}{9800}\, W_5(Y_{\mathrm{mid}}(N) - 1). \label{eq:RM3_ub}
+\end{align}
+\end{proposition}
+
+\begin{proof}[证明概要]
+对式 \eqref{eq:Rmain_lb}，区间 $[Y_{\mathrm{mid}}(N), z_{\mathrm{chen}}(N))$ 上的线性筛下界给出欧拉乘积恒等式
+\[
+  W_5(z_{\mathrm{chen}}-1) \prod_{\substack{Y_{\mathrm{mid}} \le p < z_{\mathrm{chen}} \\ p \text{ 素数}}} \left(1 - \frac{1}{p-1}\right)
+  \;=\; W_5(Y_{\mathrm{mid}}-1) \prod_{\substack{Y_{\mathrm{mid}} \le p < z_{\mathrm{chen}} \\ p \text{ 素数}}} \left(1 - \frac{1}{(p-1)^2}\right).
+\]
+当 $N$ 充分大时 $Y_{\mathrm{mid}}(N) \ge 10^6$，由裂项求和 $\sum_{k \ge 10^6} (k-1)^{-2} \le \frac{1}{999998}$ 推出 $\prod_{p \ge Y_{\mathrm{mid}}}(1 - (p-1)^{-2}) \ge 1 - \frac{1}{500000}$；再结合 $(1 - 10^{-4})^3 (1 - \frac{1}{500000}) \ge 1 - \frac{31}{100000}$ 即得 \eqref{eq:Rmain_lb}。式 \eqref{eq:RA2_ub} 由 $A_2$ 上的线性筛上界及 $\prod (1 - (p-1)^{-2}) \le 1$ 类似推出。对式 \eqref{eq:RM3_ub}，在水平 $D'_{M_3} = \lfloor (2N)^{490/1000} \rfloor$ 与截断 $w'_{M_3} = \lceil (D'_{M_3})^{2/3} \rceil$ 处的 Rosser 上界筛~\cite{HalberstamRichert1974,FriedlanderIwaniec2010} 参数恰为 $s = 3/2$，Jurkat--Richert 上界 $F(3/2) = \frac{2e^\gamma}{3/2}$ 与 Mertens 比值 $W_5(z_{\mathrm{chen}})/W_5(w'_{M_3})$ 合并后即得有理上界常数 $2e^\gamma \cdot \frac{2501}{9800}$。
+\end{proof}
+
+\begin{marginresult}
+\begin{theorem}[严格为正的净筛余量；\nolinkurl{chen_net_margin_ev}]
+\label{thm:net_margin}
+对一切充分大的 $N \in \N$，成立
+\begin{multline}
+\label{eq:net_margin}
+  W_5(z_{\mathrm{chen}}(N)-1)\bigl(R_{\mathrm{main}}(N) - \tfrac{1}{2} R_{A_2}(N)\bigr)\bigl(1 - 2\cdot 10^{-15}\bigr) \\
+  -\; \tfrac{1}{2} W_5(z_{\mathrm{chen}}(N)-1)\, R_{M_3}(N)\,\left(\frac{3632}{10000} + \frac{45}{10000}\right)\bigl(1 + 2\cdot 10^{-15}\bigr)
+  \;\ge\; \frac{11}{10000}\, W_5(Y_{\mathrm{mid}}(N) - 1).
+\end{multline}
+\end{theorem}
+\end{marginresult}
+
+\begin{proof}
+将命题~\ref{prop:sharp_R} 代入式 \eqref{eq:net_margin} 左端并提出公因子 $W_5(Y_{\mathrm{mid}}(N)-1) > 0$，得下界
+\[
+\begin{aligned}
+  2e^\gamma\, W_5(Y_{\mathrm{mid}}-1)\Biggl[
+    &\left(1 - \frac{31}{10^5}\right)\frac{\ln(371/125)}{3.968}
+    - \frac{1}{2}\left(\frac{\ln(371/61)}{3.968} - \frac{135}{10^5}\right) \\
+    &- \frac{1}{2}\cdot\frac{2501}{9800}\cdot\frac{3677}{10000}
+  \Biggr] + O(10^{-15}).
+\end{aligned}
+\]
+代入严格有理界 $e^\gamma \ge 1.78107$、$\ln(371/125) \ge 1.08782$ 及 $\ln(371/61) \le 1.80539$，相对 $W_5(Y_{\mathrm{mid}}-1)$ 的三项系数计算为
+\[
+  +0.97631 \;-\; 0.80793 \;-\; 0.16713 \;=\; +0.00125 \;>\; \frac{11}{10000} = 0.00110,
+\]
+如图~\ref{fig:margin}(a) 瀑布图所示。因此式 \eqref{eq:net_margin} 对一切充分大的 $N$ 严格成立。
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_sieve_margin_footprint.pdf}
+  \caption{(a)~$s_0 = 3.968$ 处相对 $W_5(Y_{\mathrm{mid}}-1)$ 的线性筛累计余量瀑布图，右上放大子图直观展示幸存正余量 $+0.00125$ 严格高于 Lean~4 形式化认证下界 $+11/10000 = 0.00110$。
+    (b)~四大自然模块~\textbf{A1}--\textbf{A4} 的可读源码体量（总计 $6.465\,\mathrm{MiB}$）与内核最小闭包体量（总计 $4.515\,\mathrm{MiB}$、$4{,}928$ 条常量）对比，各块均远低于 $1.50\,\mathrm{MiB}$。}
+  \label{fig:margin}
+\end{figure}
+
+\subsection{中段素数 Brun 误差与最终卷积转移}
+要将定理~\ref{thm:net_margin} 的正替代密度转化为卷积 $(F_{\mathrm{chen}}(\cdot, c_1) *_{I_N} F_{\mathrm{chen}}(\cdot, c_2))(m)$ 的正下界，还需跨越线性筛下截断 $Y_{\mathrm{mid}}(N)$ 与紧致 Cram\'er 截断 $Z_{\mathrm{cram}}(N)$ 之间的中段素数区间 $(Y_{\mathrm{mid}}(N), Z_{\mathrm{cram}}(N)]$。在 \nolinkurl{DraftChenFinal1}--\nolinkurl{DraftChenFinalBrun} 中，我们在该区间构造显式 Brun 上下界截断（\texttt{bpS}, \texttt{bpY}），证明中心化 Bessel/Markov $L^2$ Fourier 误差界（\nolinkurl{mid_centered_fourier_bound}），并分两步完成卷积转移：
+\begin{enumerate}[leftmargin=2em,itemsep=0.25em]
+\item 结合命题~\ref{prop:stage12_G2}、定理~\ref{thm:stage2_full} 与 Parseval/Markov 不等式，在舍去至多 $O(N^{1-10^{-4}})$ 个例外偶数后，将第一份 $F_{\mathrm{chen}}$ 替换为紧致 Cram\'er 模型 $\mu_{N, c_1}$（乘以严格为正的净余量因子 $\ge \frac{11}{10000}$）；
+\item 利用上界 Brun 筛控制另一因子满足 $h \le K \mu_{N, c_2}$，套用定理~\ref{thm:cramer_frozen} 将 $\mu_{N, c_1} *_{I_N} h$ 转移至粗模型 $\tilde{\mu}_{N, c_1} *_{I_N} h$，并对第二份因子对称重复（\nolinkurl{hTrans_final}）。
+\end{enumerate}
+由于粗模型卷积 $(\tilde{\mu}_{N,c_1} *_{I_N} \tilde{\mu}_{N,c_2})(m)$ 对一切 $m \in (N, 2N]$ 且 $m \equiv c_1 + c_2 \pmod{18}$ 均满足下界 $\ge c_0 N \fS_5(m) \ge c_0 N$（$c_0 > 0$ 为显式绝对常数），故除去至多 $O(N^{1-10^{-4}})$ 个例外后卷积总下界严格为正。
+
+% =============================================================================
+\section{二进拼接与主定理的证明}
+\label{sec:chaining}
+% =============================================================================
+
+\begin{proof}[定理~\ref{thm:dyadic_fixed} 的证明]
+固定 $c_1, c_2 \in R_{18}$。在 \nolinkurl{ChenBridgeImpl} 中，借助 GRH 界 \eqref{eq:grh_prog} 与无条件次弧定理~\ref{thm:minor_sieved}--\ref{thm:minor_switched} 实例化 \texttt{ChenGrhInputs} 与 \texttt{Step4ExtraInputs}。合并式 \eqref{eq:pointwise_switch}、引理~\ref{lem:sqerr}、定理~\ref{thm:cramer_frozen}、定理~\ref{thm:stage2_full}、定理~\ref{thm:net_margin} 及最终卷积转移（\nolinkurl{hTrans_final}），即得存在常数 $C(c_1, c_2) > 0$ 与 $N_0(c_1, c_2) \in \N$，使得对一切 $N \ge N_0(c_1, c_2)$，集合
+\[
+  \bigl\{\, m \in (N, 2N] : m \equiv c_1 + c_2 \pmod{18},\;
+    (F_{\mathrm{chen}}(N, c_1) *_{I_N} F_{\mathrm{chen}}(N, c_2))(m) \le 0 \,\bigr\}
+\]
+的基数至多为 $C(c_1, c_2)\, N^{1 - 10^{-4}}$。凡卷积严格为正的 $m$，必存在 $p \in I_N$ 满足 $p < m$、$m - p \in I_N$ 且 $F_{\mathrm{chen}}(N,c_1,p) > 0$、$F_{\mathrm{chen}}(N,c_2,m-p) > 0$；由定义~\ref{def:pairModel}，此时必有 $p \in \cC^*$ 且 $m - p \in \cC^*$。式 \eqref{eq:dyadic_fixed} 证毕。
+\end{proof}
+
+\begin{proof}[主定理~\ref{thm:main} 的证明]
+记例外谓词
+\[
+  \mathrm{Bad}(m) \;\Longleftrightarrow\;
+  2 \mid m \;\land\; \neg\,\exists\, p \in \{0,\dots,m\}\ \text{使 } p \in \cC^* \text{ 且 } m - p \in \cC^*.
+\]
+对引理~\ref{lem:mod18}(ii) 所列的全部九组配对 $(c_1, c_2) \in R_{18}^2$ 依次应用定理~\ref{thm:dyadic_fixed}，得到常数 $C_{2r} > 0$ 与阈值 $N_{2r} \in \N$（$0 \le r \le 8$）。令
+\[
+  N_* \coloneqq \max\bigl(4,\, N_0, N_2, N_4, N_6, N_8, N_{10}, N_{12}, N_{14}, N_{16}\bigr),
+  \qquad
+  C_{\mathrm{dyad}} \coloneqq \sum_{r=0}^{8} C_{2r}.
+\]
+由于 $(N, 2N]$ 内每个偶数必落入模 $18$ 的九个偶剩余类之一，将 \eqref{eq:dyadic_fixed} 对 $r \in \{0, \dots, 8\}$ 求和即得统一二进块上界
+\begin{equation}
+\label{eq:dyad_all}
+  \#\bigl\{\, m \in (N, 2N] : \mathrm{Bad}(m) \,\bigr\}
+  \;\le\; C_{\mathrm{dyad}}\, N^{1 - 10^{-4}}
+  \qquad (\forall\, N \ge N_*).
+\end{equation}
+
+现设 $X \ge 2$，取 $M \coloneqq \lfloor X/2 \rfloor$（对应左半区间 \eqref{eq:main_half}；取 $M = X$ 则同理得全区间 \eqref{eq:main_full}）。若 $M \le 2 N_*$，平凡上界立即给出例外数不超过 $2 N_* \le 2 N_*\, X^{1 - 10^{-4}}$（对 $X \le 10^6$ 亦有显式小范围界 $10^6 X^{1 - 10^{-4}}$）。若 $M > 2 N_*$，以递降二进区间 $(N_k, 2 N_k]$（$N_0 = \lceil M/2 \rceil$，$N_{k+1} = \lceil N_k/2 \rceil$，直至 $N_k \le N_*$）覆盖 $(2 N_*, M]$。对每个区间套用 \eqref{eq:dyad_all} 并对公比 $\rho = 2^{-(1 - 10^{-4})} < 1$ 的收敛等比级数求和，得
+\begin{align*}
+  \#\bigl\{\, m \in [4, M] : \mathrm{Bad}(m) \,\bigr\}
+  &\;\le\; 2 N_* + \sum_{k \ge 0} C_{\mathrm{dyad}}\, (M / 2^k)^{1 - 10^{-4}} \\
+  &\;\le\; \left(2 N_* + \frac{C_{\mathrm{dyad}}}{1 - 2^{-(1 - 10^{-4})}}\right) X^{1 - 10^{-4}}.
+\end{align*}
+取 $C' \coloneqq 2 N_* + C_{\mathrm{dyad}} / \bigl(1 - 2^{-(1 - 10^{-4})}\bigr)$ 即完成式 \eqref{eq:main_half} 及式 \eqref{eq:main_full} 的证明。
+\end{proof}
+
+% =============================================================================
+\section{Lean~4 机器验证与模块化审计}
+\label{sec:lean}
+% =============================================================================
+
+\subsection{工具链、公理审计与验证流程}
+主定理~\ref{thm:main}（式 \eqref{eq:main_half} 的精确形式）的完整证明已在 Lean~4.36.0~\cite{deMouraUllrich2021} 中基于 \texttt{goldbach-proofs} 研究仓库锁定的 \texttt{Mathlib}~\cite{Mathlib2020}（提交 \texttt{fc4f59e577feb1a495}）完成形式化。除 \texttt{Mathlib} 与锁定的 \texttt{Main} GRH 基础库（经 \texttt{lsernau/grh-lean} 适配的 Levent Alp\"oge GRH 形式化）外，本套 18 个模块仅导入仓库中 7 个基础已核验模块：
+\begin{itemize}[leftmargin=2em,itemsep=0.25em]
+\item 四个核心解析基础库：{\small\texttt{GrhProgressionError}}、{\small\texttt{AnalyticLargeSieve}}、{\small\texttt{FareyInitialSieveLower}} 与 {\small\texttt{UnconditionalMinorFiveSixths}}。
+\item 三个初等/筛法辅助模块：
+  {\small\texttt{Task1a7e94ca94d6edbbbfe77fd8}}（$14$ 行，$X \le 10^6$ 平凡小范围）、\\
+  {\small\texttt{Taske501a766669a89fff4ee44e7}}（$50$ 行，模 $18$ 因子 $3$ 剥离算术），以及\\
+  {\small\texttt{Taske724d7d203de1af512de02c5}}（有限上界 Rosser 与 Brun--Hooley 筛恒等式）。
+\end{itemize}
+
+目标模块的完整编译命令
+\[
+  \texttt{LEAN\_NUM\_THREADS=2 lake build Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf}
+\]
+以退出码 $0$ 顺利通过（共 $19{,}907$ 个 Lake 构建任务）。随后通过内核公理检查
+\[
+  \texttt{\#print axioms Conjectures.Cuts.Task73ba2e7b574babbaab3c31cf}
+\]
+实测确认最终定理仅依赖标准 Lean~4 三公理：
+\[
+  \texttt{[propext, Classical.choice, Quot.sound]},
+\]
+全文无任何 \texttt{sorry}、\texttt{admit}、自定义 \texttt{axiom}、\texttt{native\_decide} 或元编程逃逸。对照仓库 \nolinkurl{tools/goldbach.py} 静态守卫规则的自动化全量复扫显示：全部 18 个模块均为 \textbf{0 守卫告警、0 个 \texttt{sorry}}。
+
+\subsection{18 模块清单与四块自然解耦结构}
+表~\ref{tab:modules} 汇总了按四大自然数学模块~\textbf{A1}--\textbf{A4} 分组的全部 18 个 Lean~4 形式化模块，对比其原始可读源码体量（$6.465\,\mathrm{MiB}$）与从 Lean~4 内核环境精确抽取的最小可达闭包体量（$4.515\,\mathrm{MiB}$、$4{,}928$ 条内核常量、$1{,}012$ 条顶层源码声明）。
+
+\begin{table}[ht!]
+\centering
+\caption{按四大自然数学模块~\textbf{A1}--\textbf{A4} 分组的全部 18 个 Lean~4 形式化模块清单。内核裁剪列统计自 \nolinkurl{Task73ba2e7b574babbaab3c31cf} 严格可达的顶层声明与有效字节数。}
+\label{tab:modules}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{6pt}
+\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{模块} & \textbf{Lean 模块（\texttt{Conjectures.Cuts.*}）} & \textbf{原始 (B)} & \textbf{裁剪后 (B)} & \textbf{声明数} \\
+\midrule
+\textbf{A1} & \texttt{Task73ba2e7b574\_base} & $1{,}874{,}216$ & $1{,}009{,}347$ & $222$ \\
+\midrule
+\multirow{7}{*}{\textbf{A2}}
+  & \texttt{DraftChen10} & $209{,}091$ & \multirow{2}{*}{$15{,}768$} & \multirow{2}{*}{$12$} \\
+  & \texttt{DraftChen10Stage1} & $227{,}735$ & & \\
+  & \texttt{DraftChenCramer} & $359{,}664$ & $314{,}286$ & $134$ \\
+  & \texttt{DraftChenMain} & $455{,}685$ & $413{,}073$ & $127$ \\
+  & \texttt{DraftChenTail} & $422{,}524$ & $80{,}998$ & $11$ \\
+  & \texttt{DraftChenStep4} & $282{,}396$ & $255{,}801$ & $79$ \\
+  & \texttt{DraftChenStage2} & $487{,}619$ & $475{,}156$ & $66$ \\
+\midrule
+\multirow{4}{*}{\textbf{A3}}
+  & \texttt{DraftChenStage2C} & $671{,}553$ & $658{,}010$ & $130$ \\
+  & \texttt{DraftChenStage2D} & $243{,}235$ & $52{,}113$ & $19$ \\
+  & \texttt{DraftChenStage2E} & $479{,}612$ & $466{,}013$ & $39$ \\
+  & \texttt{DraftChenStage3} & $33{,}521$ & $13{,}079$ & $5$ \\
+\midrule
+\multirow{6}{*}{\textbf{A4}}
+  & \texttt{ChenBridgeImpl} & $240{,}085$ & $228{,}789$ & $21$ \\
+  & \texttt{DraftChenFinal1} & $172{,}148$ & $170{,}644$ & $31$ \\
+  & \texttt{DraftChenFinal2} & $138{,}828$ & $133{,}005$ & $22$ \\
+  & \texttt{DraftChenFinalBrun} & $347{,}720$ & $317{,}480$ & $78$ \\
+  & \texttt{DraftChenFinal3} & $131{,}568$ & $128{,}534$ & $15$ \\
+  & \texttt{Task73ba2e7b574babbaab3c31cf} & $2{,}088$ & $2{,}103$ & $1$ \\
+\midrule
+\rowcolor{TableHead}
+\textbf{合计} & \textbf{18 个模块（A1--A4: 0.96 / 1.48 / 1.13 / 0.94 MiB）} & $\mathbf{6{,}779{,}288}$ & $\mathbf{4{,}734{,}199}$ & $\mathbf{1{,}012}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[独立形式化与模块化可读性]
+本套形式化基于 \texttt{goldbach-proofs} 2026年12月1日早间基线（\texttt{23bf681c}）从零独立完成，完全独立于同日晚间合入上游 \texttt{main} 的单文件形式化 \nolinkurl{Conjectures.Goldbach.ChenForcedThree}（提交 \texttt{767cfbc1}，$1.952\,\mathrm{MiB}$，该版本借助六个额外高阶社区模块与压白排版以满足平台 $2.00\,\mathrm{MiB}$ 单文件上限）。相比之下，本套实现侧重自洽透明性与人类可读的模块化结构：四大块 \textbf{A1}--\textbf{A4} 各自落在 $0.935\text{--}1.483\,\mathrm{MiB}$ 之间，暴露清晰稳定的数学接口，便于后续加性素数问题直接复用。
+\end{remark}
+
+\FloatBarrier
+% =============================================================================
+\appendix
+\section{显式参数与常量对照字典}
+\label{app:params}
+% =============================================================================
+
+为便于读者在第~\ref{sec:notation}--\ref{sec:chaining} 节的解析推导与 \texttt{lean/Conjectures/Cuts/} 中的 Lean~4 源码之间一一对照，表~\ref{tab:params} 汇总了全文出现的全部显式参数、截断指数与关键数值常量。
+
+\begin{table}[ht!]
+\centering
+\caption{显式解析参数与 Lean~4 标识符对照字典（$x = 2N$）。}
+\label{tab:params}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{数学符号} & \textbf{精确定义} & \textbf{Lean~4 标识符} & \textbf{主定义模块} \\
+\midrule
+$L_{\mathrm{cut}}(N)$ & $\lfloor (2N)^{99/100} \rfloor$ & \texttt{L\_cut}, \texttt{winLo} & \texttt{Task73\_base}, \texttt{Cramer} \\
+$Q_{\mathrm{arc}}(X),\, Q_{\mathrm{width}}(X)$ & $\lceil X^{17/10000} \rceil$ & \texttt{Q\_arc}, \texttt{Q\_width} & \texttt{Task73\_base} \\
+$P_1(x)$ & $\lceil x^{1/100000} \rceil$ & \texttt{chen10\_P1} & \texttt{Task73\_base} \\
+$Y_{\mathrm{mid}}(N)$ & $\lceil (2N)^{55/1000000} \rceil$ & \texttt{Y\_mid} & \texttt{DraftChenMain} \\
+$Y_{\mathrm{cram}}(N)$ & $\lceil (2N)^{8/100000} \rceil$ & \texttt{Y\_cram} & \texttt{DraftChenCramer} \\
+$D_b(x)$ & $\lfloor x^{1/2000} \rfloor$（容许上限 $\le x^{16/10^4}$） & \texttt{chen10\_Db} & \texttt{Task73\_base} \\
+$Z_{\mathrm{cram}}(N)$ & $\lceil (2N)^{20/10000} \rceil$ & \texttt{Z\_cram} & \texttt{DraftChenCramer} \\
+$z_{\mathrm{chen}}(N)$ & $\lceil (2N)^{1/8} \rceil$ & \texttt{z\_chen}, \texttt{chen10\_z} & \texttt{Cramer}, \texttt{Task73\_base} \\
+$U_{\mathrm{v2}},\, V_{\mathrm{v2}},\, U_{\mathrm{v}},\, A_I$ & $x^{0.12},\, x^{0.18},\, x^{0.24},\, x^{0.494}$ & \texttt{U\_vaughan2}--\texttt{A\_I\_vaughan} & \texttt{Task73\_base} \\
+$w_{M_3}(x)$ & $\lceil D_{\mathrm{ros}}(x)^{2/3} \rceil \approx x^{0.3307}$ & \texttt{chen10\_wM3} & \texttt{Task73\_base} \\
+$D'_{M_3}(N)$ & $\lfloor (2N)^{490/1000} \rfloor$ & \texttt{D\_M3'} & \texttt{DraftChenFinal1} \\
+$D_{\mathrm{ros}}(x)$ & $\lfloor x^{496/1000} \rfloor$ & \texttt{chen10\_D} & \texttt{Task73\_base} \\
+$s_0$ & $496/125 = 3.968$ & \texttt{chen\_s0} & \texttt{DraftChenMain} \\
+$\delta_{\mathrm{minor}},\, \delta_{\mathrm{sw}}$ & $52\times 10^{-6},\; 56\times 10^{-6}$ & \texttt{minor\_arc\_*} & \texttt{Task73\_base} \\
+$\delta_{\mathrm{St1}},\, \delta_{\mathrm{St2}}$ & $515\times 10^{-7},\; 514\times 10^{-7}$ & \texttt{stage1/2\_*\_fourier\_bound} & \texttt{Step4}, \texttt{Stage2E} \\
+线性筛净余量 & $\ge \frac{11}{10000} W_5(Y_{\mathrm{mid}}-1)$ & \texttt{chen\_net\_margin\_ev} & \texttt{DraftChenFinal1} \\
+$\delta_{\mathrm{exc}}$ & $10^{-4}$（例外集 $O(X^{1-10^{-4}})$） & \texttt{chen\_goldbach\_final} & \texttt{DraftChenFinal3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\vspace{-4pt}
+{\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}
